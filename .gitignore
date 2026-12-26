@@ -1,0 +1,7 @@
+/.lake/
+/tmp/
+*.olean
+*.ilean
+/1208.4714v3.pdf
+/Orchard-lean-*.zip
+__pycache__/

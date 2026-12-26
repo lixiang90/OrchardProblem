@@ -1,0 +1,5 @@
+# Keep the verified input bytes unchanged even if core.autocrlf is enabled.
+*.lean -text
+lean-toolchain -text
+lakefile.toml -text
+lake-manifest.json -text
