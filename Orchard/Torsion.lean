@@ -215,11 +215,11 @@ theorem CubicLaw.with_torsion (law : CubicLaw) : RealGroupLaw := by
   obtain ⟨G,inst,⟨D⟩⟩ := law F hF
   exact ⟨G,inst,⟨D⟩,D.torsion⟩
 
-theorem orchard_of_inputs (intermediate : IntermediateStructure) (law : CubicLaw) : OrchardFrom n₀ :=
+theorem orchard_of_inputs (intermediate : IntermediateStructure) (law : CubicLaw) : OrchardFrom coarseThreshold :=
   orchard_from_classical_inputs intermediate law.with_torsion
 
 theorem orchard_max_of_inputs (intermediate : IntermediateStructure) (law : CubicLaw)
-    (n : ℕ) (hn : n₀ ≤ n) :
+    (n : ℕ) (hn : coarseThreshold ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) :=
   exact_maximum intermediate (real_cubic_facts law.with_torsion) n hn
 

@@ -9,7 +9,7 @@ open scoped Classical
 namespace Orchard
 
 /-- A sufficient threshold in the argument using Proposition 5.3 at K = 1. -/
-def n₀ : ℕ := 2^134
+def coarseThreshold : ℕ := 2^134
 
 /-- Only used for n ≥ 3, so natural subtraction gives the usual floor. -/
 def orchardNumber (n : ℕ) := n * (n - 3) / 6 + 1
@@ -71,8 +71,8 @@ lemma counter_budget {P : Finset Point} (hn : 3 ≤ P.card)
   have hw := one_line_bound hl he
   omega
 
-lemma small_line {k n : ℕ} (hn : n₀ ≤ n) (hk : k*k - k ≤ 2*n) : 2^66 * k ≤ n := by
-  unfold n₀ at hn
+lemma small_line {k n : ℕ} (hn : coarseThreshold ≤ n) (hk : k*k - k ≤ 2*n) : 2^66 * k ≤ n := by
+  unfold coarseThreshold at hn
   norm_num at hn ⊢
   have h : k*k ≤ 4*n := by
     by_cases h' : k ≤ 1
@@ -91,7 +91,7 @@ lemma small_line {k n : ℕ} (hn : n₀ ≤ n) (hk : k*k - k ≤ 2*n) : 2^66 * k
   by_contra! hc
   exact (not_lt_of_ge h₁) (Nat.mul_lt_mul_of_lt_of_lt hc hc)
 
-lemma small_cover {P : Finset Point} (hn : n₀ ≤ P.card)
+lemma small_cover {P : Finset Point} (hn : coarseThreshold ≤ P.card)
     (hw : ∀ l ∈ spanned P, weight P l ≤ 2 * P.card)
     {T : Finset Flat} (hT : T ⊆ spanned P) (hc : T.card ≤ 2^64) :
     4 * (∑ l ∈ T, (onLine P l).card) ≤ P.card := by
@@ -126,7 +126,7 @@ def OrchardFrom (n : ℕ) : Prop :=
   ∀ P : Finset Point, n ≤ P.card → N P 3 ≤ orchardNumber P.card
 
 /-- Green–Tao Theorem 1.3 with the geometric premise displayed explicitly. -/
-theorem orchard_of_geometry (geom : GeometricInput) : OrchardFrom n₀ := by
+theorem orchard_of_geometry (geom : GeometricInput) : OrchardFrom coarseThreshold := by
   intro P hn
   have hn' : 2^134 ≤ P.card := hn
   norm_num at hn'

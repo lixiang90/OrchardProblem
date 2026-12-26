@@ -29,9 +29,9 @@ theorem coset_equality (h : CosetModel P) (hn : 3 ≤ P.card) :
   · intro he
     exact (C.closed_sharp hc (by omega) (D.three_bound _) hn).1
 
-theorem extremal_iff_of_inputs (s : IntermediateStructure) (groups : CubicLaw) (hn : n₀ ≤ P.card) :
+theorem extremal_iff_of_inputs (s : IntermediateStructure) (groups : CubicLaw) (hn : coarseThreshold ≤ P.card) :
     N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card := by
-  have h := (show 3 ≤ n₀ by decide).trans hn
+  have h := (show 3 ≤ coarseThreshold by decide).trans hn
   constructor
   · intro ht
     have hc := extremal_coset_of_inputs s groups hn ht.ge

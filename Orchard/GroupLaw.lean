@@ -75,7 +75,7 @@ theorem cubic_law : CubicLaw := by
 
 theorem cubic_facts : RealCubicFacts := real_cubic_facts cubic_law.with_torsion
 
-theorem orchard_of_intermediate (s : IntermediateStructure) : OrchardFrom n₀ :=
+theorem orchard_of_intermediate (s : IntermediateStructure) : OrchardFrom coarseThreshold :=
   orchard_of_inputs s cubic_law
 
 end Orchard

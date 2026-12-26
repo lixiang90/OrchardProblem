@@ -31,7 +31,7 @@ lemma CoversAt.subset (h : CoversAt P p T) : P.erase p ⊆ T.biUnion (onCubic P)
 
 lemma CoversAt.irred_bound (h : CoversAt P p T) (hp : p ∈ P)
     {F : CubicForm} (hF : F.irred) (hn : p ∉ onCubic P F) :
-    (onCubic P F).card ≤ 19 * T.card := by
+    (onCubic P F).card ≤ 9 * T.card := by
   let f := fun G : CubicForm => if G.eval (liftPt p) = 0 then onCubic (onCubic P F) G else ∅
   have hh : onCubic P F ⊆ T.biUnion f := by
     intro q hq
@@ -42,14 +42,14 @@ lemma CoversAt.irred_bound (h : CoversAt P p T) (hp : p ∈ P)
     refine mem_biUnion.mpr ⟨G,hG,?_⟩
     rw [show f G = _ from ite_eq_left h₀]
     exact mem_filter.mpr ⟨hq,hg q (mem_onLine.mpr ⟨hq',right_mem_affineSpan_pair _ _ _⟩)⟩
-  have hv : ∀ G ∈ T, (f G).card ≤ 19 := by
+  have hv : ∀ G ∈ T, (f G).card ≤ 9 := by
     intro G _
     unfold f
     split
     · next he => exact cubic_intersection hF (fun e => hn (mem_filter.mpr ⟨hp,e⟩)) he P
     · simp
   exact (card_le_card hh).trans (card_biUnion_le.trans
-    ((sum_le_card_nsmul T _ 19 hv).trans (by simp [mul_comm])))
+    ((sum_le_card_nsmul T _ 9 hv).trans (by simp [mul_comm])))
 
 theorem StarCover.large_cubic (h : StarCover P) {F : CubicForm} (hF : F.irred)
     (hm : 2^72 ≤ (onCubic P F).card) : AlmostCubic P (2^75) := by

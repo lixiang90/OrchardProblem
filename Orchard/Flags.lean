@@ -118,28 +118,28 @@ lemma of_lower (hx : Flag.At P x) (h : W.Lower (W.cross x).l (W.cross x).p) :
     simp only [f,Bool.not_not]
   exact ⟨f,mem_outer.mpr ⟨hf,hh⟩,by rw [T,hr,cross_cross]⟩
 
-lemma live_lower (W : Sweep P) :
-    (germs P).card ≤ W.outer.card + W.live.card + 4*P.card := by
-  let B := (germs P).filter fun x => W.rot x ∈ W.ends
-  have hc : B.card ≤ W.ends.card := card_le_card_of_injOn W.rot
-    (fun _ h => (mem_filter.mp h).2) (fun _ hx _ hy e => rotInj
-      (mem_germs.mp (mem_filter.mp hx).1) (mem_germs.mp (mem_filter.mp hy).1) e)
-  have hs : germs P ⊆ (W.outer ∪ W.live) ∪ (W.ends ∪ B) := by
+/-- Only an inner sector whose two sides are both open is lost. -/
+def lost (W : Sweep P) := W.ends.filter fun x => ¬ W.Upper x.l x.p ∧ W.rot x ∈ W.ends
+
+lemma live_account (W : Sweep P) :
+    (germs P).card ≤ W.outer.card + W.live.card + W.lost.card := by
+  have hs : germs P ⊆ (W.outer ∪ W.live) ∪ W.lost := by
     intro x hx
     have h := mem_germs.mp hx
-    rw [mem_union,mem_union,mem_union,mem_outer,mem_live,mem_ends]
     by_cases ho : W.Upper x.l x.p
-    · exact .inl (.inl ⟨h,ho⟩)
-    by_cases he : (W.cross x).l = x.l
-    · exact .inr (.inl ⟨h,he⟩)
-    by_cases hr : (W.T x).l = x.l
-    · exact .inr (.inr (mem_filter.mpr ⟨hx,mem_ends.mpr ⟨W.rotAt h,hr⟩⟩))
-    exact .inl (.inr ⟨h,ho,he,hr⟩)
-  have := (card_le_card hs).trans (card_union_le _ _)
-  have := card_union_le W.outer W.live
-  have := card_union_le W.ends B
-  have := W.card_ends
-  omega
+    · exact mem_union_left _ (mem_union_left _ (mem_outer.mpr ⟨h,ho⟩))
+    by_cases he : (W.cross x).l ≠ x.l ∨ (W.T x).l ≠ x.l
+    · exact mem_union_left _ (mem_union_right _ (mem_live.mpr ⟨h,ho,he⟩))
+    push Not at he
+    exact mem_union_right _ (mem_filter.mpr ⟨mem_ends.mpr ⟨h,he.1⟩,ho,
+      mem_ends.mpr ⟨W.rotAt h,he.2⟩⟩)
+  exact (card_le_card hs).trans ((card_union_le _ _).trans
+    (Nat.add_le_add_right (card_union_le _ _) _))
+
+lemma live_lower (W : Sweep P) :
+    (germs P).card ≤ W.outer.card + W.live.card + 2*P.card := by
+  have he : W.lost.card ≤ W.ends.card := card_filter_le _ _
+  exact W.live_account.trans (Nat.add_le_add_left (he.trans W.card_ends) _)
 
 end Sweep
 end Orchard

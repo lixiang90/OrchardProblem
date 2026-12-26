@@ -17,19 +17,21 @@ def Gap (a : Flat) (u : Bool) (p q : Point) : Prop :=
 def Extreme (b : Flat) (u : Bool) (p : Point) : Prop :=
   ∀ r ∈ onLine P b, W.k u p ≤ W.k u r
 
-def Nearest (b : Flat) (d u : Bool) (p q : Point) : Prop :=
+def Nearest (b : Flat) (d u : Bool) (p q : Point) (strict : Prop) : Prop :=
   q ∈ P ∧ W.h d u b p < W.h d u b q ∧
-    ∀ r ∈ P, W.h d u b p < W.h d u b r → r ≠ q → W.h d u b q < W.h d u b r
+    ∀ r ∈ P, W.h d u b p < W.h d u b r → r ≠ q →
+      W.h d u b q ≤ W.h d u b r ∧ (strict → W.h d u b q < W.h d u b r)
 
 variable {W} {p q r s : Point} {a b c : Flat} {d u : Bool}
 
-lemma Nearest.uniq (h : W.Nearest b d u p q) (h' : W.Nearest b (!d) (!u) s r)
+lemma Nearest.uniq {i j : Prop} (h : W.Nearest b d u p q i) (h' : W.Nearest b (!d) (!u) s r j)
+    (hj : j)
     (hb : b ∈ spanned P) (hp : p ∈ b) (hs : s ∈ b) : q = r := by
   have he := (W.at_iff hb hp d u).mpr hs
   unfold Nearest at h'
   simp only [h_not,he] at h'
   by_contra n
-  exact (h.2.2 _ h'.1 h'.2.1 (Ne.symm n)).asymm (h'.2.2 _ h.1 h.2.1 n)
+  exact ((h'.2.2 _ h.1 h.2.1 n).2 hj).not_ge (h.2.2 _ h'.1 h'.2.1 (Ne.symm n)).1
 
 lemma k_inj (W : Sweep P) (u : Bool) (hp : p ∈ P) (hq : q ∈ P)
     (h : W.k u p = W.k u q) : p = q :=
@@ -47,12 +49,14 @@ lemma Gap.rev (h : W.Gap a u p q) :
   intro r hr he
   exact le_of_not_gt (fun e => he.not_ge (h.2 r hr e))
 
-lemma wedge (g : W.Gap a u p q) (sp : W.Step d p a b) (sq : W.Step d q a c)
-    (ht : W.t d b ≤ W.t d c) :
-    W.Extreme b u p ∧ (W.t d b < W.t d c → W.Nearest b d u p q) := by
+lemma wedge_core {strict : Prop} (g : W.Gap a u p q) (sp : W.Step d p a b)
+    (hq' : q ∈ onLine P a)
+    (bar : ∀ r ∈ P, W.h d u a q < W.h d u a r →
+      W.h d u b q ≤ W.h d u b r ∧ (strict → W.h d u b q < W.h d u b r)) :
+    W.Extreme b u p ∧ W.Nearest b d u p q strict := by
   have ha := sp.1
   have hp := (mem_onLine.mp sp.2.1).2
-  have hq := mem_onLine.mp sq.2.1
+  have hq := mem_onLine.mp hq'
   have eq := (W.at_iff ha hp d u).mpr hq.2
   have lt := sp.2.2.2.2.1
   have tp := W.diff d u a b p
@@ -68,8 +72,7 @@ lemma wedge (g : W.Gap a u p q) (sp : W.Step d p a b) (sq : W.Step d q a c)
     have hh : W.h d u a q < W.h d u a r := by
       have := mul_lt_mul_of_pos_left hn (sub_pos.mpr lt)
       linarith [W.diff d u a b r]
-    exact he.not_ge (h ▸ (sq.barrier hr lt ht hh).1)
-  intro lt'
+    exact he.not_ge (h ▸ (bar _ hr hh).1)
   refine ⟨hq.1,he,?_⟩
   intro r hr hrp ne
   rcases lt_trichotomy (W.h d u a r) (W.h d u a p) with h|h|h
@@ -85,7 +88,33 @@ lemma wedge (g : W.Gap a u p q) (sp : W.Step d p a b) (sq : W.Step d q a c)
       linarith
     have hk' := lt_of_le_of_ne (g.2 _ hm hk) (fun e => ne (W.k_inj _ hr hq.1 e.symm))
     have := mul_lt_mul_of_pos_left hk' (sub_pos.mpr lt)
-    linarith
-  exact (sq.barrier hr lt ht (eq.trans_lt h)).2 lt'
+    exact ⟨by linarith, fun _ => by linarith⟩
+  exact bar _ hr (eq.trans_lt h)
+
+lemma wedge (g : W.Gap a u p q) (sp : W.Step d p a b) (sq : W.Step d q a c)
+    (ht : W.t d b ≤ W.t d c) :
+    W.Extreme b u p ∧ W.Nearest b d u p q (W.t d b < W.t d c) :=
+  wedge_core g sp sq.2.1 fun _ hr => sq.barrier hr sp.2.2.2.2.1 ht
+
+/-- An open ray stays strictly separated from any wire starting above it. -/
+lemma wedge_end {strict : Prop} (g : W.Gap a u p q) (sp : W.Step d p a b)
+    (hq : q ∈ onLine P a) (n : ¬ ∃ c, W.Step d q a c) :
+    W.Extreme b u p ∧ W.Nearest b d u p q strict := by
+  refine wedge_core g sp hq ?_
+  intro r hr he
+  have ne : q ≠ r := by intro eq; subst q; exact he.false
+  let l := joinPair (q,r)
+  have hl : l ∈ spanned P := join_mem (mem_onLine.mp hq).1 hr ne
+  have hm : q ∈ l := left_mem_affineSpan_pair _ _ _
+  have ht := no_step sp.1 hq n hl hm
+  have hz := (W.at_iff hl hm d u (q := r)).mpr (right_mem_affineSpan_pair _ _ _)
+  have hk : W.k u q < W.k u r := by
+    by_contra! h
+    have := mul_le_mul_of_nonneg_left h (sub_nonneg.mpr ht)
+    linarith [W.diff d u l a q,W.diff d u l a r]
+  have hv : W.h d u b q < W.h d u b r := by
+    have := mul_lt_mul_of_pos_left hk (sub_pos.mpr sp.2.2.2.2.1)
+    linarith [W.diff d u a b q,W.diff d u a b r]
+  exact ⟨hv.le, fun _ => hv⟩
 
 end Orchard.Sweep

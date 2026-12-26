@@ -43,6 +43,23 @@ open Orchard
 #print axioms StarCover.large_conic
 #print axioms intermediate
 #print axioms proposition_5_3_weak
+#print axioms Rotation.State.advance
+#print axioms Sweep.loss_estimate
+#print axioms Competitive.budget
+#print axioms Competitive.open_bound
+#print axioms Competitive.rough_flags
+#print axioms Sweep.boundary_limit
+#print axioms Competitive.cover
+#print axioms removed_limit
+#print axioms dominant_component
+#print axioms conic_bounds
+#print axioms small_conic
+#print axioms concentrated
+#print axioms through_double
+#print axioms rigidity
+#print axioms extremal_near
+#print axioms Competitive.exact
+#print axioms competitive_exact
 #print axioms orchard
 #print axioms theorem_1_3
 #print axioms orchard_exact
@@ -76,6 +93,23 @@ open Orchard
 #check star_cover
 #check intermediate
 #check proposition_5_3_weak
+#check Rotation.State.advance
+#check Sweep.loss_estimate
+#check Competitive.budget
+#check Competitive.open_bound
+#check Competitive.rough_flags
+#check Sweep.boundary_limit
+#check Competitive.cover
+#check removed_limit
+#check dominant_component
+#check conic_bounds
+#check small_conic
+#check concentrated
+#check through_double
+#check rigidity
+#check extremal_near
+#check Competitive.exact
+#check competitive_exact
 #check orchard
 #check theorem_1_3
 #check orchard_exact
@@ -108,9 +142,14 @@ open Orchard
 #print WeakStructure
 #print SlowStructure
 #print OrchardFrom
+#print Competitive
+#print CoverBudget
+#print coarseThreshold
+#print n₀
 
 #eval n₀
-example : n₀ = 21778071482940061661655974875633165533184 := by decide
+example : n₀ = (9*50+18)*50 := by decide
+example : n₀ = 23400 := by decide
 example : orchardNumber 7 = 5 := by decide
 example : orchardNumber 9 = 10 := by decide
 example : orchardNumber 14 = 26 := by decide

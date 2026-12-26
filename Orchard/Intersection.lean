@@ -2,8 +2,8 @@ module
 
 public import Orchard.Eliminate
 
-/-! A weak, fully effective intersection estimate, sufficient here.
-The count overestimates by allowing two points for every projected root. -/
+/-! Cubic intersection via elimination with multiplicities. Two points over
+one abscissa use a double root. A common point at infinity lowers the degree. -/
 @[expose] public section
 noncomputable section
 namespace Orchard
@@ -94,28 +94,126 @@ lemma index_unique {p q : Hom} (hp : p ≠ 0) (hq : q ≠ 0)
   refine ⟨z/w,div_ne_zero hz hw,?_⟩
   rw [aff_scale x y z hz,aff_scale u v w hw,smul_smul,div_mul_cancel₀ _ hw,hx,hy]
 
-lemma index_mem (D : Rem W G) {p : Hom} (h : equation W p = 0) (hg : G.eval p = 0)
-    (hn : elim W D.a D.b ≠ 0) :
-    index W p ∈ insertNone ((elim W D.a D.b).roots.toFinset ×ˢ (univ : Finset Bool)) := by
-  rcases p with ⟨x,y,z⟩
-  by_cases hz : z = 0
-  · simp [index,hz]
-  rw [aff_scale _ _ _ hz,scale_equation] at h
-  rw [aff_scale _ _ _ hz,eval_smul,D.eq] at hg
-  have hw := (mul_eq_zero.mp h).resolve_left (pow_ne_zero 3 hz)
-  have hu := (mul_eq_zero.mp hg).resolve_left (pow_ne_zero 3 hz)
-  rw [hw,mul_zero,add_zero] at hu
-  simp [index,hz,hn,elim_root hw hu]
+lemma elim_eight {a b : ℝ[X]} (ha : a.natDegree ≤ 4) (hb : b.natDegree ≤ 2) :
+    (elim W a b).natDegree ≤ 8 := by
+  have hl : (lin W).natDegree ≤ 1 := by unfold lin; compute_degree
+  have ht : (2*a-lin W*b).natDegree ≤ 4 := by
+    apply (natDegree_sub_le _ _).trans
+    refine max_le ?_ ((natDegree_mul_le).trans (by omega))
+    exact natDegree_mul_le.trans (by simpa)
+  apply (natDegree_sub_le _ _).trans
+  simp only [natDegree_pow,max_le_iff]
+  exact ⟨by omega,natDegree_mul_le.trans (by rw [delta_deg,natDegree_pow]; omega)⟩
+
+lemma elim_twice {a b : ℝ[X]} (hn : elim W a b ≠ 0) {t u v : ℝ} (ne : u ≠ v)
+    (hu : a.eval t + b.eval t*u = 0) (hv : a.eval t + b.eval t*v = 0) :
+    2 ≤ (elim W a b).roots.count t := by
+  have eb : b.eval t = 0 := (mul_eq_zero.mp
+    (show b.eval t * (u-v) = 0 by linarith)).resolve_right (sub_ne_zero.mpr ne)
+  have ea : a.eval t = 0 := by simpa [eb] using hu
+  have da : X - C t ∣ a := dvd_iff_isRoot.mpr ea
+  have db : X - C t ∣ b := dvd_iff_isRoot.mpr eb
+  rw [count_roots,le_rootMultiplicity_iff hn,elim]
+  exact dvd_sub (pow_dvd_pow_of_dvd (dvd_sub (dvd_mul_of_dvd_right da _)
+    (dvd_mul_of_dvd_right db _)) _) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd db _) _)
+
+lemma finite_fibres (D : Rem W G) (hn : elim W D.a D.b ≠ 0) (A : Finset Point)
+    (x y : Point → ℝ) (hi : ∀ p ∈ A, ∀ q ∈ A, x p = x q → y p = y q → p = q)
+    (hc : ∀ p ∈ A, equation W (aff (x p) (y p)) = 0)
+    (hr : ∀ p ∈ A, D.a.eval (x p) + D.b.eval (x p) * y p = 0) :
+    A.card ≤ (elim W D.a D.b).natDegree := by
+  let R := (elim W D.a D.b).roots
+  have hm : Set.MapsTo x (A : Set Point) R.toFinset := by
+    intro p hp
+    exact Multiset.mem_toFinset.mpr ((mem_roots hn).mpr (elim_root (hc p hp) (hr p hp)))
+  have hf (t : ℝ) (ht : t ∈ R.toFinset) :
+      (A.filter fun p => x p = t).card ≤ R.count t := by
+    let B := A.filter fun p => x p = t
+    have hp : 0 < R.count t := Multiset.count_pos.mpr (Multiset.mem_toFinset.mp ht)
+    by_cases hB : B.card ≤ 1
+    · exact hB.trans hp
+    obtain ⟨p,hp,q,hq,ne⟩ := one_lt_card.mp (lt_of_not_ge hB)
+    obtain ⟨ha,ep⟩ := mem_filter.mp hp
+    obtain ⟨hb,eq⟩ := mem_filter.mp hq
+    have en : y p ≠ y q := fun e => ne (hi p ha q hb (ep.trans eq.symm) e)
+    have hu : 2 ≤ R.count t := elim_twice hn en (by rw [← ep]; exact hr p ha)
+      (by rw [← eq]; exact hr q hb)
+    have hs : B.card ≤ ({y p,W.negY t (y p)} : Finset ℝ).card := by
+      apply card_le_card_of_injOn y
+      · intro r h
+        obtain ⟨ha',er⟩ := mem_filter.mp h
+        have h₁ := aff_eq.mp (hc r ha')
+        have h₂ := aff_eq.mp (hc p ha)
+        rw [er] at h₁
+        rw [ep] at h₂
+        rw [mem_coe,mem_insert,mem_singleton]
+        exact WeierstrassCurve.Affine.Y_eq_of_X_eq h₁ h₂ rfl
+      intro r hr s hs e
+      exact hi r (mem_filter.mp hr).1 s (mem_filter.mp hs).1
+        ((mem_filter.mp hr).2.trans (mem_filter.mp hs).2.symm) e
+    exact (hs.trans ((card_insert_le _ _).trans (by simp))).trans hu
+  rw [card_eq_sum_card_fiberwise hm]
+  apply (sum_le_sum hf).trans
+  rw [Multiset.toFinset_sum_count_eq]
+  exact card_roots' _
+
+lemma all_fibres (D : Rem W G) (hn : elim W D.a D.b ≠ 0)
+    (S : Finset Point) (p : Point → Hom) (hp : ∀ x, p x ≠ 0)
+    (hi : ∀ x y, samePoint (p x) (p y) → x = y)
+    (h : ∀ x ∈ S, equation W (p x) = 0) (hg : ∀ x ∈ S, G.eval (p x) = 0) :
+    S.card ≤ 9 := by
+  let A := S.filter fun i => (p i).2.2 ≠ 0
+  let B := S.filter fun i => (p i).2.2 = 0
+  let x := fun i => (p i).1 / (p i).2.2
+  let y := fun i => (p i).2.1 / (p i).2.2
+  have he (i) (ha : i ∈ A) : p i = (p i).2.2 • aff (x i) (y i) :=
+    aff_scale _ _ _ (mem_filter.mp ha).2
+  have hc (i) (ha : i ∈ A) : equation W (aff (x i) (y i)) = 0 := by
+    have hh := h i (mem_filter.mp ha).1
+    rw [he i ha,scale_equation] at hh
+    exact (mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (mem_filter.mp ha).2)
+  have ht : A.card ≤ (elim W D.a D.b).natDegree := by
+    apply finite_fibres D hn A x y _ hc
+    · intro i ha
+      have hh := hg i (mem_filter.mp ha).1
+      rw [he i ha,eval_smul,D.eq,hc i ha,mul_zero,add_zero] at hh
+      exact (mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (mem_filter.mp ha).2)
+    intro i ha j hb hx hy
+    apply hi
+    refine ⟨(p i).2.2 / (p j).2.2,div_ne_zero (mem_filter.mp ha).2 (mem_filter.mp hb).2,?_⟩
+    calc
+      _ = (p i).2.2 • aff (x i) (y i) := he i ha
+      _ = ((p i).2.2 / (p j).2.2) • ((p j).2.2 • aff (x j) (y j)) := by
+        rw [smul_smul,div_mul_cancel₀ _ (mem_filter.mp hb).2,hx,hy]
+      _ = _ := congrArg _ (he j hb).symm
+  have hb (i) (hi : i ∈ B) : samePoint (p i) inf :=
+    index_unique (hp i) (by simp [inf]) (h _ (mem_filter.mp hi).1) (by simp [equation,inf])
+      (by simp [index,inf,(mem_filter.mp hi).2])
+  have hu : B.card ≤ 1 := by
+    apply card_le_one.mpr
+    intro i hi' j hj
+    exact hi _ _ (index_unique (hp i) (hp j) (h _ (mem_filter.mp hi').1)
+      (h _ (mem_filter.mp hj).1) (by simp [index,(mem_filter.mp hi').2,(mem_filter.mp hj).2]))
+  have hd : B.card + A.card = S.card := card_filter_add_card_filter_not (fun i => (p i).2.2 = 0)
+  rcases B.eq_empty_or_nonempty with hz|⟨i,hi'⟩
+  · rw [hz,card_empty] at hd
+    have := elim_degrees (W := W) D.da D.db
+    omega
+  obtain ⟨s,hs,es⟩ := hb i hi'
+  have hh := hg i (mem_filter.mp hi').1
+  rw [es,eval_smul] at hh
+  have := elim_eight (W := W) D.da (D.db_inf ((mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ hs)))
+  omega
 
 end WS
 
 open WS
 
 /-- If a second cubic passes through a point off an irreducible cubic,
-then the two have at most 19 common affine points. -/
+then the two have at most nine common affine points. -/
 theorem cubic_intersection {F G : CubicForm} (hf : F.irred)
     {a : Point} (ha : F.eval (liftPt a) ≠ 0) (hg : G.eval (liftPt a) = 0)
-    (P : Finset Point) : (onCubic (onCubic P F) G).card ≤ 19 := by
+    (P : Finset Point) : (onCubic (onCubic P F) G).card ≤ 9 := by
   obtain ⟨W,⟨N⟩⟩ := WS.normal_form hf
   let H := pullback G N.M
   obtain ⟨D⟩ := remainder W H
@@ -137,20 +235,11 @@ theorem cubic_intersection {F G : CubicForm} (hf : F.irred)
     rw [he] at e
     exact (mul_eq_zero.mp e).resolve_left N.nz
   have hp (x) : p x ≠ 0 := by simpa [p] using lift_nonzero x
-  let T := (elim W D.a D.b).roots.toFinset
-  have hT : T.card ≤ 9 := (Multiset.toFinset_card_le _).trans
-    ((card_roots' _).trans (elim_degrees D.da D.db))
-  have hu : S.card ≤ (insertNone (T ×ˢ (univ : Finset Bool))).card := by
-    apply card_le_card_of_injOn (fun x => index W (p x))
-    · intro x hx
-      exact index_mem D (h x hx) ((he' x).trans (mem_filter.mp hx).2) hn
-    · intro x hx y hy hxy
-      obtain ⟨s,_,e⟩ := index_unique (hp x) (hp y) (h x hx) (h y hy) hxy
-      unfold p at e
-      rw [← map_smul] at e
-      exact lift_cancel (N.M.symm.injective e)
-  rw [card_insertNone,card_product,card_univ,Fintype.card_bool] at hu
-  change S.card ≤ 19
-  omega
+  apply all_fibres D hn S p hp _ h (fun x hx => (he' x).trans (mem_filter.mp hx).2)
+  intro x y e
+  obtain ⟨s,_,e⟩ := e
+  unfold p at e
+  rw [← map_smul] at e
+  exact lift_cancel (N.M.symm.injective e)
 
 end Orchard

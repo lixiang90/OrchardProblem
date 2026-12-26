@@ -40,12 +40,12 @@ lemma State.covers (s : D.State F x) (h : D.Ready x) : ∀ p ∈ onLine P x.l, Z
   · exact s.q
   exact s.r
 
-lemma State.step (s : D.State F x) (h : D.Safe x) (h' : D.Safe (D.next x)) :
+lemma State.advance (s : D.State F x) (ht : D.Ready x) (ht' : D.Ready (D.next x))
+    (hs : D.Ready (D.above x)) (hs' : D.Ready (D.above (D.next x))) :
     D.State F (D.next x) := by
-  have ht := h.ready
-  have hu := ht.move_up h'.ready
-  have hv := ht.move_down h'.ready
-  have hd := h.up.move_up (by rw [hu]; exact h'.up)
+  have hu := ht.move_up ht'
+  have hv := ht.move_down ht'
+  have hd := hs.move_up (by rw [hu]; exact hs')
   have hr := (ht.hex s.p s.q s.r s.qp s.rp s.u s.v).mp s.qn
   have hu' : ZeroAt F (D.above (D.next x)).p := by rw [← hu,next_p]; exact s.u
   have hv' : ZeroAt F (D.below (D.next x)).p := by rw [← hv,next_p]; exact s.v
@@ -55,11 +55,14 @@ lemma State.step (s : D.State F x) (h : D.Safe x) (h' : D.Safe (D.next x)) :
   have hw : ZeroAt F (D.q (D.prev (D.next x))) := by rw [prev_next]; exact s.q
   have hz : ZeroAt F (D.r (D.prev (D.next x))) := by rw [prev_next]; exact s.r
   refine ⟨hp',s.qn,hr,hw,hz,hu',hv',hd',?_⟩
-  apply (h'.ready.hex hp' s.qn hr hw hz hu' hv').mpr
+  apply (ht'.hex hp' s.qn hr hw hz hu' hv').mpr
   obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := ht.above_data
-  have he := h.up.hex (F := F) s.u (by rw [h₁]; exact s.q) (by rw [h₂]; exact hr)
+  have he := hs.hex (F := F) s.u (by rw [h₁]; exact s.q) (by rw [h₂]; exact hr)
     (by rw [h₃]; exact s.qp) (by rw [h₄]; exact s.r) s.d (by rw [h₅]; exact s.p)
-  rw [hu,h'.ready.above_data.1,h'.ready.above_data.2.1] at he
+  rw [hu,ht'.above_data.1,ht'.above_data.2.1] at he
   exact he.mp s.qn
+
+lemma State.step (s : D.State F x) (h : D.Safe x) (h' : D.Safe (D.next x)) :
+    D.State F (D.next x) := s.advance h.ready h'.ready h.up h'.up
 
 end Orchard.Rotation

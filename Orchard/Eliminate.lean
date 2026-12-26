@@ -66,6 +66,7 @@ structure Rem (W : Curve) (H : CubicForm) where
   b : ℝ[X]
   da : a.natDegree ≤ 4
   db : b.natDegree ≤ 3
+  db_inf : H.eval inf = 0 → b.natDegree ≤ 2
   r : ℝ
   s : ℝ
   t : ℝ
@@ -86,10 +87,16 @@ lemma remainder (W : Curve) (H : CubicForm) : Nonempty (Rem W H) := by
   let T := C (e-b*W.a₁)*X + C (i-b*W.a₃)
   let A := C a*X^3 + C f*X^2 + C g*X + C c + T*rhs W
   let B := C d*X^2 + C k*X + C j + C b*rhs W - T*lin W
-  refine ⟨⟨A,B,?_,?_,e-b*W.a₁,b,i-b*W.a₃,?_⟩⟩
+  refine ⟨⟨A,B,?_,?_,?_,e-b*W.a₁,b,i-b*W.a₃,?_⟩⟩
   · unfold A T rhs
     compute_degree
   · unfold B T rhs lin
+    compute_degree
+  · intro he
+    have hb : b = 0 := he
+    unfold B T lin
+    rw [hb]
+    simp only [map_zero,zero_mul,add_zero]
     compute_degree
   intro x y
   have hh := frame_eval H unitX unitY unitZ x y 1

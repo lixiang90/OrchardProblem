@@ -194,7 +194,7 @@ theorem real_cubic_facts (groups : RealGroupLaw) : RealCubicFacts := by
 
 /-- The only remaining geometric dependencies of this route to 1.3 are
 the intermediate structure result, the real cubic group law and its torsion counts. -/
-theorem orchard_from_classical_inputs (s : IntermediateStructure) (groups : RealGroupLaw) : OrchardFrom n₀ :=
+theorem orchard_from_classical_inputs (s : IntermediateStructure) (groups : RealGroupLaw) : OrchardFrom coarseThreshold :=
   theorem_1_3_of_geometry s (real_cubic_facts groups)
 
 end Orchard

@@ -104,11 +104,11 @@ theorem group_law (h : CubicClassification) : RealGroupLaw := by
 
 /-- The numerical orchard result using only two named external hypotheses. -/
 theorem orchard_via_classification (intermediate : IntermediateStructure) (groups : CubicClassification) :
-    OrchardFrom n₀ :=
+    OrchardFrom coarseThreshold :=
   orchard_from_classical_inputs intermediate (group_law groups)
 
 theorem orchard_max_via_classification (intermediate : IntermediateStructure) (groups : CubicClassification)
-    (n : ℕ) (hn : n₀ ≤ n) :
+    (n : ℕ) (hn : coarseThreshold ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) :=
   exact_maximum intermediate (real_cubic_facts (group_law groups)) n hn
 

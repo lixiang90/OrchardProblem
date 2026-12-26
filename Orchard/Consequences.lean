@@ -140,10 +140,10 @@ theorem converse_1_5 (poly : PolygonFacts) (h : Model X) (P : Finset Point) :
 
 /-- Combined upper and lower assertions for the numerical threshold. -/
 theorem exact_maximum (s : IntermediateStructure) (facts : RealCubicFacts)
-    (n : ℕ) (hn : n₀ ≤ n) :
+    (n : ℕ) (hn : coarseThreshold ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) := by
   constructor
-  · obtain ⟨P,hp,ht,_⟩ := attain n ((show 3 ≤ n₀ by decide).trans hn)
+  · obtain ⟨P,hp,ht,_⟩ := attain n ((show 3 ≤ coarseThreshold by decide).trans hn)
     exact ⟨P,hp,ht⟩
   · rintro t ⟨P,hp,rfl⟩
     subst n

@@ -109,7 +109,7 @@ theorem to_geometry (s : IntermediateStructure) (facts : RealCubicFacts) : Geome
   · exact Or.inr (cover_data h (by norm_num) (by norm_num))
 
 /-- Theorem 1.3, conditional only on the displayed external geometry. -/
-theorem theorem_1_3_of_geometry (s : IntermediateStructure) (facts : RealCubicFacts) : OrchardFrom n₀ :=
+theorem theorem_1_3_of_geometry (s : IntermediateStructure) (facts : RealCubicFacts) : OrchardFrom coarseThreshold :=
   orchard_of_geometry (to_geometry s facts)
 
 end Orchard
