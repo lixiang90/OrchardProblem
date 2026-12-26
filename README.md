@@ -5,15 +5,15 @@
 对实平面有限点集 $P$，记 $N_k(P)$ 为恰好包含 $k$ 个给定点的直线条数。本工程在 Lean 中无条件证明了定理 1.3。一个充分阈值和对应的最大值为
 
 $$
-n_0=6592,\qquad
+n_0=2188,\qquad
 \max_{|P|=n} N_3(P)=\left\lfloor n(n-3)/6\right\rfloor+1\quad(n\ge n_0).
 $$
 
-[定理入口](Orchard/Complete.lean) 同时给出上界、取等构造对应的最大值和等号判据。[独立验收](Statement.lean) 把计数展开为取不同点对、生成仿射直线、去重并筛选恰有三个给定点的直线。定理 1.3 的上界只要求基数条件。$6592$ 是充分阈值。结合十九点反例，最小阈值 $n_*$ 满足 $20\le n_*\le6592$。
+[定理入口](Orchard/Complete.lean) 同时给出上界、取等构造对应的最大值和等号判据。[独立验收](Statement.lean) 把计数展开为取不同点对、生成仿射直线、去重并筛选恰有三个给定点的直线。定理 1.3 的上界只要求基数条件。$2188$ 是充分阈值。结合十九点反例，最小阈值 $n_*$ 满足 $20\le n_*\le2188$。
 
-[最小阈值](Orchard/Range.lean) 的区间已经由 Lean 验证。$n=7,11,16,19$ 各有一个超过公式的构造。$19$ 点的例子至少有 $52$ 条三点直线，公式只给 $51$。对于 $20\le n\le6591$，本工程给出潜在反例必须满足的几何限制，尚未排除全部反例。见[例外与适用范围](Examples.zh.md)。
+[最小阈值](Orchard/Range.lean) 的区间已经由 Lean 验证。$n=7,11,16,19$ 各有一个超过公式的构造。$19$ 点的例子至少有 $52$ 条三点直线，公式只给 $51$。对于 $20\le n\le2187$，本工程给出潜在反例必须满足的几何限制，尚未排除全部反例。对所有落在同一条三次曲线上的点集，已从 $n=20$ 开始证明上界。这里允许可约曲线和奇点。见[例外与适用范围](Examples.zh.md)。
 
-[几何证明](Geometry.zh.md) 说明命题 5.3 在 $K=1$ 时的弱化形式及不可约实三次曲线的弦切群律。[计数与阈值](Proof.zh.md) 说明如何控制长直线、排除大二次曲线、估计三次曲线外点并计算出阈值 $6592$。工程另有涉及定理 1.2、1.4、1.5 和推论 1.6 的结果，完整结构定理 1.5 的正向分类仍是独立的待证问题。
+[几何证明](Geometry.zh.md) 说明命题 5.3 在 $K=1$ 时的弱化形式及不可约实三次曲线的弦切群律。[计数与阈值](Proof.zh.md) 说明如何控制长直线、排除大二次曲线、估计三次曲线外点并计算出阈值 $2188$。工程另有涉及定理 1.2、1.4、1.5 和推论 1.6 的结果，完整结构定理 1.5 的正向分类仍是独立的待证问题。
 
 ## 复现与审计
 
@@ -29,7 +29,7 @@ lake env lean -DwarningAsError=true Audit.lean
 
 首次获取依赖与缓存需要网络。源码压缩包省略了 `.lake`、Lean 工具链、下载缓存和原始论文。形式化证明只依赖 Lean 和 mathlib，源码入口为 [Orchard.lean](Orchard.lean)。
 
-[Audit.lean](Audit.lean) 同时打印主要声明的类型、外部前提的定义、内核公理依赖和阈值十进制展开。最近一次运行记录见 [Verification.txt](Verification.txt)。源码没有 `sorry`、`admit`、自行声明的公理或 `native_decide`。两个验收文件合共 99 条 `#print axioms` 结果只列出 `propext`、`Classical.choice` 和 `Quot.sound`。**定理的参数不会出现在公理列表里**，需要一并查看 `#check` 和 `#print`。
+[Audit.lean](Audit.lean) 同时打印主要声明的类型、外部前提的定义、内核公理依赖和阈值十进制展开。最近一次运行记录见 [Verification.txt](Verification.txt)。源码没有 `sorry`、`admit`、自行声明的公理或 `native_decide`。两个验收文件合共 122 条 `#print axioms` 结果只列出 `propext`、`Classical.choice` 和 `Quot.sound`。**定理的参数不会出现在公理列表里**，需要一并查看 `#check` 和 `#print`。
 
 [verify.py](verify.py) 提供可选的隔离复验。安装 Python 3.10 或更新版本后，在 `lake build` 完成的工程中运行 `lake env python -X utf8 verify.py`。脚本把原有项目编译目录移出搜索路径，在临时目录重编全部项目模块，运行两份验收文件并逐项比对公理清单。脚本另输出所检查的源码和构建输入的 SHA-256，便于对照记录。
 
@@ -43,27 +43,30 @@ lake env lean -DwarningAsError=true Audit.lean
 | 定理 1.2 | `dirac_motzkin`，`theorem_1_2` | 由 `FullStructure` 推出充分大时 $2N_2(P)\ge n$。给出 `StructureAtOne b` 时，阈值可取 $61b+109$ |
 | 定理 1.2 取等 | `dirac_attain` | 无外部前提。对任意 $m\ge4$，构造 $2m$ 个非共线实点，恰有 $m$ 条普通直线 |
 | 定理 1.3 具体阈值 | `orchard_real`，`orchard_max` | 无外部前提。`theorem_1_3` 和 `orchard_exact` 给出含实数下取整的上界及 `IsGreatest` 最大值 |
-| 定理 1.3 构造与反例 | `attain`，`four_exceptions`，`least_cutoff` | 无外部前提。所有 $n\ge3$ 均可达到 $T(n)$。七、十一、十六和十九点的构造超过 $T(n)$，最小阈值属于 $[20,6592]$ |
+| 定理 1.3 构造与反例 | `attain`，`four_exceptions`，`least_cutoff` | 无外部前提。所有 $n\ge3$ 均可达到 $T(n)$。七、十一、十六和十九点的构造超过 $T(n)$，最小阈值属于 $[20,2188]$ |
 | 小规模与潜在反例 | `seven_exact`，`sixteen_exact`，`possible_exception` | 七点最大值为 6，十六点最大值为 37。给出 $n\ge20$ 时潜在反例的三次曲线与陪集限制 |
-| 第 9 节等号 | `extremal_coset`，`extremal_iff` | 无外部前提。对 $n\ge 6592$，达到 $T(n)$ 当且仅当是满足 $3g\in H$ 的三次曲线陪集 $H+g$ 并且 $N_2(P)<n$ |
+| 三次曲线与附近的点集 | `all_cubics`，`near_irreducible`，`near_reducible` | $n\ge20$ 时同一三次曲线上的点集满足上界。若有 $b$ 个曲线外点，不可约时 $n\ge13b+25$ 足够，可约时 $n\ge7b+16$ 足够 |
+| 删点和补点 | `edited_coset`，`one_replacement` | 给出对删除数和添加数的统一条件。$n\ge20$ 时，从闭合陪集中任意替换一个点不能构成反例 |
+| 二十点 | `twenty_cases` | 若能超过公式，则没有五点或更多点共线，$(N_2,N_3,N_4)$ 只剩四种可能 |
+| 第 9 节等号 | `extremal_coset`，`extremal_iff` | 无外部前提。对 $n\ge 2188$，达到 $T(n)$ 当且仅当是满足 $3g\in H$ 的三次曲线陪集 $H+g$ 并且 $N_2(P)<n$ |
 | 定理 1.4 | `theorem_1_4` | 由 `FullStructure` 得到至多 $BK$ 个例外点，可约三次曲线也允许 |
 | 定理 1.5 正向 | `FullStructure` | 已形式化命题，尚未证明。三类模型为共线集、正多边形及其方向点、三次曲线陪集 |
 | 定理 1.5 逆向 | `model_bound` | 对任一模型 $X$ 和点集 $P$，无外部前提证明 $N_2(P)\le(10+2\lvert X\triangle P\rvert)\lvert P\rvert$。若修改数为 $O(K)$ 且 $K\ge1$，得到 $O(Kn)$ |
 | 推论 1.6 | `corollary_1_6` | 由 `FullStructure` 推得，每个 $\varepsilon>0$ 对充分大的 $n$ 至多须修改 $\varepsilon n$ 个点。所得模型满足 $N_2(X)\le \lvert X\rvert+21$ |
 
-推论中的增长条件写为 $K\ge1,\ \exp(\exp(K^d))\le n$，即 $K\le(\log\log n)^{1/d}$。这里沿用修改后点集的大小 $|X|$ 来表述模型的普通直线数。定理 1.2 的阈值依赖单独的结构常数，$6592$ 只用于定理 1.3。
+推论中的增长条件写为 $K\ge1,\ \exp(\exp(K^d))\le n$，即 $K\le(\log\log n)^{1/d}$。这里沿用修改后点集的大小 $|X|$ 来表述模型的普通直线数。定理 1.2 的阈值依赖单独的结构常数，$2188$ 只用于定理 1.3。
 
 ## 定理 1.3 的证明入口
 
 [Complete.lean](Orchard/Complete.lean) 给出的上界类型如下。对 $n\ge3$，$\lfloor\cdot\rfloor_+$ 在这里与通常的向下取整相同。
 
 ```lean
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 6592 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 2188 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1
 ```
 
 * [Isolated](Orchard/Isolated.lean) 和 [Packed](Orchard/Packed.lean) 将完整覆盖所需的三次曲线总数控制在 $29n$ 以内。[Pruning](Orchard/Pruning.lean) 与 [Concentration](Orchard/Concentration.lean) 由此给出 $n\ge8091$ 的证明。
-* 对于 $6592\le n\le8091$，[Sparse](Orchard/Sparse.lean) 只保留可以沿规则段传播的三次曲线，并对遗漏点逐个计数。[Charge](Orchard/Charge.lean) 和 [Refine](Orchard/Refine.lean) 证明存在一条不可约三次曲线，至多漏掉 245 个点。两段证明都用 [Extremal](Orchard/Extremal.lean) 的刚性定理消去例外点。
+* 对于 $2188\le n\le8091$，[Horizon](Orchard/Horizon.lean)、[Square](Orchard/Square.lean) 和 [Prices](Orchard/Prices.lean) 利用扫线图的末端顺序和普通交点的四个邻点，得到总数至多 $19n$ 的完整覆盖及一族带权的部分覆盖估计。[Refine](Orchard/Refine.lean) 用权重 $145,12,9$ 依次排除长直线的影响、找到至少含 147 个点的不可约三次曲线、把曲线外点数压到 146 以内。[Pencil](Orchard/Pencil.lean) 和 [Extremal](Orchard/Extremal.lean) 再证明取等时不会留下曲线外点。
 * `intermediate : IntermediateStructure` 在 [LocalCover](Orchard/LocalCover.lean) 中证明。[命题 5.3](https://arxiv.org/pdf/1208.4714v3#page=36) 的第二种覆盖只保留直线并集外的点数上界。`proposition_5_3_weak` 展开三个分支。利用这三个分支得到的旧阈值 $2^{134}$ 保留在 `coarseThreshold` 中。新证明直接使用局部覆盖的计数，避开了三分支中的大常数。
 * `cubic_law : CubicLaw` 在 [GroupLaw](Orchard/GroupLaw.lean) 中证明。先证明存在光滑实拐点，再化到 Weierstrass 方程，用 mathlib 的光滑点群实现 [GroupChart](Orchard/Structure.lean)。包含带奇点的不可约三次曲线和无穷远点。见[原文第 2 节](https://arxiv.org/pdf/1208.4714v3#page=15)。
 * [Torsion](Orchard/Torsion.lean) 的 `GroupChart.torsion` 证明两种挠点界。[Extremal](Orchard/Extremal.lean) 与 [Cosets](Orchard/Cosets.lean) 给出刚性和等号条件。计数部分的参数化引理保留在名称后缀为 `_of_inputs` 或 `_of_geometry` 的声明中。
@@ -84,5 +87,6 @@ lake env leanchecker -v Orchard
 * [Defect](Orchard/Defect.lean) 的 `missing_matching` 是显式计数的关键。[Triples](Orchard/Triples.lean)、[Chords](Orchard/Chords.lean)、[Pencil](Orchard/Pencil.lean) 和 [Threshold](Orchard/Threshold.lean) 分别处理重复点、几何三点线、例外点和阈值运算。
 * [Polar](Orchard/Polar.lean)、[Discriminant](Orchard/Discriminant.lean) 和 [Tangents](Orchard/Tangents.lean) 证明奇点至多一个，并用次数至多六的非零判别式控制切线条数。
 * [CubicParam](Orchard/CubicParam.lean) 与 [Sharp](Orchard/Sharp.lean) 给出循环群的平面实现。[Cosets](Orchard/Cosets.lean) 保留陪集中的实际拐点数，并验证 v3 命题 2.6 平移计数的两个例外。[Seven](Orchard/Seven.lean) 逐条验证七点反例。[Algebraic](Orchard/Algebraic.lean)、[Certificate](Orchard/Certificate.lean) 和 [Examples](Orchard/Examples.lean) 用精确代数坐标验证其余三个反例。[Small](Orchard/Small.lean) 证明最小阈值至少为 20，[Extensions](Orchard/Extensions.lean) 研究在三次曲线陪集上增加点能否产生其他反例。
+* [Diagonal](Orchard/Diagonal.lean)、[AllCubics](Orchard/AllCubics.lean) 和 [Nearby](Orchard/Nearby.lean) 给出三次曲线上的上界和曲线外点的限制。[Edits](Orchard/Edits.lean) 允许同时删点和补点。[Twenty](Orchard/Twenty.lean) 用偶数点集的关联计数筛选二十点反例。
 * [Polygon](Orchard/Polygon.lean)、[Wheel](Orchard/Wheel.lean)、[PolygonFacts](Orchard/PolygonFacts.lean) 和 [Even](Orchard/Even.lean) 处理正多边形及方向点。[Ordinary](Orchard/Ordinary.lean) 和 [Regular](Orchard/Regular.lean) 控制增删点对普通直线的影响。
 * [Geometry](Orchard/Geometry.lean) 中的三次式是非零三线性型的对角取值，`irred` 排除整条实射影直线。有限射影模型和给定点集用共同仿射坐标图表示。[Consequences](Orchard/Consequences.lean) 和 [Corollary](Orchard/Corollary.lean) 处理结构定理的应用。

@@ -65,7 +65,29 @@ open Orchard
 #print axioms Sweep.packed
 #print axioms Competitive.sparse
 #print axioms slack_limit
-#print axioms conic_186
+#print axioms Sweep.lost_limit
+#print axioms Sweep.horizon
+#print axioms Sweep.opposite_obstruction
+#print axioms Sweep.square_one
+#print axioms Sweep.square_count
+#print axioms Sweep.count_starts
+#print axioms Sweep.edge_cost
+#print axioms Sweep.prices
+#print axioms Competitive.cover19
+#print axioms Competitive.price
+#print axioms Chords.pencil_sharp
+#print axioms exterior_penalty
+#print axioms diagonal_average
+#print axioms chord_twenty
+#print axioms reducible_count
+#print axioms all_cubics
+#print axioms near_irreducible
+#print axioms near_reducible
+#print axioms edited_coset
+#print axioms one_replacement
+#print axioms even_excess
+#print axioms twenty_cases
+#print axioms conic_131
 #print axioms point_cost
 #print axioms external_cost
 #print axioms big_component
@@ -138,7 +160,29 @@ open Orchard
 #check Sweep.packed
 #check Competitive.sparse
 #check slack_limit
-#check conic_186
+#check Sweep.lost_limit
+#check Sweep.horizon
+#check Sweep.opposite_obstruction
+#check Sweep.square_one
+#check Sweep.square_count
+#check Sweep.count_starts
+#check Sweep.edge_cost
+#check Sweep.prices
+#check Competitive.cover19
+#check Competitive.price
+#check Chords.pencil_sharp
+#check exterior_penalty
+#check diagonal_average
+#check chord_twenty
+#check reducible_count
+#check all_cubics
+#check near_irreducible
+#check near_reducible
+#check edited_coset
+#check one_replacement
+#check even_excess
+#check twenty_cases
+#check conic_131
 #check point_cost
 #check external_cost
 #check big_component
@@ -191,6 +235,9 @@ open Orchard
 #print Competitive
 #print CoverBudget
 #print omitted
+#print billAt
+#print regularPart
+#print excess
 #print exceptional
 #print maximumAt
 #print coarseThreshold
@@ -198,11 +245,12 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 27*244+4 := by decide
-example : n₀ = 6592 := by decide
+example : n₀ = 15*145+13 := by decide
+example : n₀ = 2188 := by decide
 example : orchardNumber 11 = 15 := by decide
 example : orchardNumber 16 = 35 := by decide
 example : orchardNumber 19 = 51 := by decide
+example : orchardNumber 20 = 57 := by decide
 example : orchardNumber 7 = 5 := by decide
 example : orchardNumber 9 = 10 := by decide
 example : orchardNumber 14 = 26 := by decide

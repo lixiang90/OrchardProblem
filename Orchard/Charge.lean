@@ -14,42 +14,31 @@ variable {P : Finset Point} {T : Point → Finset CubicForm} {p : Point} {b : �
 
 def slack (P : Finset Point) := 4*P.card - (fans P (exceptions P)).card
 
-lemma slack_limit (h : Competitive P) : 108*(removed P 55).card ≤ slack P := by
+lemma slack_limit (h : Competitive P) : 26*(removed P 14).card ≤ slack P := by
   have hh (l) (hl : l ∈ exceptions P) : 2*(onLine P l).card +
-      (if 55 < (onLine P l).card then 108*(onLine P l).card else 0) ≤ 2*weight P l := by
+      (if 14 < (onLine P l).card then 26*(onLine P l).card else 0) ≤ 2*weight P l := by
     have h₁ := Sweep.size (mem_sdiff.mp hl).1
     rw [weight,offDiag_card]
     split
     · rename_i h₂
-      have := Nat.mul_le_mul_right (onLine P l).card (show 56 ≤ (onLine P l).card from h₂)
+      have := Nat.mul_le_mul_right (onLine P l).card (show 15 ≤ (onLine P l).card from h₂)
       omega
     have := Nat.mul_le_mul_right (onLine P l).card h₁
     omega
   have hv := sum_le_sum hh
   rw [sum_add_distrib,← card_fans,← sum_filter,← mul_sum,← mul_sum] at hv
-  have hd : (removed P 55).card ≤ ∑ l ∈ LongLines P 55, (onLine P l).card := card_biUnion_le
+  have hd : (removed P 14).card ≤ ∑ l ∈ LongLines P 14, (onLine P l).card := card_biUnion_le
   unfold slack
   unfold LongLines at hd
   have := h.budget
   omega
 
-lemma conic_186 (h : Competitive P) (hn : 6592 ≤ P.card) (D : Conic) :
-    (onConic P D).card ≤ 186 := by
-  obtain ⟨he,hb⟩ := conic_bounds h (h.cover (by omega)) D
-  by_contra! hu
-  have hh := Nat.mul_le_mul_left ((onConic P D).card-187)
-    (show 2*(onConic P D).card + 2*187 ≤ P.card by omega)
-  nlinarith only [hh,he,hn,Nat.sub_add_cancel (show 187 ≤ (onConic P D).card from hu),
-    congrArg (fun y => y*P.card) (Nat.sub_add_cancel (show 187 ≤ (onConic P D).card from hu)),
-    congrArg (fun y => y*(onConic P D).card) (Nat.sub_add_cancel
-      (show 187 ≤ (onConic P D).card from hu))]
-
-lemma off_center_limit (hb : 244 ≤ b) (hc : ∀ F : CubicForm, F.irred →
-    (onCubic P F).card ≤ b+1) (hq : ∀ D : Conic, (onConic P D).card ≤ 186)
+lemma off_center_limit (hb : 145 ≤ b) (hc : ∀ F : CubicForm, F.irred →
+    (onCubic P F).card ≤ b+1) (hq : ∀ D : Conic, (onConic P D).card ≤ 131)
     (hp : p ∈ P) (F : CubicForm) (hz : ZeroAt F p) :
-    ((onCubic (trimmed P 55) F).erase p).card ≤ b := by
-  let S := trimmed P 55
-  have ht (l) (hl : IsLine l) : (onLine S l).card ≤ 55 := trimmed_limit (by decide) hl
+    ((onCubic (trimmed P 14) F).erase p).card ≤ b := by
+  let S := trimmed P 14
+  have ht (l) (hl : IsLine l) : (onLine S l).card ≤ 14 := trimmed_limit (by decide) hl
   rcases cubic_classify F with h|⟨l,D,hl,he⟩|⟨l,m,j,hl,hm,hj,he⟩
   · have hs : (onCubic S F).erase p ⊆ (onCubic P F).erase p := by
       intro x hx
@@ -84,16 +73,16 @@ lemma off_center_limit (hb : 244 ≤ b) (hc : ∀ F : CubicForm, F.irred →
   have := ht j hj
   omega
 
-lemma point_cost (hb : 244 ≤ b) (hc : ∀ F : CubicForm, F.irred →
-    (onCubic P F).card ≤ b+1) (hq : ∀ D : Conic, (onConic P D).card ≤ 186)
+lemma point_cost (hb : 145 ≤ b) (hc : ∀ F : CubicForm, F.irred →
+    (onCubic P F).card ≤ b+1) (hq : ∀ D : Conic, (onConic P D).card ≤ 131)
     (hp : p ∈ P) (ht : ∀ F ∈ T p, ZeroAt F p) :
-    P.card ≤ b*(T p).card + (omitted P T p).card + 1 + (removed P 55).card := by
-  let B (F : CubicForm) := (onCubic (trimmed P 55) F).erase p
+    P.card ≤ b*(T p).card + (omitted P T p).card + 1 + (removed P 14).card := by
+  let B (F : CubicForm) := (onCubic (trimmed P 14) F).erase p
   let Y := (T p).biUnion B
   have he : Y.card ≤ b*(T p).card := card_biUnion_le.trans
     ((sum_le_card_nsmul _ _ b (fun F hF => off_center_limit hb hc hq hp F
       (ht F hF))).trans (by simp [mul_comm]))
-  have hs : (trimmed P 55).erase p ⊆ Y ∪ omitted P T p := by
+  have hs : (trimmed P 14).erase p ⊆ Y ∪ omitted P T p := by
     intro x hx
     obtain ⟨hne,hx⟩ := mem_erase.mp hx
     by_cases h : x ∈ (T p).biUnion (onCubic P)
@@ -102,9 +91,9 @@ lemma point_cost (hb : 244 ≤ b) (hc : ∀ F : CubicForm, F.irred →
         ⟨hne,mem_filter.mpr ⟨hx,(mem_filter.mp hh).2⟩⟩⟩)
     exact mem_union_right _ (mem_sdiff.mpr ⟨mem_erase.mpr ⟨hne,(mem_sdiff.mp hx).1⟩,h⟩)
   have hh := (card_le_card hs).trans (card_union_le _ _)
-  have h₁ : P.card ≤ (trimmed P 55).card + (removed P 55).card := card_le_card_sdiff_add_card
-  have h₂ : (trimmed P 55).card ≤ ((trimmed P 55).erase p).card + 1 := by
-    by_cases h : p ∈ trimmed P 55
+  have h₁ : P.card ≤ (trimmed P 14).card + (removed P 14).card := card_le_card_sdiff_add_card
+  have h₂ : (trimmed P 14).card ≤ ((trimmed P 14).erase p).card + 1 := by
+    by_cases h : p ∈ trimmed P 14
     · rw [card_erase_add_one h]
     rw [erase_eq_of_notMem h]
     omega

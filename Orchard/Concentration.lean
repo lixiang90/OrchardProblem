@@ -31,13 +31,20 @@ lemma conic_outside (hp : p ∈ onConic P D) :
   omega
 
 lemma conic_trim (hp : p ∈ onConic P D) (ht : CoversAt P p T) :
-    P.card ≤ (onConic P D).card + 16*T.card + (removed P 10).card +
+    P.card ≤ (onConic P D).card + 10*T.card + (removed P 10).card +
       (crowded (P \ onConic P D) p).card + (ordinates P p).card := by
-  choose L U hl hu he using conic_choice P D
+  have choice (F : CubicForm) : ∃ V U : Finset Point, V.card + U.card ≤ 10 ∧
+      ∀ q ∈ P \ onConic P D, q ∉ removed P 10 → F.eval (liftPt q) = 0 → q ∉ V →
+        onCubic (onConic P D) F ⊆ U := by
+    rcases conic_piece D P F with hc|⟨l,hl,hh⟩
+    · exact ⟨∅,_,by rw [card_empty]; omega,fun _ _ _ _ _ => Subset.rfl⟩
+    exact ⟨onLine (trimmed P 10) l,∅,by rw [card_empty,add_zero]; exact trimmed_limit (by decide) hl,
+      fun q hq hz h n => (n (mem_onLine.mpr
+        ⟨mem_sdiff.mpr ⟨(mem_sdiff.mp hq).1,hz⟩,hh q hq h⟩)).elim⟩
+  choose V U hu he using choice
   let A := onConic P D
   let B := P \ A
   let S := singleRay P B p
-  let V (F : CubicForm) := onLine (trimmed P 10) (L F)
   let Y := T.biUnion V
   let Z := removed P 10
   have hp' := (mem_filter.mp hp).1
@@ -54,15 +61,14 @@ lemma conic_trim (hp : p ∈ onConic P D) (ht : CoversAt P p T) :
     have ha : f q ∈ A := by_contra fun n => h₄ (mem_sdiff.mpr ⟨h₃,n⟩)
     have h₅ := (mem_sdiff.mp hq').1
     obtain ⟨F,hF,hw⟩ := ht q h₅ (fun e => hb (e.symm ▸ hq'))
-    have hn : q ∉ L F := fun h => hc (mem_union_left _ (mem_biUnion.mpr
-      ⟨F,hF,mem_onLine.mpr ⟨mem_sdiff.mpr ⟨h₅,fun h => hc (mem_union_right _ h)⟩,h⟩⟩))
-    exact mem_biUnion.mpr ⟨F,hF,he F q hq'
+    have hn : q ∉ V F := fun h => hc (mem_union_left _ (mem_biUnion.mpr ⟨F,hF,h⟩))
+    exact mem_biUnion.mpr ⟨F,hF,he F q hq' (fun h => hc (mem_union_right _ h))
       (hw q (mem_onLine.mpr ⟨h₅,right_mem_affineSpan_pair _ _ _⟩)) hn
       (mem_filter.mpr ⟨ha,hw _ (mem_onLine.mpr ⟨h₃,h₂⟩)⟩)⟩
-  have hd : (S \ (Y ∪ Z)).card ≤ T.card * 6 := hc.trans (card_biUnion_le.trans
-    ((sum_le_card_nsmul T _ 6 (fun F _ => hu F)).trans (by simp)))
-  have hv : Y.card ≤ T.card * 10 := card_biUnion_le.trans
-    ((sum_le_card_nsmul T _ 10 (fun F _ => trimmed_limit (by decide) (hl F))).trans (by simp))
+  have hd : Y.card + (S \ (Y ∪ Z)).card ≤ T.card * 10 := by
+    have hh := sum_le_sum (s := T) (fun F _ => hu F)
+    rw [sum_add_distrib,sum_const,smul_eq_mul] at hh
+    exact (Nat.add_le_add card_biUnion_le (hc.trans card_biUnion_le)).trans hh
   have h₁ : B.card + A.card = P.card := card_sdiff_add_card_eq_card (filter_subset _ _)
   have h₂ : B.card ≤ S.card + (crowded B p ∪ ordinates P p).card :=
     card_le_card_sdiff_add_card
@@ -74,7 +80,7 @@ lemma conic_trim (hp : p ∈ onConic P D) (ht : CoversAt P p T) :
 
 lemma conic_bounds (h : Competitive P) (hs : CoverBudget P k) (D : Conic) :
     let m := (onConic P D).card
-    m * P.card ≤ 2*m*m + (6*k+2)*P.card ∧ m ≤ 80*k+14 := by
+    m * P.card ≤ 2*m*m + (6*k+2)*P.card ∧ m ≤ 34*k+14 := by
   obtain ⟨U,hu,hc⟩ := hs
   let A := onConic P D
   let B := P \ A
@@ -100,7 +106,7 @@ lemma conic_bounds (h : Competitive P) (hs : CoverBudget P k) (D : Conic) :
       (∑ p ∈ A, (crowded B p).card) + _ at hh
     nlinarith only [hh,h₂,h₃,hj,Nat.zero_le (∑ p ∈ A, (U p).card)]
   have hp (p : Point) (hp : p ∈ A) :
-      P.card ≤ 5*(16*(U p).card + (crowded B p).card + (ordinates P p).card)+4 := by
+      3*P.card ≤ 10*(10*(U p).card + (crowded B p).card) + 15*(ordinates P p).card+10 := by
     have ht := conic_trim (D := D) hp (hu p (ha hp))
     change P.card ≤ A.card + _ + _ + (crowded B p).card + _ at ht
     have he := conic_half (D := D) hp

@@ -1,8 +1,9 @@
 module
 
 public import Orchard.Complete
-public import Orchard.Small
-public import Orchard.Extensions
+public import Orchard.Twenty
+public import Orchard.Edits
+public import Orchard.Nearby
 
 /-! A certified window for the least cutoff and necessary conditions for
 any additional exceptions above the largest of the four witnessed sizes. -/
@@ -13,33 +14,31 @@ open Finset
 open scoped Classical
 
 theorem least_cutoff :
-    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 6592 := by
+    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 2188 := by
   have h : ∃ i, OrchardFrom i := ⟨n₀,orchard⟩
   refine ⟨Nat.find h,⟨Nat.find_spec h,?_⟩,cutoff_twenty (Nat.find_spec h),?_⟩
   · intro i hi
     exact Nat.find_min' h hi
-  exact Nat.find_min' h (show OrchardFrom 6592 from orchard)
+  exact Nat.find_min' h (show OrchardFrom 2188 from orchard)
 
 theorem possible_exception {P : Finset Point} (hn : 20 ≤ P.card)
     (ht : orchardNumber P.card < N P 3) :
-    P.card ≤ 6591 ∧
+    P.card ≤ 2187 ∧
+    (∀ F : CubicForm, onCubic P F ≠ P) ∧
+    (∀ F : CubicForm, F.irred → P.card < 13*(P \ onCubic P F).card+25) ∧
+    (∀ F : CubicForm, ¬ F.irred → P.card < 7*(P \ onCubic P F).card+16) ∧
     (∀ A ⊆ P, CosetModel A → P.card < 2*(P \ A).card + 18) ∧
-    (∀ F : CubicForm, F.irred → 24 ≤ P.card → regularPart P F ≠ P) ∧
-    (∀ F : CubicForm, F.irred → P.card < 26*((P \ onCubic P F).card+1)+96) := by
-  have he : ∀ A ⊆ P, CosetModel A → P.card < 2*(P \ A).card + 18 := by
-    intro A ha hm
-    exact lt_of_not_ge fun hh => ht.not_ge (coset_extension ha hm hh)
-  refine ⟨?_,he,?_,?_⟩
+    (∀ X, CosetModel X →
+      let d := (X \ P).card
+      let e := (P \ X).card
+      (d+2*e)*P.card < d*d+12*d+7*d*e+4*e*e+36*e) := by
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
   · by_contra! H
     exact ht.not_ge (orchard P H)
-  · intro F hf h₁ e
-    exact ht.not_ge (smooth_bound hf e h₁)
-  intro F hf
-  by_contra! hh
-  have hc := extremal_near cubic_law
-    (show AlmostCubic P (P \ onCubic P F).card from ⟨F,hf,le_rfl⟩) hh ht.le
-  have := he P (Subset.refl _) hc
-  simp at this
-  omega
+  · exact fun F he => ht.not_ge (all_cubics F he hn)
+  · exact fun _ hi => lt_of_not_ge fun h => ht.not_ge (near_irreducible hi h)
+  · exact fun _ hi => lt_of_not_ge fun h => ht.not_ge (near_reducible hi h)
+  · exact fun _ ha hm => lt_of_not_ge fun h => ht.not_ge (coset_extension ha hm h)
+  exact fun _ hm => lt_of_not_ge fun h => ht.not_ge (edited_coset hm (by omega) h)
 
 end Orchard

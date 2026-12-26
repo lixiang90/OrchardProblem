@@ -86,31 +86,16 @@ lemma missing {l : Flat} (hl : l ∈ through A p \ C.tangents p) :
   rw [e] at ht'
   omega
 
-lemma pencil_bound (hp : p ∉ A) (D : C.Pencil p) :
-    A.card * (through A p).card ≤ 5 * (errors C.labels).card + 6 * A.card := by
+/-- Count both orientations. All endpoints in this pencil are distinct,
+and each missing third point occurs at most twice. -/
+lemma pencil_sharp (hp : p ∉ A) (D : C.Pencil p) :
+    A.card * (through A p).card ≤ 3 * (errors C.labels).card + 6 * A.card := by
   let S := through A p \ C.tangents p
   choose! x hx y hy h using fun l (hl : l ∈ S) => C.missing hl
   have hs : ∀ l ∈ S, l ∈ spanned A ∧ p ∈ l := by
     intro l hl
     obtain ⟨hr,hp⟩ := mem_filter.mp (mem_sdiff.mp hl).1
     exact ⟨(mem_rich.mp hr).1,hp⟩
-  have hinj : ∀ u : Flat → Point, (∀ l ∈ S, u l ∈ A) → (∀ l ∈ S, u l ∈ l) →
-      Set.InjOn (fun l => C.lab (u l)) S := by
-    intro u hu hul
-    have hj : ∀ l ∈ S, joinPair (p,u l) = l :=
-      fun l hl => join_eq (hs l hl).1 (hs l hl).2 (hul l hl)
-        (fun e => hp (e.symm ▸ hu l hl))
-    intro l hl k hk he
-    have e := C.inj (hu l hl) (hu k hk) he
-    exact (hj l hl).symm.trans ((congrArg (fun a => joinPair (p,a)) e).trans (hj k hk))
-  have ix := hinj x hx (fun l hl => by
-    have he := (h l hl).2.1
-    exact (show x l ∈ joinPair (x l,y l) from left_mem_affineSpan_pair _ _ _) |>
-      fun hi => Eq.mp (congrArg (fun k : Flat => x l ∈ k) he) hi)
-  have iy := hinj y hy (fun l hl => by
-    have he := (h l hl).2.1
-    exact Eq.mp (congrArg (fun k : Flat => y l ∈ k) he)
-      (show y l ∈ joinPair (x l,y l) from right_mem_affineSpan_pair _ _ _))
   have ht : ∀ t, (S.filter fun l => third (C.lab (x l)) (C.lab (y l)) = t).card ≤ 1 := by
     intro t
     obtain ⟨L,hL⟩ := D.unique t
@@ -124,12 +109,65 @@ lemma pencil_bound (hp : p ∉ A) (D : C.Pencil p) :
     obtain ⟨hl,hl'⟩ := mem_filter.mp hl
     obtain ⟨hk,hk'⟩ := mem_filter.mp hk
     exact (he l hl hl').trans (he k hk hk').symm
-  have H := missing_matching C.labels S _ _ 1 ix iy (fun l hl => C.label_in (hx l hl))
-    (fun l hl => C.label_in (hy l hl)) (fun l hl => (h l hl).2.2) ht
+  let U := S ×ˢ (univ : Finset Bool)
+  let f (i : Flat × Bool) := if i.2 then x i.1 else y i.1
+  let g (i : Flat × Bool) := if i.2 then y i.1 else x i.1
+  have pair (i : Flat × Bool) (hi : i ∈ U) :
+      f i ∈ A ∧ g i ∈ A ∧ f i ∈ i.1 ∧ g i ∈ i.1 ∧
+      third (C.lab (f i)) (C.lab (g i)) = third (C.lab (x i.1)) (C.lab (y i.1)) := by
+    have hl := (mem_product.mp hi).1
+    have he := (h i.1 hl).2.1
+    have xh : x i.1 ∈ i.1 := by
+      exact Eq.mp (congrArg (fun k : Flat => x i.1 ∈ k) he)
+        (show x i.1 ∈ joinPair (x i.1,y i.1) from left_mem_affineSpan_pair _ _ _)
+    have yh : y i.1 ∈ i.1 := by
+      exact Eq.mp (congrArg (fun k : Flat => y i.1 ∈ k) he)
+        (show y i.1 ∈ joinPair (x i.1,y i.1) from right_mem_affineSpan_pair _ _ _)
+    unfold f g
+    split
+    · exact ⟨hx _ hl,hy _ hl,xh,yh,rfl⟩
+    exact ⟨hy _ hl,hx _ hl,yh,xh,third_comm _ _⟩
+  have inj (u : Flat × Bool → Point) (hu : ∀ i ∈ U, u i ∈ A)
+      (hul : ∀ i ∈ U, u i ∈ i.1) (ne : ∀ l ∈ S, u (l,true) ≠ u (l,false)) :
+      Set.InjOn (fun i => C.lab (u i)) U := by
+    have hj (i) (hi : i ∈ U) : joinPair (p,u i) = i.1 :=
+      join_eq (hs _ (mem_product.mp hi).1).1 (hs _ (mem_product.mp hi).1).2 (hul i hi)
+        (fun e => hp (e.symm ▸ hu i hi))
+    rintro ⟨l,b⟩ hl ⟨k,c⟩ hk hh
+    have e := C.inj (hu _ hl) (hu _ hk) hh
+    have he : l = k :=
+      (hj _ hl).symm.trans ((congrArg (fun a => joinPair (p,a)) e).trans (hj _ hk))
+    subst k
+    have hd := ne l (mem_product.mp hl).1
+    cases b <;> cases c <;> first | rfl | exact (hd e).elim | exact (hd e.symm).elim
+  have ix := inj f (fun _ hi => (pair _ hi).1) (fun _ hi => (pair _ hi).2.2.1)
+    (fun l hl => by simpa [f] using (h l hl).1)
+  have iy := inj g (fun _ hi => (pair _ hi).2.1) (fun _ hi => (pair _ hi).2.2.2.1)
+    (fun l hl => by simpa [g] using (h l hl).1.symm)
+  have H := missing_matching C.labels U _ _ 2 ix iy (fun _ hi => C.label_in (pair _ hi).1)
+    (fun _ hi => C.label_in (pair _ hi).2.1)
+    (fun i hi => by rw [(pair i hi).2.2.2.2]; exact (h _ (mem_product.mp hi).1).2.2)
+    (fun t => by
+      let V := S.filter fun l => third (C.lab (x l)) (C.lab (y l)) = t
+      have ha : V.card ≤ 1 := ht t
+      have hv : (V ×ˢ (univ : Finset Bool)).card ≤ 2 := by
+        rw [card_product,card_univ,Fintype.card_bool]; omega
+      apply (card_le_card _).trans hv
+      intro i hi
+      obtain ⟨hi,he⟩ := mem_filter.mp hi
+      exact mem_product.mpr ⟨mem_filter.mpr ⟨(mem_product.mp hi).1,
+        (pair i hi).2.2.2.2.symm.trans he⟩,mem_univ _⟩)
+  unfold U at H
+  rw [card_product,card_univ,Fintype.card_bool] at H
   rw [C.size] at H
   have hm : (through A p).card ≤ S.card + 6 :=
     card_le_card_sdiff_add_card.trans (Nat.add_le_add_left D.polar _)
   nlinarith only [H,Nat.mul_le_mul_left A.card hm]
+
+lemma pencil_bound (hp : p ∉ A) (D : C.Pencil p) :
+    A.card * (through A p).card ≤ 5 * (errors C.labels).card + 6 * A.card := by
+  have := C.pencil_sharp hp D
+  omega
 
 end Chords
 end Orchard

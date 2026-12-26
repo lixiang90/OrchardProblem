@@ -21,7 +21,7 @@ theorem proposition_5_3_weak (P : Finset Point) (ho : N P 2 ≤ P.card) :
 theorem Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P)
     (hs : CoverBudget P k) (hk : 29 ≤ k) (hn : (9*k+18)*k ≤ P.card) :
     CosetModel P ∧ N P 3 = orchardNumber P.card := by
-  have hm : 26*(9*k+11+1)+96 ≤ P.card := by
+  have hm : 13*(9*k+11+1)+51 ≤ P.card := by
     nlinarith only [hk,hn,Nat.mul_le_mul_left k hk]
   have hc := extremal_near cubic_law (concentrated h hs hk hn) hm h.2
   have he := floor_lower h.1 h.2
@@ -30,7 +30,7 @@ theorem Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P)
   exact ⟨hc,(coset_equality hc h.1).mpr (by omega)⟩
 
 /-- Sufficient size for the unconditional sharp bound and rigidity. -/
-def n₀ : ℕ := 6592
+def n₀ : ℕ := 2188
 
 theorem competitive_exact {P : Finset Point} (hn : n₀ ≤ P.card)
     (ht : orchardNumber P.card ≤ N P 3) :
@@ -39,7 +39,7 @@ theorem competitive_exact {P : Finset Point} (hn : n₀ ≤ P.card)
   by_cases hu : 8091 ≤ P.card
   · exact h.exact (h.cover (by omega)) (k := 29) (by decide) hu
   have hc := extremal_near cubic_law (refined_concentration h hn (by omega))
-    ((by decide : 26*(245+1)+96 ≤ n₀).trans hn) ht
+    ((by decide : 13*(146+1)+51 ≤ n₀).trans hn) ht
   have he := floor_lower h.1 ht
   have hh := general_bound P
   have := h.1
@@ -52,40 +52,40 @@ theorem orchard : OrchardFrom n₀ := by
   exact (competitive_exact hn ht).2.le
 
 /-- Theorem 1.3 in the notation of the paper. No general-position assumption. -/
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 6592 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 2188 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 := by
-  rw [← floor_real _ ((show 3 ≤ 6592 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 2188 by decide).trans hn)]
   exact orchard P hn
 
-theorem orchard_real (P : Finset Point) (hn : 6592 ≤ P.card) :
+theorem orchard_real (P : Finset Point) (hn : 2188 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 :=
   theorem_1_3 P hn
 
 /-- The upper bound is attained at every size above the threshold. -/
-theorem orchard_max (n : ℕ) (hn : 6592 ≤ n) :
+theorem orchard_max (n : ℕ) (hn : 2188 ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) := by
   constructor
-  · obtain ⟨P,hp,ht,_⟩ := attain n ((show 3 ≤ 6592 by decide).trans hn)
+  · obtain ⟨P,hp,ht,_⟩ := attain n ((show 3 ≤ 2188 by decide).trans hn)
     exact ⟨P,hp,ht⟩
   · rintro t ⟨P,hp,rfl⟩
     subst n
     exact orchard P hn
 
-theorem orchard_exact (n : ℕ) (hn : 6592 ≤ n) :
+theorem orchard_exact (n : ℕ) (hn : 2188 ≤ n) :
     IsGreatest {t | ∃ P : Finset (ℝ × ℝ), P.card = n ∧ N P 3 = t}
       (⌊(n : ℝ) * (n - 3) / 6⌋₊ + 1) := by
-  rw [← floor_real _ ((show 3 ≤ 6592 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 2188 by decide).trans hn)]
   exact orchard_max n hn
 
 variable {P : Finset Point}
 
-theorem extremal_coset (hn : 6592 ≤ P.card)
+theorem extremal_coset (hn : 2188 ≤ P.card)
     (ht : orchardNumber P.card ≤ N P 3) : CosetModel P :=
   (competitive_exact hn ht).1
 
-theorem extremal_iff (hn : 6592 ≤ P.card) :
+theorem extremal_iff (hn : 2188 ≤ P.card) :
     N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card := by
-  have h := (show 3 ≤ 6592 by decide).trans hn
+  have h := (show 3 ≤ 2188 by decide).trans hn
   constructor
   · intro ht
     have hc := extremal_coset hn ht.ge

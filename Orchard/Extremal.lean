@@ -46,33 +46,45 @@ lemma through_double {p : Point} (hp : p ∉ A) :
   exact ne ((join_eq (mem_rich.mp h₁.1).1 h₁.2 (mem_onLine.mp hx).2 n).symm.trans
     (join_eq (mem_rich.mp h₂.1).1 h₂.2 (mem_onLine.mp hy).2 n))
 
+/-- A quantitative penalty for exterior points. The missing diagonals
+and missing secants now share the same error term. -/
+theorem exterior_penalty (ha : A ⊆ P) (C : Chords A G)
+    (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p)
+    (hm : 12 * (P \ A).card + 24 ≤ A.card) :
+    let e := (P \ A).card
+    6*N P 3 + 3*P.card + e*A.card ≤ P.card*P.card + 6 + 5*e*e + 27*e := by
+  have hs := sum_le_sum (s := P \ A) fun p hp =>
+    C.pencil_sharp (mem_sdiff.mp hp).2 (pencils p hp)
+  rw [← mul_sum,sum_const,smul_eq_mul] at hs
+  have hd := sum_le_sum (s := P \ A) fun _ hp => through_double (mem_sdiff.mp hp).2
+  rw [← mul_sum,sum_const,smul_eq_mul] at hd
+  have hg := gap_bound C.labels tors
+  rw [C.size] at hg
+  have h : 4 * (∑ p ∈ P \ A, (through A p).card) + 3*(gaps C.labels).card ≤
+      (errors C.labels).card + 24*(P \ A).card := by
+    apply Nat.le_of_mul_le_mul_left _ (show 0 < A.card by omega)
+    nlinarith only [hs,hg,Nat.mul_le_mul_right (errors C.labels).card hm]
+  have ht := triple_identity C.labels
+  rw [C.count,C.size] at ht
+  intro e
+  unfold e
+  rw [← card_sdiff_add_card_eq_card ha]
+  nlinarith only [ht,tors.three,h,hd,mixed_bound ha]
+
 /-- Equality leaves neither exterior points nor missing group sums. -/
 theorem rigidity (ha : A ⊆ P) (C : Chords A G)
     (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p)
-    (hm : 25 * (P \ A).card + 96 ≤ A.card)
+    (hm : 12 * (P \ A).card + 51 ≤ A.card)
     (hr : orchardNumber P.card ≤ N P 3) :
     A = P ∧ (∀ x ∈ C.labels, ∀ y ∈ C.labels, third x y ∈ C.labels) := by
   have eq := card_sdiff_add_card_eq_card ha
   have ht := C.bound tors (by omega)
-  have hs := sum_le_sum (s := P \ A) fun p hp =>
-    C.pencil_bound (mem_sdiff.mp hp).2 (pencils p hp)
-  rw [← mul_sum,sum_const,smul_eq_mul] at hs
-  have hd := sum_le_sum (s := P \ A) fun _ hp => through_double (mem_sdiff.mp hp).2
-  rw [← mul_sum,sum_const,smul_eq_mul] at hd
-  have h : 5 * (∑ p ∈ P \ A, (through A p).card) ≤
-      (errors C.labels).card + 30*(P \ A).card := by
-    apply Nat.le_of_mul_le_mul_left _ (show 0 < A.card by omega)
-    nlinarith only [hs,Nat.mul_le_mul_right (errors C.labels).card
-      (show 25*(P \ A).card ≤ A.card by omega)]
-  have hb := mixed_bound ha
   have hl := floor_lower (show 3 ≤ P.card by omega) hr
   have hzero : (P \ A).card = 0 := by
     by_contra! hh
-    have hl' := hl
-    rw [← eq] at hl'
-    have he : 20*(P \ A).card + 94 ≤ A.card := by omega
-    have hu := Nat.mul_le_mul_right (P \ A).card he
-    nlinarith only [ht,h,hd,hb,hl',hu,show 1 ≤ (P \ A).card by omega]
+    have hb := exterior_penalty ha C tors pencils (by omega)
+    have he : 5*(P \ A).card + 33 ≤ A.card := by omega
+    nlinarith only [hl,hb,Nat.mul_le_mul_right (P \ A).card he,show 1 ≤ (P \ A).card by omega]
   have e := eq_of_subset_of_card_le ha (by omega)
   exact ⟨e,small_error_closed _ (by rw [C.size]; omega)
     (by rw [← e] at hl; omega)⟩
@@ -130,7 +142,7 @@ lemma large_cubic (s : IntermediateStructure) (hn : coarseThreshold ≤ P.card)
 
 /-- The rigidity calculation needs only a small number of exterior points. -/
 lemma extremal_near (groups : CubicLaw) {b : ℕ} (ha' : AlmostCubic P b)
-    (hn : 26*(b+1)+96 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
+    (hn : 13*(b+1)+51 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
   obtain ⟨F,hF,hc⟩ := ha'
   obtain ⟨G,inst,⟨D⟩⟩ := groups F hF
   obtain ⟨C,hC⟩ := D.label P
@@ -154,7 +166,7 @@ lemma extremal_near (groups : CubicLaw) {b : ℕ} (ha' : AlmostCubic P b)
 theorem extremal_coset_of_inputs (s : IntermediateStructure) (groups : CubicLaw)
     (hn : coarseThreshold ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
   exact extremal_near groups (large_cubic s hn ht)
-    ((show 26*(2^75+1)+96 ≤ coarseThreshold by decide).trans hn) ht
+    ((show 13*(2^75+1)+51 ≤ coarseThreshold by decide).trans hn) ht
 
 lemma floor_real (n : ℕ) (hn : 3 ≤ n) :
     orchardNumber n = ⌊(n : ℝ) * (n-3) / 6⌋₊ + 1 := by

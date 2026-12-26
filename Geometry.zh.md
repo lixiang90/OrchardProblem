@@ -1,6 +1,6 @@
 # 定理 1.3 的两个几何步骤
 
-[最终声明](Orchard/Complete.lean) 使用 [完整覆盖](Orchard/Packed.lean) 的 `Competitive.cover`、[部分覆盖](Orchard/Sparse.lean) 的 `Competitive.sparse` 和 [群律](Orchard/GroupLaw.lean) 的 `cubic_law`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $6592$ 的推导见[计数证明](Proof.zh.md)。
+[最终声明](Orchard/Complete.lean) 使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $2188$ 的推导见[计数证明](Proof.zh.md)。
 
 ## 一　从局部覆盖得到命题 5.3 的弱化形式
 
@@ -10,7 +10,7 @@ $$
 \sum_{p\in P}|\mathcal T_p|\le 2^{14}n.
 $$
 
-这就是 [StarCover](Orchard/StarCover.lean)。整条截集由同一个三次式覆盖这一点，会用于估计二次曲线外的点。对于达到候选最大值且 $n\ge4$ 的点集，下面还会把总数上界降到 $29n$。
+这就是 [StarCover](Orchard/StarCover.lean)。整条截集由同一个三次式覆盖这一点，会用于估计二次曲线外的点。对于达到候选最大值且 $n\ge4$ 的点集，下面还会把总数上界降到 $19n$。
 
 ### 1　把点对换成直线交点
 
@@ -152,7 +152,75 @@ $$
 \sum(9t_p+q_p)+20\delta\le245n.
 $$
 
-[证明确切不等式的文件](Orchard/Sparse.lean) 只使用整数运算。这两个估计针对同一组曲线，因而可以线性组合。它们是[阈值计算](Proof.zh.md)中从 8091 降到 6592 的关键。
+[证明确切不等式的文件](Orchard/Sparse.lean) 只使用整数运算。这两个估计针对同一组曲线，因而可以线性组合。接下来重新计算两种方向的代价，以便对每个权重单独选择方向。
+
+#### 按全体斜率排列末端
+
+令 $o=N_2(P)$。计入 $d$ 的内扇区两边都是末端，其斜率还必须在**全体**斜率中相邻。若第三条线的斜率严格介于两者之间，在末端延伸的方向上，足够远处的高度也介于两者之间。它不能再与两条末端相交，所以回到交点时只能通过同一个交点。这与两边在该处相邻矛盾。
+
+每对相邻斜率只能计一次。若正反两个方向都计入，则同一条线的两端都没有其他交点，全部给定点共线，与假设矛盾。于是 $d\le n-1$。每条线在两个方向各有一个末端，故 $e=2n$。代入第 2 节的估计，得到 [Horizon](Orchard/Horizon.lean) 中的界
+
+$$
+U\le6O-2A+3d-e\le n+4o-3.
+$$
+
+另外，当 $k\ge4$ 时有 $3\cdot 2k\le2k(k-1)$，当 $k=2$ 时右侧只需补上 8。由非三点线上的有序点对总数得 $3D\le4n+8o$。
+
+#### 二重交点周围的四个方向
+
+若三重交点自身的六个扇区都形成三角形，称它为规则交点。用 $R_0$ 记其中仅因邻接非三重交点而不满足 `Patch` 的个数。对每个这样的交点，向每个非三重邻点记一份，只有一个非三重邻点时向它记两份。总数至少为 $2R_0$，见 [Rim](Orchard/Rim.lean)。
+
+一个二重交点最多收到四份。如果某个方向收到两份，对向就不能再有规则交点。这是 [Opposite](Orchard/Opposite.lean) 的 `opposite_obstruction`。具体地，若两个对向邻点都规则，沿中心与它们的连边读出两侧三角形，便得到围住中心的四边形。收到两份的条件保证另两个邻点也都是三重交点。此时对边外侧的两个三角形要求同一对直线沿相反的方向再次相交，矛盾。
+
+[Square](Orchard/Square.lean) 还证明，若四个扇区都形成三角形且四个邻点都三重，则其中至多一个规则。两个相邻的规则交点也会迫使一对对边的外侧三角形同时闭合。又，两个二重交点的公共边两侧不能都有三角形，因为它们的第三个顶点会是同一对直线的交点。
+
+令 $H$ 为在 $U$ 中有贡献且至多有一条末端半边的二重交点数，$L$ 为从二重交点通往四重或更高重交点的有向边数。反转这些边得 $L\le D-4o$。除去这两种情况，每个二重交点至多收到两份，理由如下。
+
+* 若有两个末端，至多剩两个邻点。收到两份的单个方向会要求其左右邻点都是三重交点，连同自身方向至少要用三个方向。
+* 若至多有一个末端，则该处没有计入 $U$ 的扇区。由 `ordinary_open` 知没有末端，四个扇区都形成三角形。邻点既不能是二重，也没有重数大于三的情形，所以至多一个规则。
+
+由 [Neighbours](Orchard/Neighbours.lean) 和 [Prices](Orchard/Prices.lean) 的 `square_count` 得
+
+$$
+2R_0\le 2(D-4o)+2o+2H+2L,\qquad R_0+7o\le2D+H .
+$$
+
+#### 边界与规则段起点
+
+记 $b$ 为从坏交点通往满足 `Patch` 的交点的有向边数，$g$ 为其中紧接着的两个旋转方向也都是这种边的个数。令 $S=s_++s_-$ 为两个方向的起点数之和。若起点对应的中断自身交点坏，直接计入 $b$。若只有上排交点坏，从这一坏交点看，原交点、下一交点和下一步的上排交点都合格，占据三个连续方向。映射 $x\mapsto Tx$ 是单射，故 $S\le b+g$，见 [Gates](Orchard/Gates.lean)。
+
+在一个三重交点，记对 $b,g,e$ 的贡献分别为 $r,a,j$。在六个方向的循环中，若 $r\le4$，三个连续入选方向的起点数至多为 $\max(r-2,0)$。这是因为每次只保留下一个方向也入选的元素，非空真子集至少减少一个元素，连做两次即可。
+
+* 计入 $R_0$ 的交点有 $r\le3$、$a\le1$、$j=0$。
+* 其余坏三重交点至少贡献一个计入 $U$ 的扇区，$r\le4$ 且 $j\le3$。末端及其左右相邻方向均不能通往合格交点，所以 $r+j\le4$。于是 $3(r+a)+5j\le18$。
+* 非三重交点有 $r=a=0$。二重交点有末端时至少贡献一个计入 $U$ 的扇区，计入 $H$ 时还有 $j\le1$。
+
+[Edges](Orchard/Edges.lean) 与 [Prices](Orchard/Prices.lean) 逐交点相加得
+
+$$
+\begin{aligned}
+b+2n+4o+3H &\le 3R_0+4U+D,\\
+3(b+g)+10n+20o+12H &\le12R_0+18U+5D.
+\end{aligned}
+$$
+
+计入 $H$ 的是二重交点，所以有贡献的坏三重交点至多为 $R_0+U-H$ 个。于是 $B\le D+6(R_0+U-H)+b$。令 $C_\pm=2s_\pm+M_\pm$。结合 $C_++C_-=B+J$、$J\le2U$ 和前述各界，消去 $R_0,U,H,o$，得
+
+$$
+C_++C_-+11\delta+36\le71n,\qquad 3S+17\delta+54\le92n.
+$$
+
+总有一个方向的 $C_\pm\le36n$。按上文两条直线一组的方法，总覆盖数至多 $(36n+n)/2\le19n$。对于部分覆盖，取整数 $k\ge4$，分别在两个方向计算 $w_\pm=\sum_p(kt_p+q_p)$。由前述遗漏点数估计有
+
+$$
+w_\pm+D\le(k-4)s_\pm+2n+2C_\pm.
+$$
+
+两式相加，代入 $S$ 和 $C_++C_-$ 的上界，保留 $w_\pm$ 较小的方向，即得[计数证明](Proof.zh.md)所用的式 (A)
+
+$$
+6\sum_p(kt_p+q_p)+(17k-8)\delta+54k\le(92k+46)n.
+$$
 
 ### 5　三次曲线的分量与交点
 
