@@ -1,9 +1,8 @@
 module
 
 public import Orchard.Asymptotic
-public import Orchard.Complete
 public import Orchard.Even
-public import Orchard.Seven
+public import Orchard.Range
 
 /-!
 # Ordinary lines and the orchard problem

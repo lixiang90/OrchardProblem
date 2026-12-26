@@ -49,7 +49,7 @@ lemma through_double {p : Point} (hp : p ∉ A) :
 /-- Equality leaves neither exterior points nor missing group sums. -/
 theorem rigidity (ha : A ⊆ P) (C : Chords A G)
     (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p)
-    (hm : 30 * (P \ A).card + 51 ≤ A.card)
+    (hm : 25 * (P \ A).card + 96 ≤ A.card)
     (hr : orchardNumber P.card ≤ N P 3) :
     A = P ∧ (∀ x ∈ C.labels, ∀ y ∈ C.labels, third x y ∈ C.labels) := by
   have eq := card_sdiff_add_card_eq_card ha
@@ -59,18 +59,18 @@ theorem rigidity (ha : A ⊆ P) (C : Chords A G)
   rw [← mul_sum,sum_const,smul_eq_mul] at hs
   have hd := sum_le_sum (s := P \ A) fun _ hp => through_double (mem_sdiff.mp hp).2
   rw [← mul_sum,sum_const,smul_eq_mul] at hd
-  have h : 6 * (∑ p ∈ P \ A, (through A p).card) ≤
-      (errors C.labels).card + 36*(P \ A).card := by
+  have h : 5 * (∑ p ∈ P \ A, (through A p).card) ≤
+      (errors C.labels).card + 30*(P \ A).card := by
     apply Nat.le_of_mul_le_mul_left _ (show 0 < A.card by omega)
     nlinarith only [hs,Nat.mul_le_mul_right (errors C.labels).card
-      (show 30*(P \ A).card ≤ A.card by omega)]
+      (show 25*(P \ A).card ≤ A.card by omega)]
   have hb := mixed_bound ha
   have hl := floor_lower (show 3 ≤ P.card by omega) hr
   have hzero : (P \ A).card = 0 := by
     by_contra! hh
     have hl' := hl
     rw [← eq] at hl'
-    have he : 10*(P \ A).card + 54 ≤ A.card := by omega
+    have he : 20*(P \ A).card + 94 ≤ A.card := by omega
     have hu := Nat.mul_le_mul_right (P \ A).card he
     nlinarith only [ht,h,hd,hb,hl',hu,show 1 ≤ (P \ A).card by omega]
   have e := eq_of_subset_of_card_le ha (by omega)
@@ -130,7 +130,7 @@ lemma large_cubic (s : IntermediateStructure) (hn : coarseThreshold ≤ P.card)
 
 /-- The rigidity calculation needs only a small number of exterior points. -/
 lemma extremal_near (groups : CubicLaw) {b : ℕ} (ha' : AlmostCubic P b)
-    (hn : 31*(b+1)+51 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
+    (hn : 26*(b+1)+96 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
   obtain ⟨F,hF,hc⟩ := ha'
   obtain ⟨G,inst,⟨D⟩⟩ := groups F hF
   obtain ⟨C,hC⟩ := D.label P
@@ -154,7 +154,7 @@ lemma extremal_near (groups : CubicLaw) {b : ℕ} (ha' : AlmostCubic P b)
 theorem extremal_coset_of_inputs (s : IntermediateStructure) (groups : CubicLaw)
     (hn : coarseThreshold ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P := by
   exact extremal_near groups (large_cubic s hn ht)
-    ((show 31*(2^75+1)+51 ≤ coarseThreshold by decide).trans hn) ht
+    ((show 26*(2^75+1)+96 ≤ coarseThreshold by decide).trans hn) ht
 
 lemma floor_real (n : ℕ) (hn : 3 ≤ n) :
     orchardNumber n = ⌊(n : ℝ) * (n-3) / 6⌋₊ + 1 := by

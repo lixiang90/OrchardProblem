@@ -148,13 +148,13 @@ variable (D : GroupChart F G)
 lemma bound_polar (hF : F.irred)
     (C : Chords (regularPart P F) G)
     (hf : ∀ x ∈ regularPart P F, samePoint (liftPt x) (D.rep (C.lab x)))
-    (hp : p ∈ P \ regularPart P F) : (C.tangents p).card ≤ 6 := by
-  apply PencilPoly.six (F := F) (mem_sdiff.mp hp).2
+    (hp : p ∉ regularPart P F) : (C.tangents p).card ≤ 6 := by
+  apply PencilPoly.six (F := F) hp
   intro l hl
   obtain ⟨hl,hpl,x,hx,y,hy,ne,he⟩ := mem_filter.mp hl
   obtain ⟨hx,hxl⟩ := mem_onLine.mp hx
   obtain ⟨hy,hyl⟩ := mem_onLine.mp hy
-  have hne : p ≠ x := fun e => (mem_sdiff.mp hp).2 (e.symm ▸ hx)
+  have hne : p ≠ x := fun e => hp (e.symm ▸ hx)
   have h₁ : F.eval (liftPt x) = 0 := (mem_filter.mp (mem_filter.mp hx).1).2
   have h₂ : polar F (liftPt x) (liftPt y) = 0 := by
     obtain ⟨a,_,ha⟩ := hf x hx
@@ -175,7 +175,7 @@ lemma pencil (hF : F.irred) (C : Chords (regularPart P F) G)
     (hc : ∀ x ∈ regularPart P F, samePoint (liftPt x) (D.rep (C.lab x))) :
     ∀ p ∈ P \ regularPart P F, C.Pencil p := by
   intro p hp
-  refine ⟨?_,D.bound_polar hF C hc hp⟩
+  refine ⟨?_,D.bound_polar hF C hc (mem_sdiff.mp hp).2⟩
   intro g
   refine ⟨joinPair (p,otherEnd p (D.rep g)),?_⟩
   intro x hx y hy ne hpl he

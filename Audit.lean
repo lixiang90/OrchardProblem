@@ -60,6 +60,29 @@ open Orchard
 #print axioms extremal_near
 #print axioms Competitive.exact
 #print axioms competitive_exact
+#print axioms Sweep.isolated_limit
+#print axioms Sweep.cost_sum
+#print axioms Sweep.packed
+#print axioms Competitive.sparse
+#print axioms slack_limit
+#print axioms conic_186
+#print axioms point_cost
+#print axioms external_cost
+#print axioms big_component
+#print axioms inside_cost
+#print axioms refined_concentration
+#print axioms Cert.Checks.realize
+#print axioms Cert.witness11
+#print axioms Cert.witness16
+#print axioms Cert.witness19
+#print axioms seven_exact
+#print axioms sixteen_exact
+#print axioms four_exceptions
+#print axioms cutoff_twenty
+#print axioms coset_extension
+#print axioms smooth_bound
+#print axioms least_cutoff
+#print axioms possible_exception
 #print axioms orchard
 #print axioms theorem_1_3
 #print axioms orchard_exact
@@ -110,6 +133,29 @@ open Orchard
 #check extremal_near
 #check Competitive.exact
 #check competitive_exact
+#check Sweep.isolated_limit
+#check Sweep.cost_sum
+#check Sweep.packed
+#check Competitive.sparse
+#check slack_limit
+#check conic_186
+#check point_cost
+#check external_cost
+#check big_component
+#check inside_cost
+#check refined_concentration
+#check Cert.Checks.realize
+#check Cert.witness11
+#check Cert.witness16
+#check Cert.witness19
+#check seven_exact
+#check sixteen_exact
+#check four_exceptions
+#check cutoff_twenty
+#check coset_extension
+#check smooth_bound
+#check least_cutoff
+#check possible_exception
 #check orchard
 #check theorem_1_3
 #check orchard_exact
@@ -144,12 +190,19 @@ open Orchard
 #print OrchardFrom
 #print Competitive
 #print CoverBudget
+#print omitted
+#print exceptional
+#print maximumAt
 #print coarseThreshold
 #print n₀
 
 #eval n₀
-example : n₀ = (9*50+18)*50 := by decide
-example : n₀ = 23400 := by decide
+example : (9*29+18)*29 = 8091 := by decide
+example : n₀ = 27*244+4 := by decide
+example : n₀ = 6592 := by decide
+example : orchardNumber 11 = 15 := by decide
+example : orchardNumber 16 = 35 := by decide
+example : orchardNumber 19 = 51 := by decide
 example : orchardNumber 7 = 5 := by decide
 example : orchardNumber 9 = 10 := by decide
 example : orchardNumber 14 = 26 := by decide

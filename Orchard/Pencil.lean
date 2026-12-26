@@ -14,8 +14,8 @@ def through (A : Finset Point) (p : Point) :=
   (rich A 2).filter fun l => p ∈ l
 
 /-- Separate triples with no exterior point, at least two, and exactly one. -/
-theorem mixed_bound (ha : A ⊆ P) :
-    N P 3 ≤ N A 3 + (P \ A).card * (P \ A).card + ∑ p ∈ P \ A, (through A p).card := by
+theorem mixed_lines (ha : A ⊆ P) :
+    N P 3 ≤ N A 3 + (spanned (P \ A)).card + ∑ p ∈ P \ A, (through A p).card := by
   let B := P \ A
   have hs : rich P 3 ⊆ (rich A 3 ∪ spanned B) ∪ B.biUnion (through A) := by
     intro l hl
@@ -39,10 +39,14 @@ theorem mixed_bound (ha : A ⊆ P) :
     exact mem_union_right _ (mem_biUnion.mpr ⟨x,hx, mem_filter.mpr
       ⟨mem_rich.mpr ⟨mem_spanned_of_two hl (by omega : 1 < (onLine A l).card),
         by omega⟩, hxl⟩⟩)
-  have hb : (spanned B).card ≤ B.card * B.card :=
+  exact (card_le_card hs).trans ((card_union_le _ _).trans
+    (Nat.add_le_add (card_union_le _ _) card_biUnion_le))
+
+theorem mixed_bound (ha : A ⊆ P) :
+    N P 3 ≤ N A 3 + (P \ A).card * (P \ A).card + ∑ p ∈ P \ A, (through A p).card := by
+  have hb : (spanned (P \ A)).card ≤ (P \ A).card * (P \ A).card :=
     card_image_le.trans (by rw [offDiag_card]; omega)
-  exact (card_le_card hs).trans (card_union_le _ _ |>.trans
-    (Nat.add_le_add ((card_union_le _ _).trans (Nat.add_le_add_left hb _)) card_biUnion_le))
+  exact (mixed_lines ha).trans (Nat.add_le_add_right (Nat.add_le_add_left hb _) _)
 
 namespace Chords
 variable (C : Chords A G)
@@ -59,7 +63,7 @@ structure Pencil (p : Point) : Prop where
     third (C.lab x) (C.lab y) = t → joinPair (x,y) = l
   polar : (C.tangents p).card ≤ 6
 
-private lemma missing {l : Flat} (hl : l ∈ through A p \ C.tangents p) :
+lemma missing {l : Flat} (hl : l ∈ through A p \ C.tangents p) :
     ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ joinPair (x,y) = l ∧
       third (C.lab x) (C.lab y) ∉ C.labels := by
   obtain ⟨h,hn⟩ := mem_sdiff.mp hl

@@ -91,7 +91,7 @@ lemma rough_cases (W : Sweep P) (hn : 4 ≤ P.card) {l : Flat} (hl : l ∈ W.rou
   exact n (mem_union_right _ (mem_image.mpr ⟨W.cross x,hs,by simp [e]⟩))
 
 lemma rough_flags (W : Sweep P) (hn : 4 ≤ P.card) :
-    (fans P W.rough).card ≤ 64*P.card := by
+    (fans P W.rough).card ≤ 36*P.card + 7*(fans P (exceptions P)).card := by
   let A := W.openCorners
   let S := fans P (exceptions P)
   let U := (A.image Flag.l) ∪ (S.image fun x => (W.cross x).l)
@@ -101,9 +101,8 @@ lemma rough_flags (W : Sweep P) (hn : 4 ≤ P.card) :
     exact rough_cases W hn hl n₁
   have hu : U.card ≤ A.card + S.card := (card_union_le _ _).trans
     (Nat.add_le_add card_image_le card_image_le)
-  have hs : S.card ≤ 4*P.card := h.exceptional_flags
   have := h.open_bound W
-  unfold A at hu
+  unfold A S at *
   omega
 
 end Competitive

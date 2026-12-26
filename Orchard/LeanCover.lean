@@ -2,8 +2,7 @@ module
 
 public import Orchard.Boundary
 
-/-! In a competitive set only the two patches used by the propagation
-step need to be checked. One cubic pays for both a break and the next run. -/
+/-! Propagate a cubic through each run and include the two adjacent crossings. -/
 @[expose] public section
 noncomputable section
 namespace Orchard
@@ -48,16 +47,6 @@ lemma few_breaks : W.breaks.card ≤ (fans P W.rough).card + W.boundary.card := 
     exact mem_union_left _ (mem_fans.mpr ⟨mem_filter.mpr ⟨ha.1,he⟩,ha.2⟩)
   exact (card_le_card hs).trans ((card_union_le _ _).trans (Nat.add_le_add_left hb _))
 
-lemma orientation {b : ℕ} (h : (fans P W.rough).card + W.boundary.card ≤ 2*b) :
-    ∃ d, (W.stops d).card ≤ b := by
-  have hs : (W.stops true).card + (W.stops false).card = W.breaks.card := by
-    have h := card_filter_add_card_filter_not (s := W.breaks) (fun x => x.dir = true)
-    simpa [stops] using h
-  have := W.few_breaks
-  by_cases he : (W.stops true).card ≤ b
-  · exact ⟨true,he⟩
-  exact ⟨false,by omega⟩
-
 /-- A state at the start already covers the preceding crossing. -/
 lemma before {F : CubicForm} (s : W.system.State F (W.system.next x))
     (h : W.usable (W.system.next x)) : ∀ p ∈ onLine P x.l, ZeroAt F p := by
@@ -77,32 +66,43 @@ lemma before {F : CubicForm} (s : W.system.State F (W.system.next x))
   · exact h₁
   exact h₂
 
+/-- The first hexagon completion also covers the crossing just after the run. -/
+lemma after {F : CubicForm} (s : W.system.State F x) (h : W.usable x) :
+    ∀ p ∈ onLine P (W.system.next x).l, ZeroAt F p := by
+  have hr := (h.1.hex s.p s.q s.r s.qp s.rp s.u s.v).mp s.qn
+  have ht : Rotation.Tri (P := P) (W.system.next x) := h.1.edge.opp
+  rw [(W.system.row ht.1 ht.2).2]
+  intro p hp
+  simp only [mem_insert,mem_singleton] at hp
+  rcases hp with rfl|rfl|rfl
+  · rw [Rotation.next_p]
+    exact s.p
+  · exact s.qn
+  exact hr
+
+def starts (d : Bool) := (W.stops d).filter fun x => W.usable (W.system.next x)
+def middle (d : Bool) := (W.stops d).filter fun x =>
+  ¬ W.usable (W.system.next x) ∧ ¬ W.usable (W.system.prev x)
+
 def Provides (d : Bool) (T : Point → Finset CubicForm) : Prop :=
-  ∀ x ∈ W.stops d, ∃ F ∈ T x.p, (∀ p ∈ onLine P x.l, ZeroAt F p) ∧
-    (W.usable (W.system.next x) → W.system.State F (W.system.next x))
+  ∀ x ∈ W.starts d, ∃ F ∈ T x.p, W.system.State F (W.system.next x)
 
 lemma provide (d : Bool) :
-    ∃ T, W.Provides d T ∧ ∑ p ∈ P, (T p).card ≤ (W.stops d).card := by
-  have hh : ∀ x ∈ W.stops d, ∃ F,
-      (∀ p ∈ onLine P x.l, ZeroAt F p) ∧
-      (W.usable (W.system.next x) → W.system.State F (W.system.next x)) := by
-    intro x hx
-    by_cases h : W.usable (W.system.next x)
-    · obtain ⟨F,hF⟩ := Rotation.start W.system (W.system.next x)
-      exact ⟨F,W.before hF h,fun _ => hF⟩
-    obtain ⟨F,hF⟩ := zero_on_line (W.mem_stops.mp hx).1.1
-    exact ⟨F,hF,fun e => (h e).elim⟩
-  let G (x : Flag) : CubicForm :=
-    if h : x ∈ W.stops d then (hh x h).choose else (Rotation.start W.system x).choose
-  let T (p : Point) := ((W.stops d).filter fun x => x.p = p).image G
-  refine ⟨T,?_,?_⟩
+    ∃ T, W.Provides d T ∧ (∀ p, ∀ F ∈ T p, ZeroAt F p) ∧
+      ∑ p ∈ P, (T p).card ≤ (W.starts d).card := by
+  let G := fun x => (Rotation.start W.system (W.system.next x)).choose
+  let T (p : Point) := ((W.starts d).filter fun x => x.p = p).image G
+  refine ⟨T,?_,?_,?_⟩
   · intro x hx
-    have hm : G x ∈ T x.p := mem_image_of_mem G (mem_filter.mpr ⟨hx,rfl⟩)
-    have hg : G x = (hh x hx).choose := dite_eq_left hx
-    rw [hg] at hm
-    exact ⟨_,hm,(hh x hx).choose_spec⟩
-  have ha : Set.MapsTo Flag.p (W.stops d : Set Flag) P :=
-    fun _ h => (mem_onLine.mp (W.mem_stops.mp h).1.2).1
+    exact ⟨G x,mem_image_of_mem G (mem_filter.mpr ⟨hx,rfl⟩),
+      (Rotation.start W.system (W.system.next x)).choose_spec⟩
+  · intro p F hF
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hF
+    have hh := (Rotation.start W.system (W.system.next x)).choose_spec.p
+    rw [Rotation.next_p,(mem_filter.mp hx).2] at hh
+    exact hh
+  have ha : Set.MapsTo Flag.p (W.starts d : Set Flag) P :=
+    fun _ h => (mem_onLine.mp (W.mem_stops.mp (mem_filter.mp h).1).1.2).1
   rw [card_eq_sum_card_fiberwise ha]
   exact sum_le_sum fun _ _ => card_image_le
 
@@ -139,33 +139,10 @@ lemma traceRun {T : Point → Finset CubicForm} {d} (h : W.Provides d T)
     have ht := hf.advance hc.1 h₂.1 hc.2 h₂.2
     rw [h₁] at ht
     exact ⟨F,by simpa only [y,Rotation.prev_p] using hF,ht⟩
-  obtain ⟨F,hF,_,hf⟩ := h y (W.mem_stops.mpr ⟨hy,hc,he.2⟩)
-  exact ⟨F,by simpa only [y,Rotation.prev_p] using hF,by simpa [h₁] using hf h₂⟩
+  obtain ⟨F,hF,hf⟩ := h y (mem_filter.mpr ⟨W.mem_stops.mpr ⟨hy,hc,he.2⟩,h₂⟩)
+  exact ⟨F,by simpa only [y,Rotation.prev_p] using hF,by simpa [h₁] using hf⟩
 termination_by W.orderIndex d x
 decreasing_by exact he.1
 
-theorem cover_limit {k : ℕ} (hb : (fans P W.rough).card + W.boundary.card ≤
-    2 * (k * P.card)) : CoverBudget P k := by
-  obtain ⟨d,hd⟩ := W.orientation hb
-  obtain ⟨T,hT,hc⟩ := W.provide d
-  refine ⟨T,?_,hc.trans hd⟩
-  intro p hp q hq ne
-  let x := Flag.mk (joinPair (p,q)) p d
-  have ha : Flag.At P x := ⟨join_mem hp hq ne,mem_onLine.mpr
-    ⟨hp,left_mem_affineSpan_pair _ _ _⟩⟩
-  by_cases hs : W.usable x
-  · obtain ⟨F,hF,h⟩ := W.traceRun hT x hs rfl
-    exact ⟨F,hF,h.covers hs.1⟩
-  obtain ⟨F,hF,h,_⟩ := hT x (W.mem_stops.mpr ⟨ha,hs,rfl⟩)
-  exact ⟨F,hF,h⟩
-
 end Sweep
-
-theorem Competitive.cover (h : Competitive P) (hn : 4 ≤ P.card) : CoverBudget P 50 := by
-  obtain ⟨W⟩ := Sweep.exists_sweep P
-  apply W.cover_limit
-  have := h.rough_flags W hn
-  have := W.boundary_limit h hn
-  omega
-
 end Orchard

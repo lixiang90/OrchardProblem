@@ -74,18 +74,20 @@ lemma conic_trim (hp : p ∈ onConic P D) (ht : CoversAt P p T) :
 
 lemma conic_bounds (h : Competitive P) (hs : CoverBudget P k) (D : Conic) :
     let m := (onConic P D).card
-    m * P.card ≤ 2*m*m + (6*k+2)*P.card ∧ m ≤ 110*k+14 := by
+    m * P.card ≤ 2*m*m + (6*k+2)*P.card ∧ m ≤ 80*k+14 := by
   obtain ⟨U,hu,hc⟩ := hs
   let A := onConic P D
   let B := P \ A
   have ha : A ⊆ P := filter_subset _ _
   have h₁ : ∑ p ∈ A, (U p).card ≤ k*P.card := (sum_le_sum_of_subset ha).trans hc
-  have h₂ : ∑ p ∈ A, (crowded B p).card ≤ 6 * (k * P.card) := by
+  have h₂ : ∑ p ∈ A, (crowded B p).card ≤ 6 * (∑ p ∈ B, (U p).card) := by
     rw [crowded_sum]
     have hv := sum_le_sum (s := B) fun q hq =>
       tangled_bound (hu q (mem_sdiff.mp hq).1) (D := D) hq
     rw [← mul_sum] at hv
-    exact hv.trans (Nat.mul_le_mul_left _ ((sum_le_sum_of_subset sdiff_subset).trans hc))
+    exact hv
+  have hj : (∑ p ∈ B, (U p).card) + (∑ p ∈ A, (U p).card) ≤ k*P.card :=
+    (sum_sdiff ha).trans_le hc
   have h₃ : ∑ p ∈ A, (ordinates P p).card ≤ 2 * P.card := by
     apply (sum_le_sum_of_subset (f := fun p => (ordinates P p).card) ha).trans
     rw [ordinate_sum]
@@ -96,7 +98,7 @@ lemma conic_bounds (h : Competitive P) (hs : CoverBudget P k) (D : Conic) :
     rw [sum_add_distrib,sum_add_distrib,sum_const,sum_const,smul_eq_mul,smul_eq_mul] at hh
     change A.card * P.card ≤ A.card * (2*A.card) +
       (∑ p ∈ A, (crowded B p).card) + _ at hh
-    nlinarith only [hh,h₂,h₃]
+    nlinarith only [hh,h₂,h₃,hj,Nat.zero_le (∑ p ∈ A, (U p).card)]
   have hp (p : Point) (hp : p ∈ A) :
       P.card ≤ 5*(16*(U p).card + (crowded B p).card + (ordinates P p).card)+4 := by
     have ht := conic_trim (D := D) hp (hu p (ha hp))
@@ -108,9 +110,9 @@ lemma conic_bounds (h : Competitive P) (hs : CoverBudget P k) (D : Conic) :
   have hv := sum_le_sum hp
   simp only [sum_const,smul_eq_mul,sum_add_distrib,← mul_sum] at hv
   apply le_of_mul_le_mul_right _ (show 0 < P.card from lt_of_lt_of_le (by decide) h.1)
-  nlinarith only [hv,h₁,h₂,h₃,card_le_card ha]
+  nlinarith only [hv,h₁,h₂,h₃,hj,card_le_card ha]
 
-lemma small_conic (h : Competitive P) (hs : CoverBudget P k) (hk : 50 ≤ k)
+lemma small_conic (h : Competitive P) (hs : CoverBudget P k) (hk : 29 ≤ k)
     (hn : (9*k+18)*k ≤ P.card) (D : Conic) : (onConic P D).card < 6*k+12 := by
   obtain ⟨hm,hb⟩ := conic_bounds h hs D
   by_contra! he
@@ -122,7 +124,7 @@ lemma small_conic (h : Competitive P) (hs : CoverBudget P k) (hk : 50 ≤ k)
   nlinarith only [ht,hm,hn,hk,Nat.mul_le_mul_left k hk]
 
 lemma concentrated (h : Competitive P) (hs : CoverBudget P k)
-    (hk : 50 ≤ k) (hn : (9*k+18)*k ≤ P.card) : AlmostCubic P (9*k+11) := by
+    (hk : 29 ≤ k) (hn : (9*k+18)*k ≤ P.card) : AlmostCubic P (9*k+11) := by
   obtain ⟨F,hF,hm⟩ := (dominant_component h hs hk hn).resolve_right
     (fun ⟨D,e⟩ => (small_conic h hs hk hn D).not_ge e)
   obtain ⟨T,ht,hc⟩ := hs

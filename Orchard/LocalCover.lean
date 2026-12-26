@@ -12,8 +12,8 @@ namespace Orchard
 open Finset Interp
 open scoped Classical
 
-lemma zero_on_line {P : Finset Point} {l : Flat} (hl : l ∈ spanned P) :
-    ∃ F : CubicForm, ∀ p ∈ onLine P l, ZeroAt F p := by
+lemma form_on_line {P : Finset Point} {l : Flat} (hl : l ∈ spanned P) :
+    ∃ L : Lin, (∃ v, L v ≠ 0) ∧ ∀ p ∈ onLine P l, L (liftPt p) = 0 := by
   obtain ⟨⟨a,b⟩,h,rfl⟩ := mem_image.mp hl
   have ne : a ≠ b := (mem_offDiag.mp h).2.2
   let L := line a b
@@ -24,10 +24,14 @@ lemma zero_on_line {P : Finset Point} {l : Flat} (hl : l ∈ spanned P) :
     have hy := hn e₂
     simp [e₁,e₂,L,line,x,y,z] at hx hy
     exact Prod.ext (by linarith) (by linarith)
-  obtain ⟨v,hv⟩ := hn
+  exact ⟨L,hn,fun _ hp => (line_zero ne).mpr (mem_onLine.mp hp).2⟩
+
+lemma zero_on_line {P : Finset Point} {l : Flat} (hl : l ∈ spanned P) :
+    ∃ F : CubicForm, ∀ p ∈ onLine P l, ZeroAt F p := by
+  obtain ⟨L,⟨v,hv⟩,h⟩ := form_on_line hl
   refine ⟨⟨product L L L,v,by simp [hv]⟩,?_⟩
   intro p hp
-  have he : L (liftPt p) = 0 := (line_zero ne).mpr (mem_onLine.mp hp).2
+  have he := h p hp
   change product L L L _ _ _ = 0
   simp [he]
 

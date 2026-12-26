@@ -1,6 +1,6 @@
 module
 
-public import Orchard.LeanCover
+public import Orchard.Packed
 
 /-! Near an extremum, many long lines cannot coexist. Remove their points
 once for the whole configuration, before summing over the covering cubics. -/
@@ -80,7 +80,7 @@ lemma trimmed_cubic (hk : 1 ≤ k) (hc : ∀ F : CubicForm, F.irred →
   omega
 
 lemma dominant_component (h : Competitive P) (hs : CoverBudget P k)
-    (hk : 50 ≤ k) (hn : (9*k+18)*k ≤ P.card) :
+    (hk : 29 ≤ k) (hn : (9*k+18)*k ≤ P.card) :
     (∃ F : CubicForm, F.irred ∧ 9*k+12 ≤ (onCubic P F).card) ∨
     ∃ D : Conic, 6*k+12 ≤ (onConic P D).card := by
   by_contra! no

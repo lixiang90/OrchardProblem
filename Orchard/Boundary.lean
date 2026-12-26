@@ -122,7 +122,7 @@ lemma exceptional_ports (hx : x ∈ fans P (exceptions P)) :
 def boundary := (fans P W.rough).filter fun y => W.system.Patch (W.cross y).l
 
 lemma boundary_limit (h : Competitive P) (hn : 4 ≤ P.card) :
-    W.boundary.card ≤ 36*P.card := by
+    W.boundary.card ≤ 24*P.card + 3*(fans P (exceptions P)).card := by
   let U := W.openCorners
   let D := fans P (exceptions P)
   let B := U.biUnion fun y => W.ports y.l
@@ -148,7 +148,7 @@ lemma boundary_limit (h : Competitive P) (hn : 4 ≤ P.card) :
     exact mem_union_right _ (mem_biUnion.mpr ⟨x,hx,by rw [e]; exact h₃⟩)
   have := (card_le_card hs).trans (card_union_le _ _)
   have hu : U.card ≤ 6*P.card := h.open_bound W
-  have hd : D.card ≤ 4*P.card := h.exceptional_flags
+  unfold D at hc
   omega
 
 end Orchard.Sweep
