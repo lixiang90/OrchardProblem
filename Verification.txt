@@ -3,21 +3,20 @@ OrchardProblem | verification of Theorem 1.3
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
 mathlib v4.37.1  58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
-Sufficient threshold verified in Statement.lean: n >= 2188
+Sufficient threshold verified in Statement.lean: n >= 1825
+Upper bound verified in Statement.lean: N_3 <= 59 for n = 20
 
 1. Incremental build | lake build
-✔ [5991/6003] Built Orchard.Corollary (1.8s)
-✔ [5993/6003] Built Orchard.Even (1.8s)
-✔ [5995/6003] Built Orchard.Nearby (1.8s)
-✔ [5997/6003] Built Orchard.Asymptotic (1.6s)
-✔ [5999/6003] Built Orchard.Range (1.6s)
-✔ [6001/6003] Built Orchard (1.5s)
-Build completed successfully (6003 jobs).
+✔ [6019/6025] Built Orchard.IncidenceTests (2.7s)
+✔ [6021/6025] Built Orchard.Range (2.4s)
+✔ [6023/6025] Built Orchard (2.3s)
+Build completed successfully (6025 jobs).
 
 2. Kernel replay from imports | LEAN_NUM_THREADS=1, lake env leanchecker -v Orchard
 replaying Orchard
 replaying Orchard.WSPoints
 replaying Orchard.WSChords
+replaying Orchard.Wiring
 replaying Orchard.Wheel
 replaying Orchard.Wedge
 replaying Orchard.Twenty
@@ -39,6 +38,8 @@ replaying Orchard.Small
 replaying Orchard.SingularFlex
 replaying Orchard.Sharp
 replaying Orchard.Seven
+replaying Orchard.Sector
+replaying Orchard.Savings
 replaying Orchard.Run
 replaying Orchard.Rotation
 replaying Orchard.Rim
@@ -60,6 +61,7 @@ replaying Orchard.Odd
 replaying Orchard.Normal
 replaying Orchard.Neighbours
 replaying Orchard.Nearby
+replaying Orchard.Matching
 replaying Orchard.Match
 replaying Orchard.LocalCover
 replaying Orchard.LeanCover
@@ -67,11 +69,14 @@ replaying Orchard.Isolated
 replaying Orchard.Intersection
 replaying Orchard.Interpolation
 replaying Orchard.Intermediate
+replaying Orchard.IncidenceTests
 replaying Orchard.Horizon
 replaying Orchard.Hexagon
 replaying Orchard.GroupLaw
 replaying Orchard.Geometry
 replaying Orchard.Gates
+replaying Orchard.Gaps
+replaying Orchard.Front
 replaying Orchard.Frame
 replaying Orchard.Flags
 replaying Orchard.Extremal
@@ -84,6 +89,7 @@ replaying Orchard.Edits
 replaying Orchard.Edges
 replaying Orchard.Discriminant
 replaying Orchard.Diagonal
+replaying Orchard.Degrees
 replaying Orchard.Defects
 replaying Orchard.Defect
 replaying Orchard.CubicParam
@@ -92,6 +98,7 @@ replaying Orchard.Count
 replaying Orchard.Cosets
 replaying Orchard.Corollary
 replaying Orchard.Consequences
+replaying Orchard.ConicRuns
 replaying Orchard.ConicCover
 replaying Orchard.Conic
 replaying Orchard.Concentration
@@ -104,15 +111,17 @@ replaying Orchard.Charge
 replaying Orchard.Certificate
 replaying Orchard.Budget
 replaying Orchard.Boundary
+replaying Orchard.Blocked
+replaying Orchard.Axes
 replaying Orchard.Asymptotic
 replaying Orchard.AllCubics
 replaying Orchard.Algebraic
-PASS kernel replay of all 92 project modules (exit code 0)
+PASS kernel replay of all 103 project modules (exit code 0)
 
 3. Independent compilation and statement checks | lake env python -X utf8 -u verify.py
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Isolated build with -DwarningAsError=true and no project olean cache.
-PASS source token scan over 94 Lean files
+PASS source token scan over 105 Lean files
 PASS Orchard.Defect
 PASS Orchard.Plane
 PASS Orchard.Triples
@@ -153,35 +162,35 @@ PASS Orchard.PolygonFacts
 PASS Orchard.Rotation
 PASS Orchard.Corollary
 PASS Orchard.Even
-PASS Orchard.Extremal
 PASS Orchard.Strip
 PASS Orchard.Sweep
 PASS Orchard.WSPoints
-PASS Orchard.Asymptotic
-PASS Orchard.Cosets
 PASS Orchard.Run
-PASS Orchard.Small
 PASS Orchard.WSChords
 PASS Orchard.Wedge
 PASS Orchard.GroupLaw
 PASS Orchard.Turn
 PASS Orchard.Crossing
 PASS Orchard.Eliminate
-PASS Orchard.Extensions
-PASS Orchard.Diagonal
+PASS Orchard.Extremal
+PASS Orchard.Asymptotic
+PASS Orchard.Cosets
 PASS Orchard.Intersection
 PASS Orchard.Match
-PASS Orchard.AllCubics
+PASS Orchard.Small
+PASS Orchard.Extensions
 PASS Orchard.Flags
 PASS Orchard.StarCover
 PASS Orchard.ConicCover
 PASS Orchard.Count
-PASS Orchard.Edits
-PASS Orchard.Nearby
+PASS Orchard.Diagonal
+PASS Orchard.AllCubics
 PASS Orchard.Defects
 PASS Orchard.Ends
 PASS Orchard.Intermediate
+PASS Orchard.Edits
 PASS Orchard.LocalCover
+PASS Orchard.Nearby
 PASS Orchard.Budget
 PASS Orchard.Pack
 PASS Orchard.Boundary
@@ -194,20 +203,34 @@ PASS Orchard.Concentration
 PASS Orchard.Horizon
 PASS Orchard.Twenty
 PASS Orchard.Charge
+PASS Orchard.Gaps
 PASS Orchard.Opposite
 PASS Orchard.Rim
+PASS Orchard.Wiring
 PASS Orchard.Gates
+PASS Orchard.Sector
 PASS Orchard.Square
+PASS Orchard.Axes
 PASS Orchard.Edges
+PASS Orchard.Matching
 PASS Orchard.Neighbours
+PASS Orchard.Degrees
 PASS Orchard.Prices
+PASS Orchard.Blocked
+PASS Orchard.IncidenceTests
+PASS Orchard.Front
+PASS Orchard.Savings
+PASS Orchard.ConicRuns
 PASS Orchard.Refine
 PASS Orchard.Complete
 PASS Orchard.Range
 PASS Orchard
-PASS all 92 modules
+PASS all 103 modules
 
 Statement.lean
+twenty_upper_expanded (P : Finset (ℝ × ℝ)) (h : #P = 20) :
+  #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) ≤ 59
+'twenty_upper_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 cubic_twenty_expanded (P : Finset (ℝ × ℝ)) (h : 20 ≤ #P) (F : Orchard.CubicForm)
   (hF : ∀ p ∈ P, F.eval (p.1, p.2, 1) = 0) :
   #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) ≤ ⌊↑(#P) * (↑(#P) - 3) / 6⌋₊ + 1
@@ -219,9 +242,9 @@ sixteen_maximum_expanded :
     37
 'nineteen_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'sixteen_maximum_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-orchard_expanded (P : Finset (ℝ × ℝ)) (h : 2188 ≤ #P) :
+orchard_expanded (P : Finset (ℝ × ℝ)) (h : 1825 ≤ #P) :
   #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) ≤ ⌊↑(#P) * (↑(#P) - 3) / 6⌋₊ + 1
-orchard_sharp_expanded (n : ℕ) (h : 2188 ≤ n) :
+orchard_sharp_expanded (n : ℕ) (h : 1825 ≤ n) :
   IsGreatest {t | ∃ P, #P = n ∧ #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) = t}
     (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
 'orchard_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -311,7 +334,26 @@ Audit.lean
 'Orchard.one_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.even_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.twenty_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.conic_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Gaps.reverse_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Gaps.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Gaps.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Gaps.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Gaps.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.ordinary_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.twenty_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.twenty_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.twenty_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.twenty_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.twenty_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.pappus_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.positive_gap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Sweep.weighted_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Sweep.ordinary_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Sweep.start_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Competitive.net_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Sweep.tangled_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.conic_115' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.point_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.external_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.big_component' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -389,10 +431,10 @@ Orchard.concentrated {P : Finset Point} {k : ℕ} (h : Competitive P) (hs : Cove
   (hn : (9 * k + 18) * k ≤ P.card) : AlmostCubic P (9 * k + 11)
 Orchard.through_double {A : Finset Point} {p : Point} (hp : p ∉ A) : 2 * (through A p).card ≤ A.card
 Orchard.rigidity {G : Type} [AddCommGroup G] {P A : Finset Point} (ha : A ⊆ P) (C : Chords A G)
-  (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p) (hm : 12 * (P \ A).card + 51 ≤ A.card)
+  (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p) (hm : 9 * (P \ A).card + 51 ≤ A.card)
   (hr : orchardNumber P.card ≤ N P 3) : A = P ∧ ∀ x ∈ C.labels, ∀ y ∈ C.labels, third x y ∈ C.labels
 Orchard.extremal_near {P : Finset Point} (groups : CubicLaw) {b : ℕ} (ha' : AlmostCubic P b)
-  (hn : 13 * (b + 1) + 51 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
+  (hn : 10 * (b + 1) + 51 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
 Orchard.Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P) (hs : CoverBudget P k) (hk : 29 ≤ k)
   (hn : (9 * k + 18) * k ≤ P.card) : CosetModel P ∧ N P 3 = orchardNumber P.card
 Orchard.competitive_exact {P : Finset Point} (hn : n₀ ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) :
@@ -408,7 +450,7 @@ Orchard.Competitive.sparse {P : Finset Point} (h : Competitive P) (hn : 4 ≤ P.
       ∑ p ∈ P, (T p).card + 2 * (4 * P.card - (fans P (exceptions P)).card) ≤ 27 * P.card ∧
         ∑ p ∈ P, (9 * (T p).card + (omitted P T p).card) + 20 * (4 * P.card - (fans P (exceptions P)).card) ≤
           245 * P.card
-Orchard.slack_limit {P : Finset Point} (h : Competitive P) : 26 * (removed P 14).card ≤ slack P
+Orchard.slack_limit {P : Finset Point} (h : Competitive P) : 42 * (removed P 22).card ≤ slack P
 Orchard.Sweep.lost_limit {P : Finset Point} (W : Sweep P) (h : Competitive P) (hn : 4 ≤ P.card) :
   W.lost.card + 1 ≤ P.card
 Orchard.Sweep.horizon {P : Finset Point} (W : Sweep P) (h : Competitive P) (hn : 4 ≤ P.card) :
@@ -443,9 +485,9 @@ Orchard.Competitive.price {P : Finset Point} (h : Competitive P) (hn : 4 ≤ P.c
 Orchard.Chords.pencil_sharp {G : Type} [AddCommGroup G] {A : Finset Point} {p : Point} (C : Chords A G) (hp : p ∉ A)
   (D : C.Pencil p) : A.card * (through A p).card ≤ 3 * (errors C.labels).card + 6 * A.card
 Orchard.exterior_penalty {G : Type} [AddCommGroup G] {P A : Finset Point} (ha : A ⊆ P) (C : Chords A G)
-  (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p) (hm : 12 * (P \ A).card + 24 ≤ A.card) :
+  (tors : TorsionBounds C.labels) (pencils : ∀ p ∈ P \ A, C.Pencil p) (hm : 9 * (P \ A).card + 24 ≤ A.card) :
   have e := (P \ A).card;
-  6 * N P 3 + 3 * P.card + e * A.card ≤ P.card * P.card + 6 + 5 * e * e + 27 * e
+  12 * N P 3 + 6 * P.card + e * A.card ≤ 2 * (P.card * P.card) + 12 + 4 * e * e + 36 * e
 Orchard.diagonal_average {G : Type} [AddCommGroup G] (A : Finset G) {x : G} (hx : x ∈ gaps A) :
   have m := A.card;
   have d := loss A (third x);
@@ -459,7 +501,7 @@ Orchard.reducible_count {P : Finset Point} {F : CubicForm} (hi : ¬F.irred) (hal
 Orchard.all_cubics {P : Finset Point} (F : CubicForm) (hall : onCubic P F = P) (hn : 20 ≤ P.card) :
   N P 3 ≤ orchardNumber P.card
 Orchard.near_irreducible {P : Finset Point} {F : CubicForm} (hi : F.irred)
-  (hn : 13 * (P \ onCubic P F).card + 25 ≤ P.card) : N P 3 ≤ orchardNumber P.card
+  (hn : 10 * (P \ onCubic P F).card + 32 ≤ P.card) : N P 3 ≤ orchardNumber P.card
 Orchard.near_reducible {P : Finset Point} {F : CubicForm} (hi : ¬F.irred)
   (hn : 7 * (P \ onCubic P F).card + 16 ≤ P.card) : N P 3 ≤ orchardNumber P.card
 Orchard.edited_coset {P X : Finset Point} (hx : CosetModel X) (hn : 3 ≤ P.card)
@@ -475,20 +517,85 @@ Orchard.even_excess {P : Finset Point} (hn : P.card % 2 = 0) :
 Orchard.twenty_cases {P : Finset Point} (hn : P.card = 20) (ht : orchardNumber P.card < N P 3) :
   (∀ l ∈ spanned P, (onLine P l).card ≤ 4) ∧
     (N P 2, N P 3, N P 4) ∈ {(16, 58, 0), (13, 59, 0), (10, 60, 0), (10, 58, 1)}
-Orchard.conic_131 {P : Finset Point} (h : Competitive P) (hn : 2188 ≤ P.card) (D : Conic) : (onConic P D).card ≤ 131
-Orchard.point_cost {P : Finset Point} {T : Point → Finset CubicForm} {p : Point} {b : ℕ} (hb : 145 ≤ b)
-  (hc : ∀ (F : CubicForm), F.irred → (onCubic P F).card ≤ b + 1) (hq : ∀ (D : Conic), (onConic P D).card ≤ 131)
-  (hp : p ∈ P) (ht : ∀ F ∈ T p, ZeroAt F p) : P.card ≤ b * (T p).card + (omitted P T p).card + 1 + (removed P 14).card
+Orchard.Gaps.reverse_cost {X : Point → ℝ} {L : List Point} (A B : List Point)
+  (hi : List.Pairwise (fun a b => X a < X b) L) (hl : 2 ≤ L.length) (hu : L.length ≤ 4) :
+  Gaps.score X (A ++ L.reverse ++ B) ≤ Gaps.score X (A ++ L ++ B) + Gaps.cost L.length
+Orchard.Gaps.progress {X Y : Point → ℝ} {L : List Point} {Q : Finset Point} {T : Finset Flat} {t : Flat → ℝ} {s : ℝ}
+  (hy : Gaps.Paired Y Q) (ev : Gaps.Events Q X Y T t) (hs : ∀ l ∈ T, s ≤ t l) (hq : L.toFinset = Q)
+  (h : List.Pairwise (Gaps.Before X Y T s) L) : Q.card ≤ 2 * (Gaps.score X L + ∑ l ∈ T, Gaps.cost (onLine Q l).card)
+Orchard.Gaps.half {X Y : Point → ℝ} {Q : Finset Point} (F : Gaps.Frame Q X Y) (hx : Gaps.Paired X Q)
+  (hy : Gaps.Paired Y Q) (h₄ : ∀ l ∈ Gaps.sector Q X Y, (onLine Q l).card ≤ 4) :
+  Q.card ≤ 2 * ∑ l ∈ Gaps.sector Q X Y, Gaps.cost (onLine Q l).card
+Orchard.Gaps.coord {Q : Finset Point} {p q : Point} (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p, q)) :
+  ∃ X Y,
+    Gaps.Frame Q X Y ∧ (∀ a ∈ Q, ∀ b ∈ Q, X a = X b ↔ area p a b = 0) ∧ ∀ a ∈ Q, ∀ b ∈ Q, Y a = Y b ↔ area q a b = 0
+Orchard.Gaps.sectors {P : Finset Point} {p q : Point} {l : Flat} (hl : l ∈ rich P 2) (hp : p ∈ onLine P l)
+  (hq : q ∈ onLine P l) (n : p ≠ q) (h₁ : onlyTripleOff P l p) (h₂ : onlyTripleOff P l q)
+  (hu : ∀ k ∈ spanned P, (onLine P k).card ≤ 4) :
+  ∃ A B,
+    Gaps.Split P l A B ∧
+      Disjoint A B ∧
+        A ∪ B ⊆ (spanned P).erase l ∧ ∀ S ∈ {A, B}, P.card ≤ 4 * (S ∩ rich P 2).card + 2 * (S ∩ rich P 4).card + 2
+Orchard.clean_count {P : Finset Point} (hn : P.card % 2 = 0) (hu : ∀ k ∈ spanned P, (onLine P k).card ≤ 4) :
+  3 * P.card ≤ 2 * (cleanEdges P).card + 4 * N P 2 + 12 * N P 4
+Orchard.ordinary_four_mul {P : Finset Point} (hn : P.card % 4 = 0) (hp : 0 < P.card)
+  (hu : ∀ k ∈ spanned P, (onLine P k).card ≤ 3) : P.card + 2 ≤ 2 * N P 2
+Orchard.twenty_refined {P : Finset Point} (hn : P.card = 20) (ht : orchardNumber P.card < N P 3) :
+  (∀ l ∈ spanned P, (onLine P l).card ≤ 4) ∧ (N P 2, N P 3, N P 4) ∈ {(16, 58, 0), (13, 59, 0), (10, 58, 1)}
+Orchard.twenty_upper {P : Finset Point} (hn : P.card = 20) : N P 3 ≤ 59
+Orchard.twenty_split {P : Finset Point} (hn : P.card = 20) (ht : orchardNumber P.card < N P 3) (ho : N P 2 ≤ 13) :
+  4 ≤ (cleanEdges P).card ∧
+    ∀ l ∈ cleanEdges P,
+      ∃ A B,
+        Gaps.Split P l A B ∧
+          Disjoint A B ∧
+            (∀ S ∈ {A, B},
+                have i := (S ∩ rich P 2).card;
+                have j := (S ∩ rich P 4).card;
+                N P 3 = 59 ∧ 5 ≤ i ∧ i ≤ 7 ∧ j = 0 ∨ N P 3 = 58 ∧ i + j = 5 ∧ j ≤ 1) ∧
+              (N P 4 = 1 → (A ∩ rich P 4).card + (B ∩ rich P 4).card = 1)
+Orchard.twenty_sixteen {P : Finset Point} (hn : P.card = 20) (ht : orchardNumber P.card < N P 3) (ho : N P 2 = 16) :
+  (multipleOrdinary P).card ≤ 6 ∧ 4 ≤ (multipleOrdinary P).card + (cleanEdges P).card
+Orchard.twenty_centres {P : Finset Point} (hn : P.card = 20) (ht : orchardNumber P.card < N P 3) (ho : N P 2 = 16)
+  (hc : cleanEdges P = ∅) :
+  2 ≤ {p ∈ P | (linesAt P 2 p).card = 3 ∧ ∀ l ∈ linesAt P 2 p, ∀ q ∈ onLine P l, q ≠ p → (linesAt P 2 q).card = 1}.card
+Orchard.pappus_rows {P : Finset Point} {a b c x y z p q r : Point} {L M A B C D E F : Flat} (hl : Row P L a b c)
+  (hm : Row P M x y z) (hA : Row P A b z r) (hB : Row P B x q c) (hC : Row P C p a y) (hD : Row P D b x p)
+  (hE : Row P E z q a) (hF : Row P F r c y)
+  (hne : (A ≠ D ∧ A ≠ E ∧ A ≠ F) ∧ (B ≠ D ∧ B ≠ E ∧ B ≠ F) ∧ C ≠ D ∧ C ≠ E ∧ C ≠ F) (np : p ≠ q) (nl : r ∉ L)
+  (nm : r ∉ M) : r ∈ joinPair (p, q)
+Orchard.positive_gap_obstruction {ι κ : Type} (I : Finset ι) (J : Finset κ) (A : ι → κ → ℤ) (w : ι → ℤ) (m : κ → ℝ)
+  (hp : ∀ j ∈ J, 0 < m j) (hz : ∀ i ∈ I, ∑ j ∈ J, ↑(A i j) * m j = 0) (hn : ∀ j ∈ J, 0 ≤ ∑ i ∈ I, w i * A i j)
+  (ht : ∃ j ∈ J, 0 < ∑ i ∈ I, w i * A i j) : False
+Orchard.Sweep.weighted_exit {P : Finset Point} (W : Sweep P) {l : Flat} (h : Competitive P) (hn : 4 ≤ P.card)
+  (ht : l ∈ rich P 3) :
+  6 * ((Sweep.atLine W.boundary l).card + (Sweep.atLine W.gates l).card) + 8 * (Sweep.atLine W.ends l).card + W.back l ≤
+    24 * Sweep.mark W.rim l + 36 * (Sweep.atLine W.openCorners l).card
+Orchard.Sweep.ordinary_charge {P : Finset Point} (W : Sweep P) {l : Flat} (h : Competitive P) (hn : 4 ≤ P.card)
+  (ht : l ∈ rich P 2) :
+  12 * ((Sweep.atLine W.links l).card + (Sweep.atLine W.solo l).card) + 8 * (Sweep.atLine W.ends l).card ≤
+    36 * (Sweep.atLine W.openCorners l).card + W.front l + 48 * (Sweep.atLine W.spills l).card
+Orchard.Sweep.start_limit {P : Finset Point} (W : Sweep P) (h : Competitive P) (hn : 4 ≤ P.card) :
+  3 * ((W.starts true).card + (W.starts false).card) + 8 * slack P + 54 ≤ 82 * P.card
+Orchard.Competitive.net_price {P : Finset Point} (h : Competitive P) (hn : 4 ≤ P.card) (k : ℕ) (hk : 4 ≤ k) :
+  ∃ T,
+    (∀ (p : Point), ∀ F ∈ T p, ZeroAt F p) ∧
+      6 * ∑ p ∈ P, billAt T P k p + (8 * k + 28) * slack P + 54 * k ≤ (82 * k + 86) * P.card
+Orchard.Sweep.tangled_all {P : Finset Point} (W : Sweep P) (D : Conic) (d : Bool) :
+  ∑ q ∈ P \ onConic P D, (tangled P D q).card ≤ 2 * (W.starts d).card + 2 * W.cost d
+Orchard.conic_115 {P : Finset Point} (h : Competitive P) (hn : 1800 ≤ P.card) (D : Conic) : (onConic P D).card ≤ 115
+Orchard.point_cost {P : Finset Point} {T : Point → Finset CubicForm} {p : Point} {b : ℕ} (hb : 137 ≤ b)
+  (hc : ∀ (F : CubicForm), F.irred → (onCubic P F).card ≤ b + 1) (hq : ∀ (D : Conic), (onConic P D).card ≤ 115)
+  (hp : p ∈ P) (ht : ∀ F ∈ T p, ZeroAt F p) : P.card ≤ b * (T p).card + (omitted P T p).card + 1 + (removed P 22).card
 Orchard.external_cost {P : Finset Point} {T : Point → Finset CubicForm} {p : Point} {F : CubicForm} (hf : F.irred)
   (hp : p ∈ P \ onCubic P F) (ht : ∀ G ∈ T p, ZeroAt G p) : (onCubic P F).card ≤ 9 * (T p).card + (omitted P T p).card
-Orchard.big_component {P : Finset Point} (h : Competitive P) (hn : 2188 ≤ P.card) (hu : P.card ≤ 8091) :
-  ∃ F, F.irred ∧ 147 ≤ (onCubic P F).card
+Orchard.big_component {P : Finset Point} (h : Competitive P) (hn : 1825 ≤ P.card) :
+  ∃ F, F.irred ∧ 139 ≤ (onCubic P F).card
 Orchard.inside_cost {P : Finset Point} {T : Point → Finset CubicForm} {F : CubicForm} (h : Competitive P)
-  (hn : 2188 ≤ P.card) (ht : ∀ (p : Point), ∀ G ∈ T p, ZeroAt G p) (hm : 147 ≤ (onCubic P F).card)
+  (hn : 1825 ≤ P.card) (ht : ∀ (p : Point), ∀ G ∈ T p, ZeroAt G p) (hm : 139 ≤ (onCubic P F).card)
   (hmax : ∀ (G : CubicForm), G.irred → (onCubic P G).card ≤ (onCubic P F).card) :
-  9 * P.card ≤ ∑ p ∈ onCubic P F, (9 * (T p).card + (omitted P T p).card) + 9 * (1 + (removed P 14).card)
-Orchard.refined_concentration {P : Finset Point} (h : Competitive P) (hn : 2188 ≤ P.card) (hu : P.card ≤ 8091) :
-  AlmostCubic P 146
+  9 * P.card ≤ ∑ p ∈ onCubic P F, (9 * (T p).card + (omitted P T p).card) + 9 * (1 + (removed P 22).card)
+Orchard.refined_concentration {P : Finset Point} (h : Competitive P) (hn : 1825 ≤ P.card) : AlmostCubic P 138
 Orchard.Cert.Checks.realize {n m : ℕ} {r : Cert.Root} {v : Fin n → Cert.Vec} {L : Fin m → Cert.Triple n} {t : ℝ}
   (h : Cert.Checks r v L) (hr : Cert.Valid r t) : ∃ P, P.card = n ∧ m ≤ N P 3
 Orchard.Cert.witness11 : ∃ P, P.card = 11 ∧ 16 ≤ N P 3
@@ -502,11 +609,11 @@ Orchard.coset_extension {P A : Finset Point} (ha : A ⊆ P) (hm : CosetModel A) 
   N P 3 ≤ orchardNumber P.card
 Orchard.smooth_bound {P : Finset Point} {F : CubicForm} (hF : F.irred) (hP : regularPart P F = P) (hn : 24 ≤ P.card) :
   N P 3 ≤ orchardNumber P.card
-Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 2188
+Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 1825
 Orchard.possible_exception {P : Finset Point} (hn : 20 ≤ P.card) (ht : orchardNumber P.card < N P 3) :
-  P.card ≤ 2187 ∧
+  P.card ≤ 1824 ∧
     (∀ (F : CubicForm), onCubic P F ≠ P) ∧
-      (∀ (F : CubicForm), F.irred → P.card < 13 * (P \ onCubic P F).card + 25) ∧
+      (∀ (F : CubicForm), F.irred → P.card < 10 * (P \ onCubic P F).card + 32) ∧
         (∀ (F : CubicForm), ¬F.irred → P.card < 7 * (P \ onCubic P F).card + 16) ∧
           (∀ A ⊆ P, CosetModel A → P.card < 2 * (P \ A).card + 18) ∧
             ∀ (X : Finset Point),
@@ -515,12 +622,12 @@ Orchard.possible_exception {P : Finset Point} (hn : 20 ≤ P.card) (ht : orchard
                 have e := (P \ X).card;
                 (d + 2 * e) * P.card < d * d + 12 * d + 7 * d * e + 4 * e * e + 36 * e
 Orchard.orchard : OrchardFrom n₀
-Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 2188 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_exact (n : ℕ) (hn : 2188 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
-Orchard.orchard_real (P : Finset Point) (hn : 2188 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_max (n : ℕ) (hn : 2188 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
-Orchard.extremal_coset {P : Finset Point} (hn : 2188 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
-Orchard.extremal_iff {P : Finset Point} (hn : 2188 ≤ P.card) :
+Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 1825 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_exact (n : ℕ) (hn : 1825 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
+Orchard.orchard_real (P : Finset Point) (hn : 1825 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_max (n : ℕ) (hn : 1825 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
+Orchard.extremal_coset {P : Finset Point} (hn : 1825 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
+Orchard.extremal_iff {P : Finset Point} (hn : 1825 ≤ P.card) :
   N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card
 Orchard.Param.shift_nine : ∃ P C, C.labels = {1, 4, 7} ∧ P.card = 3 ∧ N P 2 = 3 ∧ N P 3 = 0
 Orchard.Param.shift_twelve : ∃ P C, C.labels = {1, 4, 7, 10} ∧ P.card = 4 ∧ N P 2 = 3 ∧ N P 3 = 1
@@ -660,28 +767,31 @@ fun n m => IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} m
 def Orchard.coarseThreshold : ℕ :=
 2 ^ 134
 def Orchard.n₀ : ℕ :=
-2188
-2188
+1825
+1825
 
-PASS all 122 axiom checks
+PASS all 142 axiom checks
 
 SHA-256 of checked source and build inputs
 1e5b0aff233573c3bca0bb141d132e8521dabf0759a84a45f0d3e6b3d09becbc Orchard.lean
 3945fd1f8c0cf0d4965b931e0afbc0110879d1870dddb016d1186b3fd9c42bec Orchard/Algebraic.lean
 925512707d59f99ea0bf031b033a49d672783696b754a23c8e63395f87c748ad Orchard/AllCubics.lean
 476d0931537b81f976f71e7759a7d9d629acc720b53f0f0b1a8343b2a79c0e7d Orchard/Asymptotic.lean
+bf70212a9e87814d4533ba521cc9d99e526fff96b55fa12e88bef104a9f2f04b Orchard/Axes.lean
+e57040e466d284626034b81c8612ee659ee1526cc8eea6e35cef8ee7ccd913a9 Orchard/Blocked.lean
 882b3e6cf29dd499a4763ddbb2e2998e22905bd136c45650e25a255dcf1924ea Orchard/Boundary.lean
 b8524b216b0fb9fb90d8d49e0d1c9a3f827d60703c9d454cfa92b7141c2fcc93 Orchard/Budget.lean
 39bef02472c716cd3e91e2db82502d42a0b5e2279b42537bde0df311e7d2a729 Orchard/Certificate.lean
-c32af217fabf1df280f52c74fceffb056efae7d898c699fc15b9fce558ebebe8 Orchard/Charge.lean
+227009de7937a9ff70f6465f97d022a9e3ef5094e689841918ade34b1587c419 Orchard/Charge.lean
 d9d9ba34ddc45fc4916032a26ac747e74693634c100f5b9c7d630b13f14d49be Orchard/Chasles.lean
 9a0827f44de70f772596377e7a643055e4e87fe30aa2e1da1b44561c01b2e9eb Orchard/Chords.lean
 aab82bae2f450438555bdfa3b0d23c46bfc7c9c43eac0a41d8a17670137c4604 Orchard/Classification.lean
-e74956dd21e8951bddffe3713c9375119148b3248ff43c021d0231fde0813130 Orchard/Complete.lean
+c0ded53fc75c4195effba155f7c3396178e8e47f0b7562be46b9451372924f75 Orchard/Complete.lean
 bd7b979009fd0fa2afa2978429ea32ea82b1e2a8650a0e1c128698ea9644447f Orchard/Components.lean
 49f6992a626d1aec9a07c1367675a40629f47d2074f77876b2852345f9a3666d Orchard/Concentration.lean
 1edc5656036182080608828232f5c9cd40355dc94cb3f3d21db952650b25db3b Orchard/Conic.lean
-8c6d00da4f19221cfa7b2e0fdc2441b1f26e34283d6f0323c568b3808e7a4a50 Orchard/ConicCover.lean
+911c4b1a87a2507bf7eeed5b9d0418a8a5e10d298402fe78f73ee5abf2479f45 Orchard/ConicCover.lean
+93dd45900e3aeab3a12d169416ca8c1b187a83b89411fa1229fa8b27a07f990b Orchard/ConicRuns.lean
 176475e7a32d06cd86212fdc26287f496bd08615b8dae371e918e275a5c24939 Orchard/Consequences.lean
 406f1a1ae6a9d46d3254be87f2c5dc85aff2f5771e8cf53450f81ea4c4a26ebc Orchard/Corollary.lean
 ffe911c79f9a3aa849e3fee257fd83e73a8115148285c9c83387fe0aea39a6ad Orchard/Cosets.lean
@@ -690,6 +800,7 @@ c9e84181aeba11ebdfc319cca812375756c639732041a8987c9a4b625218233b Orchard/Count.l
 94b007aab1df0fcdcb2c8fdff336e1bc1b9d0551dedd6392f98b6a7e00fdc6f3 Orchard/CubicParam.lean
 d5ada8364b0b695d21bbc4e21fd97becba6eefcc7d1e92c78ee791cd523fbff5 Orchard/Defect.lean
 b4ac82866a74ed7da92fc1bb3ca9db6adf5d87a3e18d5ddb6e818064ae352b7f Orchard/Defects.lean
+63a6acecb408fede72fcd5e178b5ef0166cbd0f2300707d1119494ad21cf9680 Orchard/Degrees.lean
 0004fc2051345a232f2cebf489f6a6f0250ca64669be79237bcb9d3f070d4332 Orchard/Diagonal.lean
 762b1a8e64f094b7bed4b23eef96b425490a0d3bb19da2a9f73d6e7ad0f11566 Orchard/Discriminant.lean
 153114eb914b01d4f54a6beeda30b2eeac9cff0241be0d413a0047b273f568ee Orchard/Edges.lean
@@ -698,15 +809,18 @@ b4ac82866a74ed7da92fc1bb3ca9db6adf5d87a3e18d5ddb6e818064ae352b7f Orchard/Defects
 a8957ddb92ea111483b84bbb295f3afa263441eb6b4a24747f9d69f790a5c308 Orchard/Ends.lean
 4fd939f49fc93954b0efb982e2e20b6db35616881823c8ff8c153897644e180d Orchard/Even.lean
 24cf1022fd40e84923e1b486cd892a24e5d4137c91d4656f18a2c72432835f51 Orchard/Examples.lean
-e3a5e325ffcbc353a2334ec341d8b6ede6dc44ad9b48df751df3d33ffec2d569 Orchard/Extensions.lean
-5ede648665e65dd4bc27ed8b957b7a8b4cbfae29c2d7a3aa4e078add79c0f984 Orchard/Extremal.lean
+748010f88d1157b5762796a4c8ee8e36c3fa115975723cea58e759448e952b0f Orchard/Extensions.lean
+3117bfc9d4bb4b6fd95d8a98bffafcc767489345e662c69fc75f2def4e178ce6 Orchard/Extremal.lean
 abfc5419b66b94e78b3f725c811e8880a118122721314413269f9d033550851a Orchard/Flags.lean
 a207beddb9b02b4174a2d668de47b7d8b1c0c150b3760641a76d96938d7ccb88 Orchard/Frame.lean
+1610c7551207bfe9862452f9f8cebeec6f27f2b8fc9b80668d23a5adf4d752c2 Orchard/Front.lean
+75c329f9d185b8b61f835dc02ba3415bd5d21b57c549ae1e8a368dc4a78e790d Orchard/Gaps.lean
 ec355b29eb66dfade294f6ceab8b871af9c19b8a7ea92f547b96e1818f5e1275 Orchard/Gates.lean
 65e1b8a198734003b552aa17a742b3c2643f49d9576c407526925c8a1a94fcae Orchard/Geometry.lean
 76271d8686581a4464130d3c82217d8fcab7fe1d03873294679e182e3cf549d0 Orchard/GroupLaw.lean
 3a66ae43fcaecc31520ee53654e0f1e4a7d541d018ac754284f3c1f3e499f4b7 Orchard/Hexagon.lean
 a84a63a76f05675be7636c43e764dc6f438c7f026f95ddd1229823da1be14010 Orchard/Horizon.lean
+82fec1b8bb69147f268e4c80c471a6a19c049ee967614cf5e76b88d7abb69acb Orchard/IncidenceTests.lean
 a34f787c9597c8a646d1dfedbf15fe486667fb5f7bd444c8f4ccd5959e9da8d6 Orchard/Intermediate.lean
 2b30f6a0b2f212f2dd211bc6a42500cefb9dcfbe42d905ef56144ae2b6d780dc Orchard/Interpolation.lean
 f65999a274105c104ff93e03d7fddf2e793598396fe48c937531e7df5c0bbf7e Orchard/Intersection.lean
@@ -714,7 +828,8 @@ eb4ef8d371fc4fa31bbc55acef3c14c4a83919b03f407df9112da8f4321571ee Orchard/Isolate
 16ceac5e93c69d88f61c27ca4ddb60398f586ab3d06a973d63cdbf841d9593a4 Orchard/LeanCover.lean
 b3c2faae6d9b6a2d607000968bc180d8b8d57a0aa97b0a08b35b6942abce2f05 Orchard/LocalCover.lean
 081003ab65f8fba74d1e080055f0fae26ee4ea62a71e27e22449beeba0176137 Orchard/Match.lean
-d5206be044452a4e5938a8410d24c6f01bd8a1ad8e6d8515dbcdbb68571c83c7 Orchard/Nearby.lean
+32e4640c597cdca1ff4563c04eb98e3f76fc15452bac87374b4106d85ad9c3cf Orchard/Matching.lean
+872eb9be00eccc8102a7309853e979c0e81b168738849b95b66d812cbda7180b Orchard/Nearby.lean
 3eb7c84da3851b1e75c5f48941c11dcb6fab00d94cdd542cc00c00676aa140f8 Orchard/Neighbours.lean
 444992829298b5715dc06ae121f267e59f8d171a46558b229120ddf763ead5a4 Orchard/Normal.lean
 d2c2b8b3baebe229f262e9a30635a0d388a007059f0c7da48df7bec0f8017b39 Orchard/Odd.lean
@@ -729,12 +844,14 @@ a2fb4eab54ede0c9de24918ebb838c70088ca70df8b51530ff51f323e5e86884 Orchard/Polygon
 de168132d928e1738b4a2d844bd14f1c43994a7ee404e895d63e64626965d1c6 Orchard/PolygonFacts.lean
 2659e7e228ddee2d9690e4612e2d653884e2c093bd9b75ceb9375328222abfd1 Orchard/Prices.lean
 0c98af6ad4113d604ba71cffac1cf2c6e43e3d6c9c93646f583ebd844c66dc56 Orchard/Pruning.lean
-4f9421178f66fb822d14ca9fb42fa6a9fdf320f0e9ece8d674807af1cec1c5f4 Orchard/Range.lean
-7ac8b3a436b3ff2557fbe855b7ffb23245bbfb74ec7eb2ff2133130f89ea0b31 Orchard/Refine.lean
+ce11ecfcd825999aa12d8511f133506bd7b9a7cceb6c0f8a00593719af701b2f Orchard/Range.lean
+9b44773445d744abd9742a0d4d49733865d6277a2a870f10e4ddeda0141a314a Orchard/Refine.lean
 7a9a22fc7f71c1296dbd566d4496be6a1d28e92919d4478c8c3d2716b9de48ba Orchard/Regular.lean
 6f8d0553888c72a60a7684ba8633d782cf101c267497e1627a465b1751642618 Orchard/Rim.lean
 4f7875a636b2f8e87b472726e280b20aba74c295eaf35f1dba368b72d7dd14f2 Orchard/Rotation.lean
 aad0d098b7e48388a46bea03bb4c989b8ec46073575b29cdcce161517b088a8a Orchard/Run.lean
+cfb740a9a580df01e1992900ccec62ce6b38cb3e1612bf675b89801ff0709af1 Orchard/Savings.lean
+9bf3e7e6ba4b90afd9b2a0edf2d85a018639bd56bf25ae244080607165bd2691 Orchard/Sector.lean
 1346fe09849a0732d947fa0da56f74889274c5fd9f8513487073fcaea5aaad14 Orchard/Seven.lean
 0bc24be9cf71acc7d3fd3f102378b95cec9cb449df2208eeaca5670991a95df3 Orchard/Sharp.lean
 dda82975269c9078a6972f552eb68aacb1445a1942f01bef7cb0c1a05b41487c Orchard/SingularFlex.lean
@@ -756,10 +873,11 @@ faead883a423f143a4933c478a09c4f1d321851ebbcd648a45225e0f06b053e6 Orchard/Transpo
 8270314d25226406ce44b18b2a751c280db056c55fd1c90151d9bf2e094e1312 Orchard/Twenty.lean
 82d187a0c1c6c31d5e0af39ec45aed58c49d908b144a9735cacf89c248159140 Orchard/Wedge.lean
 f9f77638d68b3e344eca9e3673b9c2fa4567b269ac9ac41af7f8238bf67299b1 Orchard/Wheel.lean
+91f1f790018111ba261aaefa63d076c10d19201a2f212caa9fef9153f13cb74c Orchard/Wiring.lean
 f72d854b1883e7d63e67bfd128ad4434e69530b0b2112a4610edef93a9891ef9 Orchard/WSChords.lean
 52e97b7aee430bbfbb4ead8f765bef89894beefb95ed0b17efebf120d6801abf Orchard/WSPoints.lean
-2e49971b2701b6da3ad3b7e0215f605b94f4cee7d2bfa4df35df263c791b4b51 Statement.lean
-56ba9f0e403056f2941ba008c2d447b6f1551f5faf536ed2273c4b9cc8ca6045 Audit.lean
+d143e5777f9edf8bbf142f4080acd8557409961cc67d4e759ec58d31dbbec099 Statement.lean
+7151be845aa9b1d8657436f00bf033d776ac0bb97cc64f46c0174c6291e43fb0 Audit.lean
 4edb24d6429096e35ea7e2e20594c4825f0917f8c6bbe9d4e8305e317c613d94 lakefile.toml
 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205 lean-toolchain
 d7b39606badc0b0726051cd769a0a8f1014b040560ea287ac832758bb1f4937d lake-manifest.json

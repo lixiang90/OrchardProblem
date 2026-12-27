@@ -87,7 +87,26 @@ open Orchard
 #print axioms one_replacement
 #print axioms even_excess
 #print axioms twenty_cases
-#print axioms conic_131
+#print axioms Gaps.reverse_cost
+#print axioms Gaps.progress
+#print axioms Gaps.half
+#print axioms Gaps.coord
+#print axioms Gaps.sectors
+#print axioms clean_count
+#print axioms ordinary_four_mul
+#print axioms twenty_refined
+#print axioms twenty_upper
+#print axioms twenty_split
+#print axioms twenty_sixteen
+#print axioms twenty_centres
+#print axioms pappus_rows
+#print axioms positive_gap_obstruction
+#print axioms Sweep.weighted_exit
+#print axioms Sweep.ordinary_charge
+#print axioms Sweep.start_limit
+#print axioms Competitive.net_price
+#print axioms Sweep.tangled_all
+#print axioms conic_115
 #print axioms point_cost
 #print axioms external_cost
 #print axioms big_component
@@ -182,7 +201,26 @@ open Orchard
 #check one_replacement
 #check even_excess
 #check twenty_cases
-#check conic_131
+#check Gaps.reverse_cost
+#check Gaps.progress
+#check Gaps.half
+#check Gaps.coord
+#check Gaps.sectors
+#check clean_count
+#check ordinary_four_mul
+#check twenty_refined
+#check twenty_upper
+#check twenty_split
+#check twenty_sixteen
+#check twenty_centres
+#check pappus_rows
+#check positive_gap_obstruction
+#check Sweep.weighted_exit
+#check Sweep.ordinary_charge
+#check Sweep.start_limit
+#check Competitive.net_price
+#check Sweep.tangled_all
+#check conic_115
 #check point_cost
 #check external_cost
 #check big_component
@@ -245,8 +283,8 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 15*145+13 := by decide
-example : n₀ = 2188 := by decide
+example : n₀ = 13*137+44 := by decide
+example : n₀ = 1825 := by decide
 example : orchardNumber 11 = 15 := by decide
 example : orchardNumber 16 = 35 := by decide
 example : orchardNumber 19 = 51 := by decide

@@ -11,19 +11,19 @@ open Finset
 open scoped Classical
 variable {P : Finset Point} {F : CubicForm} {p : Point}
 
-lemma near_smooth (hi : F.irred) (hn : 13*(P \ regularPart P F).card + 24 ≤ P.card) :
+lemma near_smooth (hi : F.irred) (hn : 10*(P \ regularPart P F).card + 31 ≤ P.card) :
     N P 3 ≤ orchardNumber P.card := by
   obtain ⟨G,inst,⟨D⟩⟩ := cubic_law F hi
   obtain ⟨C,hC⟩ := D.label P
   have hs : regularPart P F ⊆ P := (filter_subset _ _).trans (filter_subset _ _)
   have eq := card_sdiff_add_card_eq_card hs
-  have hm : 12*(P \ regularPart P F).card + 24 ≤ (regularPart P F).card := by omega
+  have hm : 9*(P \ regularPart P F).card + 24 ≤ (regularPart P F).card := by omega
   have he := exterior_penalty hs C (D.torsion _) (D.pencil hi C hC) hm
   rw [floor_iff (by omega)]
   by_cases hz : (P \ regularPart P F).card = 0
   · simp only [hz,zero_mul,mul_zero,add_zero] at he
-    exact he
-  have hh : 5*(P \ regularPart P F).card + 27 ≤ (regularPart P F).card := by omega
+    nlinarith only [he]
+  have hh : 4*(P \ regularPart P F).card + 36 ≤ (regularPart P F).card := by omega
   nlinarith only [he,Nat.mul_le_mul_right (P \ regularPart P F).card hh]
 
 lemma delete_singular (hi : F.irred) (hp : p ∈ onCubic P F) (hs : ¬ F.smooth p) :
@@ -55,7 +55,7 @@ lemma delete_singular (hi : F.irred) (hp : p ∈ onCubic P F) (hs : ¬ F.smooth 
       (by omega : 1 < (onLine (P.erase p) l).card),he'⟩)
   exact (card_le_card hh).trans ((card_union_le _ _).trans (Nat.add_le_add_left card_image_le _))
 
-theorem near_irreducible (hi : F.irred) (hn : 13*(P \ onCubic P F).card + 25 ≤ P.card) :
+theorem near_irreducible (hi : F.irred) (hn : 10*(P \ onCubic P F).card + 32 ≤ P.card) :
     N P 3 ≤ orchardNumber P.card := by
   by_cases he : regularPart P F = onCubic P F
   · exact near_smooth hi (by rw [he]; omega)

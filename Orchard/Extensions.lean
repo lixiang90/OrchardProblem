@@ -13,19 +13,6 @@ namespace Orchard
 open Finset
 open scoped Classical
 
-lemma spanned_double (S : Finset Point) :
-    2*(spanned S).card + S.card ≤ S.card*S.card := by
-  have ht : ∀ l ∈ spanned S, 2 ≤ weight S l := by
-    intro l hl
-    have hs := Sweep.size hl
-    rw [weight,offDiag_card]
-    have := Nat.mul_le_mul_right (onLine S l).card hs
-    omega
-  have h := sum_le_sum ht
-  rw [sum_const,smul_eq_mul,pair_count] at h
-  have h' : S.card ≤ S.card*S.card := by nlinarith
-  omega
-
 variable {P A : Finset Point}
 
 lemma coset_pencil (hm : CosetModel A) {p : Point} (hp : p ∉ A) :

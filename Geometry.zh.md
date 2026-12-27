@@ -1,6 +1,6 @@
 # 定理 1.3 的两个几何步骤
 
-[最终声明](Orchard/Complete.lean) 使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $2188$ 的推导见[计数证明](Proof.zh.md)。
+[最终声明](Orchard/Complete.lean) 使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`，再由 [Savings](Orchard/Savings.lean) 改进为 `Competitive.net_price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $1825$ 的推导见[计数证明](Proof.zh.md)。
 
 ## 一　从局部覆盖得到命题 5.3 的弱化形式
 
@@ -216,10 +216,60 @@ $$
 w_\pm+D\le(k-4)s_\pm+2n+2C_\pm.
 $$
 
-两式相加，代入 $S$ 和 $C_++C_-$ 的上界，保留 $w_\pm$ 较小的方向，即得[计数证明](Proof.zh.md)所用的式 (A)
+两式相加，代入 $S$ 和 $C_++C_-$ 的上界，保留 $w_\pm$ 较小的方向，即得 `Competitive.price` 的估计
 
 $$
 6\sum_p(kt_p+q_p)+(17k-8)\delta+54k\le(92k+46)n.
+$$
+
+#### 把二重交点的计数分配给相邻的三重交点
+
+进一步利用从二重交点出发的边。对一个三重交点，若某方向通向另一个三重交点，称这个方向可用。其余方向包括末端和通往非三重交点的方向。设可用的有 $f$ 个，其余有 $t=6-f$ 个。对每条从二重交点通往**不规则**三重交点的有向边，按终点的 $f$ 赋予权重
+
+$$
+w(f)=\begin{cases}
+9 & f\ge2,\\
+6 & f=1,\\
+0 & f=0 .
+\end{cases}
+$$
+
+其他边权重为零。令 $F_x,B_x$ 分别为交点 $x$ 发出、收到的权重，$u_x$ 为计入 $U$ 的扇区数。仍用 $r,a,j$ 表示对 $b,g,e$ 的局部贡献。
+
+**三重交点。** [Blocked](Orchard/Blocked.lean) 的 `weighted_exit` 证明
+
+$$
+6(r+a)+8j+B_x\le24\,\mathbf 1_{x\text{ 计入 } R_0}+36u_x.
+$$
+
+规则交点没有末端，也收不到权重，使用上文对 $R_0$ 的估计即可。若交点不规则，则 $u_x\ge1$，且 $j\le\min(t,3)$，$B_x\le w(f)(t-j)$。有 $r>0$ 时，每个通往合格交点的方向及左右相邻方向都可用，因为两侧的三角形必须闭合，另外两个顶点也都是三重交点。由 $r\le4$，这至少占用 $r+2$ 个方向，即 $r+t\le4$。代入 $a\le\max(r-2,0)$，对 $0\le t\le6$ 分别计算即可。
+
+**二重交点。** 在每个非三重交点 $x$ 处，用 $\lambda_x$ 记通往规则三重交点的方向数，$\iota_x$ 记其中对方仅有这一个非三重邻点的方向数，故 $\sum_x(\lambda_x+\iota_x)\ge2R_0$。用 $L_x$ 记对 $L$ 的贡献。[Front](Orchard/Front.lean) 的 `ordinary_charge` 在二重交点证明
+
+$$
+12(\lambda_x+\iota_x)+8j\le36u_x+F_x+48L_x.
+$$
+
+* 有末端时，通往规则交点的方向只能在末端对面，因此 $\lambda_x\le1$。若 $\iota_x>0$，则 $j\le1$。结合 $u_x\ge1$ 即可。
+* 没有末端但 $u_x\ge1$ 时，未闭合扇区两侧的方向均不能通往规则交点，故 $\lambda_x\le2$。只需再考虑 $u_x=1$ 且 $\lambda_x=\iota_x=2$。这两个方向迫使四个邻点都是三重交点。另两个不规则邻点各有至少一个方向经三角形通往其他三重交点，故 $F_x\ge2\cdot6=12$。
+* 没有末端且 $u_x=0$ 时，若 $L_x>0$，用 $\lambda_x+\iota_x\le4$ 即可。否则四个邻点全是三重交点，至多一个规则。每个不规则邻点都有至少两个方向经相邻的三角形通往其他三重交点，故 $F_x\ge3\cdot9=27$，足以控制左侧的至多 24。
+
+**合计。** 对重数 $k\ge4$ 的交点，$\lambda_x+\iota_x\le4k$ 且 $j\le k$，左侧至多 $28\cdot2k$。求和时 $\sum_x F_x=\sum_x B_x$，而 $12\sum_x(\lambda_x+\iota_x)\ge24R_0$。用 $L\le D-4o$、$e=2n$、$S\le b+g$ 得
+
+$$
+6S+16n\le36U+76(D-4o).
+$$
+
+再用 $U\le n+4o-3$、$3D\le4n+8o$、$\delta=4n-D$，得到 [Savings](Orchard/Savings.lean) 的 `start_limit`
+
+$$
+3S+8\delta+54\le82n.
+$$
+
+与前面的 $C_++C_-$ 估计合并，仍对两方向取较小值。这样得到 `Competitive.net_price`，即[计数证明](Proof.zh.md)所用的式 (A)
+
+$$
+6\sum_p(kt_p+q_p)+(8k+28)\delta+54k\le(82k+86)n.
 $$
 
 ### 5　三次曲线的分量与交点

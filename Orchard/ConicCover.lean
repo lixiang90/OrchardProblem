@@ -31,31 +31,33 @@ lemma conic_piece (D : Conic) (P : Finset Point) (F : CubicForm) :
 def tangled (P : Finset Point) (D : Conic) (q : Point) :=
   (onConic P D).filter fun p => q ∈ crowded (P \ onConic P D) p
 
+lemma tangled_piece {D : Conic} (hq : q ∈ P \ onConic P D) (F : CubicForm) : ∃ S : Finset Point, S.card ≤ 6 ∧
+      ∀ p ∈ tangled P D q, (∀ x ∈ onLine P (joinPair (q,p)), F.eval (liftPt x) = 0) → p ∈ S := by
+  rcases conic_piece D P F with hF|⟨l,hl,hh⟩
+  · refine ⟨_,hF,?_⟩
+    intro p hp hf
+    have hm := (mem_filter.mp hp).1
+    exact mem_filter.mpr ⟨hm,hf p (mem_onLine.mpr ⟨(mem_filter.mp hm).1,
+      right_mem_affineSpan_pair _ _ _⟩)⟩
+  refine ⟨onLine (onConic P D) l,(conic_line D P l hl).trans (by decide),?_⟩
+  intro p hp hf
+  obtain ⟨ha,hc⟩ := mem_filter.mp hp
+  obtain ⟨_,r,hr,nr,hrl⟩ := mem_filter.mp hc
+  have hq' := (mem_sdiff.mp hq).1
+  have h₁ := hh q hq (hf q (mem_onLine.mpr ⟨hq',left_mem_affineSpan_pair _ _ _⟩))
+  have h₂ := hh r hr (hf r (mem_onLine.mpr ⟨(mem_sdiff.mp hr).1,
+    by unfold joinPair; rw [AffineSubspace.affineSpan_pair_comm]; exact hrl⟩))
+  have hn : p ≠ q := fun e => (mem_sdiff.mp hq).2 (e ▸ ha)
+  obtain ⟨u,v,ne,rfl⟩ := hl
+  have hs : joinPair (u,v) ∈ spanned ({u,v} : Finset Point) := join_mem (by simp) (by simp) ne
+  refine mem_onLine.mpr ⟨ha,?_⟩
+  rw [← join_eq hs h₂ h₁ nr,
+    join_eq (join_mem (mem_filter.mp ha).1 hq' hn) hrl (right_mem_affineSpan_pair _ _ _) nr]
+  exact left_mem_affineSpan_pair _ _ _
+
 lemma tangled_bound (h : CoversAt P q T) (hq : q ∈ P \ onConic P D) :
     (tangled P D q).card ≤ 6 * T.card := by
-  have aux (F : CubicForm) : ∃ S : Finset Point, S.card ≤ 6 ∧
-      ∀ p ∈ tangled P D q, (∀ x ∈ onLine P (joinPair (q,p)), F.eval (liftPt x) = 0) → p ∈ S := by
-    rcases conic_piece D P F with hF|⟨l,hl,hh⟩
-    · refine ⟨_,hF,?_⟩
-      intro p hp hf
-      have hm := (mem_filter.mp hp).1
-      exact mem_filter.mpr ⟨hm,hf p (mem_onLine.mpr ⟨(mem_filter.mp hm).1,
-        right_mem_affineSpan_pair _ _ _⟩)⟩
-    refine ⟨onLine (onConic P D) l,(conic_line D P l hl).trans (by decide),?_⟩
-    intro p hp hf
-    obtain ⟨ha,hc⟩ := mem_filter.mp hp
-    obtain ⟨_,r,hr,nr,hrl⟩ := mem_filter.mp hc
-    have hq' := (mem_sdiff.mp hq).1
-    have h₁ := hh q hq (hf q (mem_onLine.mpr ⟨hq',left_mem_affineSpan_pair _ _ _⟩))
-    have h₂ := hh r hr (hf r (mem_onLine.mpr ⟨(mem_sdiff.mp hr).1,
-      by unfold joinPair; rw [AffineSubspace.affineSpan_pair_comm]; exact hrl⟩))
-    have hn : p ≠ q := fun e => (mem_sdiff.mp hq).2 (e ▸ ha)
-    obtain ⟨u,v,ne,rfl⟩ := hl
-    have hs : joinPair (u,v) ∈ spanned ({u,v} : Finset Point) := join_mem (by simp) (by simp) ne
-    refine mem_onLine.mpr ⟨ha,?_⟩
-    rw [← join_eq hs h₂ h₁ nr,
-      join_eq (join_mem (mem_filter.mp ha).1 hq' hn) hrl (right_mem_affineSpan_pair _ _ _) nr]
-    exact left_mem_affineSpan_pair _ _ _
+  have aux := tangled_piece hq
   choose S hc hs using aux
   have ht : tangled P D q ⊆ T.biUnion S := by
     intro p hp

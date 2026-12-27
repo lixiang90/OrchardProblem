@@ -1,0 +1,87 @@
+OrchardProblem | 20-point computational check outside Lean
+===========================================================
+Windows x86_64, clang 21.1.8 and Python 3.12.5
+clang++ -std=c++20 -O3 -march=native -pthread -Wall -Wextra -DSAMPLE_CHECKS Search/Enumerate.cpp -o tmp/repro.exe
+python -I -S -X utf8 -u Search/Check.py --exe tmp/repro.exe --threads 16
+Exit code 0. The certificate replay used only the Python standard library.
+The output hashes refer to the sorted matching pairs with LF line endings.
+An earlier enumeration without SAMPLE_CHECKS gave the same hashes and counts.
+
+quad
+first nodes=339519 ends=2552
+second nodes=1650415 ends=26972 matches=0
+SHA-256  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Exclusions  {}
+
+59a
+first nodes=1650415 ends=26972
+second nodes=200935807 ends=2422408 matches=24
+SHA-256  f40b66fc271ad5aecdb77d1c51f4e3ebf2111fc556a491a9c8aa2492002f47c5
+Exclusions  {'xy': 24}
+
+59b
+first nodes=18521151 ends=292141
+second nodes=18521151 ends=292141 matches=32
+SHA-256  d6329cbdc1be1b9c7272ab3b4eebba2490fcd6d5eb2bebfa64c6584a0371314f
+Exclusions  {'xy': 32}
+
+58a
+first nodes=1650415 ends=26972
+second nodes=74719027062 ends=469757942 matches=10272
+SHA-256  9db274d4524b06064370fc19231a14aaaf8f78e4dd4251e4e14d5bc8b88d2d8a
+Exclusions  {'Pappus': 9000, 'xxy': 16, 'xy': 1256}
+
+58b
+first nodes=18521151 ends=292141
+second nodes=11635733331 ends=89946053 matches=23652
+SHA-256  8681ca230ee4234d994893469315b549005f7282578971d94216e654fa69587e
+Exclusions  {'Pappus': 20712, 'xxy': 8, 'xy': 2932}
+
+58c
+first nodes=200935807 ends=2422408
+second nodes=1630433756 ends=15696959 matches=36464
+SHA-256  3ba638db45db85de76976e87b2e9404e5b85ab36391de1d24f37173664810bec
+Exclusions  {'Pappus': 33100, 'xxy': 20, 'xy': 3344}
+
+s3
+first nodes=70277 ends=1922
+second nodes=131984085994 ends=487605361 matches=20
+SHA-256  8ef5cd9bf0799e40cda7e70a5eddfbc1d3af67827582636120dd51f62e8a6478
+Exclusions  {'Pappus': 2, 'clean': 18}
+
+s4
+first nodes=1454884 ends=76779
+second nodes=39050920426 ends=250755294 matches=948
+SHA-256  093b59ead22848b82f3fb8520b01065096896d6a7d67def9b701ec6f704bf61c
+Exclusions  {'Pappus': 30, 'clean': 918}
+
+s5
+first nodes=19467412 ends=718702
+second nodes=8833607558 ends=90005675 matches=2030
+SHA-256  89812d7856e7d869064fedb8e774882377e1e3d582e7dd7ac1b9544d24f27a51
+Exclusions  {'Pappus': 40, 'clean': 1980, 'xy': 10}
+
+s6
+first nodes=192092698 ends=4746092
+second nodes=1502399197 ends=23820391 matches=3246
+SHA-256  564dd1278ddccf1695e3d49e8ffcac0cca374e547c811058452f0e4215572294
+Exclusions  {'Pappus': 54, 'clean': 3180, 'xy': 12}
+
+PASS all ten branches, 76688 matched pairs of event sequences.
+6096 contradict the no-clean-edge assumption, 62938 violate Pappus,
+7610 fail the sign test in bidegree (1,1) and 44 in bidegree (2,1).
+No candidate left after these checks. Enumeration completeness has not been verified in Lean.
+
+Source and certificate SHA-256 (LF)
+9b5373e6ada45e727a5acc0c37c5fa14b0cad7541c320e5cd1215cc9aa7f5752 Search/Enumerate.cpp
+fa7843e5a93a0eb7b82037bf017f69a49b4a2844e4a9aa54da849413269824b3 Search/Check.py
+19c9300adee322bba9cc1cf2faa0568450844c9dab3ce186c82e07accad80acc Search/certificates/58a.txt
+7fe3d7ba8cb79ce261253180bade701185818394ab040b295c6731e992eb665c Search/certificates/58b.txt
+e59e3d956b4fac1e3fd62ca0c1db53d78debbcb42b081df693f275a4d0387db4 Search/certificates/58c.txt
+42421e93c1f4ccc2f8fe5d99f7fbc1241b5f7cdebe37a96f73bfb60b117dd982 Search/certificates/59a.txt
+81b05ae5cda9b274478e0477493d2ace9fb7f428664c2fa1b6ecd8c92ca6b9a1 Search/certificates/59b.txt
+e3f94fb25e7cf421a6d1aeae7683252efd5ec87382a595e2d4c57fc8f73f1e6b Search/certificates/quad.txt
+de58c167d103c0aad14c2f1413c90e892d87f7b237cd1fb76c522aae8d45fbc5 Search/certificates/s3.txt
+310450ebb8915519b9996c3fe6dd291991b7c9f96f00541c1518d0bb3e98c235 Search/certificates/s4.txt
+32e74c2e4bde4b0bf94369bc3212f0f46213900c0b031a2954839c5ca72c2230 Search/certificates/s5.txt
+a449d79d15efa15c0b8889d251bf70387e1f5817be165a999cfea6176f9a3ef3 Search/certificates/s6.txt

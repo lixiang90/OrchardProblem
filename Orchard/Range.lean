@@ -1,7 +1,7 @@
 module
 
 public import Orchard.Complete
-public import Orchard.Twenty
+public import Orchard.IncidenceTests
 public import Orchard.Edits
 public import Orchard.Nearby
 
@@ -14,18 +14,18 @@ open Finset
 open scoped Classical
 
 theorem least_cutoff :
-    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 2188 := by
+    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 1825 := by
   have h : ∃ i, OrchardFrom i := ⟨n₀,orchard⟩
   refine ⟨Nat.find h,⟨Nat.find_spec h,?_⟩,cutoff_twenty (Nat.find_spec h),?_⟩
   · intro i hi
     exact Nat.find_min' h hi
-  exact Nat.find_min' h (show OrchardFrom 2188 from orchard)
+  exact Nat.find_min' h (show OrchardFrom 1825 from orchard)
 
 theorem possible_exception {P : Finset Point} (hn : 20 ≤ P.card)
     (ht : orchardNumber P.card < N P 3) :
-    P.card ≤ 2187 ∧
+    P.card ≤ 1824 ∧
     (∀ F : CubicForm, onCubic P F ≠ P) ∧
-    (∀ F : CubicForm, F.irred → P.card < 13*(P \ onCubic P F).card+25) ∧
+    (∀ F : CubicForm, F.irred → P.card < 10*(P \ onCubic P F).card+32) ∧
     (∀ F : CubicForm, ¬ F.irred → P.card < 7*(P \ onCubic P F).card+16) ∧
     (∀ A ⊆ P, CosetModel A → P.card < 2*(P \ A).card + 18) ∧
     (∀ X, CosetModel X →
