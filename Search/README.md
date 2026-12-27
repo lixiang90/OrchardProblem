@@ -2,7 +2,7 @@
 
 [Lean 部分](../Examples.zh.md)已给出 $57\le\max N_3\le59$，并证明超过 57 的情形只可能有三种直线计数。这里继续检查它们在实平面上能否实现。
 
-**结论与验证范围。** 以下有限枚举和逐项排除给出二十点最大值为 57 的计算机辅助论证。证书复验只使用整数。三种计数的归约、基准线的计数、无基准线时的中心选择、帕普斯判据和正数线性组合判据分别有 Lean 证明。C++ 枚举的完备性、从几何输入到程序状态的全部对应关系、Python 逐项验算仍在 Lean 内核之外。本目录没有被 Lean 证明导入，$n\ge1825$ 的证明也不依赖本目录。
+**结论与验证范围。** 以下计算机辅助论证给出二十点最大值为 57。Lean 已证明十个分支的几何归约、两种反转剪枝和无基准线时的度数剪枝，并用内核逐条排除了全部 76,688 条导出记录。独立的 Lean 枚举器也已证明覆盖真实路径，但尚未将全部匹配与导出记录对应起来。因此二十点在 Lean 中的无条件上界仍为 59。定理 1.3 在 $n\ge1799$ 时的证明独立于该枚举。
 
 ## 复现
 
@@ -16,6 +16,63 @@ python -I -S -u Search/Check.py --exe ./enumerate20 --threads 8
 线程数只影响速度。`SAMPLE_CHECKS` 按固定间隔从当前排列或操作串重新计算增量维护的数据。可在末尾加 `quad 59a 59b` 单独复验四点线情形和 59 条三点线情形。完整重跑会遍历数千亿个中间状态，最慢的是 `s3` 和 `58a`。程序把普通直线较少一侧的候选保存在内存里，另一侧逐项查表。见[本次运行记录](Results.txt)。
 
 [Enumerate.cpp](Enumerate.cpp) 输出每行一个配对，包含一个十进制编码和两串反转操作。[Check.py](Check.py) 在默认复验时只使用 Python 标准库。它要求每组输出的行数和 SHA-256 与相应[证书](certificates/quad.txt)文件的首行一致，然后重建每个配对，用下文的数学判据逐项检查。摘要用于检测枚举输出的变化，不能证明枚举完备。`--discover` 可用 NumPy 和 SciPy 重新寻找并写入整数系数，复验不需要这一步。
+
+### 复核 Lean 输入
+
+[Export.py](Export.py) 把匹配对及排除证据逐条转换为自然数。若已按上述方法编译枚举器，在 PowerShell 中可保留十个输出文件并检查它们与仓库中 Lean 数据的对应关系。
+
+```powershell
+New-Item -ItemType Directory -Force tmp/matched | Out-Null
+foreach ($case in 'quad','59a','59b','58a','58b','58c','s3','s4','s5','s6') {
+  & ./enumerate20.exe $case 8 | Set-Content -Encoding ascii "tmp/matched/$case.txt"
+  if ($LASTEXITCODE -ne 0) { throw $case }
+}
+python -I -S -X utf8 Search/Check.py --dir tmp/matched
+python -I -S -X utf8 Search/Export.py --dir tmp/matched
+```
+
+默认逐字节比较。加入 `--write` 会重写 `Orchard/Tables00.lean` 至 `Orchard/Tables15.lean` 以及 [Catalogue](../Orchard/Catalogue.lean)。只检查 Lean 定理时直接运行 `lake build` 即可，无需重新执行 C++ 或 Python。内存有限时，可先设 `$env:LEAN_NUM_THREADS = '2'`。
+
+## Lean 证明的边界
+
+[TwentyReduction](../Orchard/TwentyReduction.lean) 中 `Gaps.twenty_unlisted` 的输入只有实平面有限点集、点数等于 20 和三点直线数大于 57。结论有三部分。
+
+1. 计数属于剩余三种之一，且没有五点共线。
+2. 点集满足 `Branch`。有基准线时，[ChartPaths](../Orchard/ChartPaths.lean) 给出终点分数至少为 9 的两条路径及两侧反转数量。没有基准线时，[Pivot](../Orchard/Pivot.lean) 给出终点分数至少为 6 的两条路径、两个单点行和所有普通边前缀的度数限制。
+3. 该点集对 `catalogue.data` 中每条记录都不满足 [Fits](../Orchard/Realize.lean)。这里用到了 [Catalogue](../Orchard/Catalogue.lean) 中的 `catalogue_excluded`。这项排除对任意实点集都成立。
+
+### 可执行的 Lean 枚举器
+
+[Words.lean](Words.lean) 也可在项目根目录单独验收。
+
+```sh
+lake env lean -DwarningAsError=true Search/Words.lean
+```
+
+在 `Orchard.Gaps.Words` 中，`start 9` 为 $0,0,1,1,\ldots,8,8$。`moves` 和 `enumerate` 在自然数列表上生成合法操作，检查上升段、相邻反转位置、剩余普通线数、剩余四点线数和可达分数。当前状态可以停下时，代码仍然尝试后续的三点反转。递归深度以 $18\cdot17=306$ 为界，因为每个真实反转消耗一条由不同点对确定的直线。这个界比逆序数给出的 144 宽松。
+
+* `enumerated` 和 `path_covered` 证明任意所需的单侧路径都有一个出现在枚举结果中的操作串。`Replays` 要求在原来的带标号点列上逐步重放时，每次所取的连续段恰好是相应直线上的点。
+* `aligns` 逆向读取第二个终点，匹配一行一个点或两个点的情况，并扣减单点行数。`pair_covered` 证明两条真实路径可以用相同的列编号完成匹配。
+* `twenty_covered` 证明若有 $|P|=20$ 且 $N_3(P)>57$，必有一条普通直线 $l$ 使 `Occurs P l` 成立。这个命题要求在 `Allowed` 的某个预算下，确有一对可以重放的操作串属于 `pairedWords`。交换两侧后，允许的预算正是下表的十行。
+
+**尚缺的覆盖证明。** 仍要证明这些可重放的操作串都能被排除。`pairedWords` 是直接枚举两侧并配对的参考实现，尚未对二十点完整求值。它没有使用 C++ 的位运算、哈希表、单点行间距和度数剪枝，可能多生成操作串。若要复用外部表，须证明这些差异不丢失真实配置，再证明每个保留的匹配都对应表中满足 `Fits` 的记录，四点线分支的独立核验范围见下节。文件摘要和逐条证书都无法排除漏列。
+
+### 在 Lean 中运行四点线分支
+
+这一分支有 $4+5$ 条普通反转和一条四点反转，结束分数均为 9。[EmitQuad](EmitQuad.lean) **实际运行** `words 9 4 1` 和 `words 9 5 0`，输出 2,552 和 26,972 个终点。第二侧先逆序再交换每对相邻位置，使同行的先后关系恢复。两侧的列号分别按九进制编码。下面的 PowerShell 命令在库构建结束后运行。
+
+```powershell
+New-Item -ItemType Directory -Force .lake/build/lib/lean/Search | Out-Null
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Search/Words.olean Search/Words.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Search/Quad.olean Search/Quad.lean
+lake env lean -DwarningAsError=true --run Search/EmitQuad.lean tmp/quad-lean
+python -I -S -X utf8 Search/ExportQuad.py --dir tmp/quad-lean
+lake env lean -DwarningAsError=true Search/QuadData.lean
+```
+
+[ExportQuad](ExportQuad.py) 将第一侧键 $k$ 标为 $2k$，第二侧标为 $2k+1$，合并排序，逐字节核对 [QuadData](QuadData.lean)。[Quad](Quad.lean) 证明匹配的两个终点必有相同的键。`quad_disjoint` 在核验两侧条数的同时证明，**对表中给出的终点**，`aligns 0` 不可能成立。内核按块检查去掉标志位后的键严格递增，两侧键因而互不相交。
+
+仍需证明 `words` 生成的任一终点的带标志键属于表中。实际运行 Lean 代码并比较输出可以发现实现偏差，但没有把这项成员关系变成内核证明。其他九个分支尚未用该参考实现完整求值。
 
 ## 如何覆盖全部情况
 
@@ -45,12 +102,16 @@ $$
 
 由于 $p$ 是叶点，九列仍各有两个点。八行各有两个点，另两行各有一个点。这两行之间有 $g\in\{0,1,2\}$ 个双点行。两侧总共有 $16-3=13$ 条普通直线。两侧结束时，双点行中有 $8-g$ 行恰占据第 $(1,2),(3,4),\ldots,(17,18)$ 中的一对位置。每个这样的行贡献一个严格上升，故结束分数至少为 $8-g\ge6$。由各步增量上界，每侧都至少经过三条普通直线。把普通直线较少的一侧放在前面，只余 $3+10,4+9,5+8,6+7$。
 
+上述短区间选择已经形式化。[Arcs](../Orchard/Arcs.lean) 记 $[a,x]$ 为以 $q$ 为原点的有向面积，令 $A=[a,x][b,c]$，$B=[b,x][c,a]$，$C=[c,x][a,b]$。三者之和为零，故 $BC,CA,AB$ 中至多一个为正。三段不相交，且都不含三个邻点，其中一段至多含五个给定点。在对应坐标中该段位于两个单点行之间，段内的点成对出现，所以至多有两行。[Flanks](../Orchard/Flanks.lean) 直接利用闭区间至多七点和两端的配对推出分数下界 6。
+
 这里还有两个必要条件，可在枚举中提前使用。
 
 * 两个单点行中的点是 $q$ 的叶点邻居，不再参加任何普通直线反转。
-* 18 个有限点中至多 $h-1\le5$ 个点的最终普通度数大于 1。取一侧已处理的普通边组成子图。当前度数至少 2 的点必在这至多五个点中。每条当前孤立边也至少需要一个这样的端点，否则它的两端最终都是叶点，就有基准线。各条孤立边互不相交，并且与当前度数至少 2 的点不重叠。这两项的和大于 5 时可以停止该分支。
+* 18 个有限点中至多 $h-1\le5$ 个点的最终普通度数大于 1。取一侧已处理的普通边组成子图。当前度数至少 2 的点必在这至多五个点中。每条当前孤立边也至少需要一个这样的端点，否则它的两端最终都是叶点，就有基准线。各条孤立边互不相交，并且与当前度数至少 2 的点不重叠。这两项的和大于 5 时可以停止该分支。[Prefix](../Orchard/Prefix.lean) 的 `prefix_limit` 对任意这样的普通边子集给出了证明。
 
 ## 为什么只需检查这些反转序列
+
+[Wiring](../Orchard/Wiring.lean) 的 `trace_of_events` 和 [Sector](../Orchard/Sector.lean) 的 `sector_trace` 证明真实投影能给出这样的反转路径。[SearchPath](../Orchard/SearchPath.lean) 的 `trace_iff_search` 保留标号、直线集合和两端点序，证明第 3、4 项剪枝不影响路径存在性。证明对剩余直线集合归纳，每次选取所有可完成的首步中起点最小的一步。
 
 1. 用 $0,\ldots,8$ 表示按 $X$ 排好的列。同列两点在开始时相邻，按 $Y$ 递增编号为 $2i,2i+1$。另一侧初始时交换每列的两个编号。两侧初始列序列均为 $0,0,1,1,\ldots,8,8$。
 2. 在任一侧，某个正参数处发生的相等投影必占连续位置，反转前列号严格递增。因为两点的投影差是参数的一次函数，它们在首次相等前的顺序与初始列号相同。相同参数、不同投影值的反转区间互不相交。枚举程序允许反转任意当前严格递增的连续段，长度为 2、3 或 4。它允许的序列可以多于实际可实现的序列。每步至少增加一个列号逆序，逆序总数至多 $\binom{18}2-9=144$，所以枚举终止。
@@ -86,9 +147,17 @@ $$
 
 各证书文件的首行以后，每行依次为从零开始的输出行号、乘积类型和整数系数。等式按第一侧反转发生顺序、第二侧反转发生顺序排列，仅取长度 3 的步骤。乘入坐标差时先按 $k$ 升序，再按等式次序。寻找证书时使用浮点优化给出候选，接受与复验时都逐项用 Python 任意精度整数检查。浮点求解器找不到证书时，程序会报告未解决，不能据此排除候选。
 
+### 内核如何验证每条记录
+
+[TableCheck](../Orchard/TableCheck.lean) 由记录最低两位选择判据。帕普斯记录附带全部三点线的位表和九个点的编号。普通边记录附带邻接矩阵和两个端点。整数证书记录包含三点线位表、每点行号、等式的整数线性组合和剩余正项。[GapCheck](../Orchard/GapCheck.lean) 核查所引用的共线三元组、顺序、不等式的方向和系数上限。三点线位号采用 $a+\binom b2+\binom c3$，其中 $a<b<c$。
+
+[GapProducts](../Orchard/GapProducts.lean) 把横向间距乘积中的两个指标分别映到 $0,1,4,9,15,22,32,34$，按两数之和编码，因此交换两个因子时编号相同。[PackedSums](../Orchard/PackedSums.lean) 证明，在总项数小于 $2^{20}$ 时，以 $2^{20}$ 为底累加幂不会进位，编码相等蕴含实数赋值相等。检查器将证书移项成两边非负的等式，并单独证明剩余项严格为正。
+
+每个数据块用 `decide +kernel` 证明长度和逐条检查结果。[Packet](../Orchard/Packet.lean) 用列表连接引理合并各块。[Realize](../Orchard/Realize.lean) 将位表和真实点、投影坐标及共线关系联系起来。排除已列记录不依赖导出器的正确性。程序是否漏列则属于前述覆盖问题。
+
 ## 检查统计
 
-表中数字计数的是两串操作的匹配，可能重复描述同一关联结构。`clean` 表示与该分支的无基准线假设冲突。四点线一侧有 2,552 串，另一侧有 26,972 串，没有匹配。
+表中数字计数的是两串操作的匹配，可能重复描述同一关联结构。`clean` 表示与该分支的无基准线假设冲突。四点线一侧有 2,552 串，另一侧有 26,972 串，没有匹配。独立的 Lean 枚举运行得到相同的两侧计数。
 
 | 分支 | 两侧普通直线数 | 匹配 | clean | 帕普斯 | xy | xxy |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -104,4 +173,4 @@ $$
 | s6 | 6 + 7 | 3,246 | 3,180 | 54 | 12 | 0 |
 | 合计 | | 76,688 | 6,096 | 62,938 | 7,610 | 44 |
 
-由此，按上述归约与程序的穷举，所有超过 57 的候选都已排除。由 [Sharp](../Orchard/Sharp.lean) 的 `attain`，57 可以达到。对于 $21\le n\le1824$，本次计算没有给出统一结论。
+由此，按上述归约与程序的穷举，所有超过 57 的候选都已排除。由 [Sharp](../Orchard/Sharp.lean) 的 `attain`，57 可以达到。对于 $21\le n\le1798$，本次计算没有给出统一结论。

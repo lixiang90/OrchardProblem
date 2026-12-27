@@ -61,10 +61,10 @@ $$
 [Range](Orchard/Range.lean) 的 `least_cutoff` 证明最小统一阈值满足
 
 $$
-20\le n_*\le1825.
+20\le n_*\le1799.
 $$
 
-单用 Lean 证明，对 $n\ge20$，进一步的反例只能出现在 $20\le n\le1824$。另有[独立计算](Search/README.md)排除了二十点候选。本工程还没有发现这样的反例，也没有证明四个已验证的例外穷尽所有情况。即使证明 $n_*=20$，仍需另行核查 $n<20$ 的点数。
+单用 Lean 证明，对 $n\ge20$，进一步的反例只能出现在 $20\le n\le1798$。另有[独立计算](Search/README.md)排除了二十点候选。本工程还没有发现这样的反例，也没有证明四个已验证的例外穷尽所有情况。即使证明 $n_*=20$，仍需另行核查 $n<20$ 的点数。
 
 ### 二十点的第一轮计数
 
@@ -150,7 +150,7 @@ $$
 
 [独立枚举](Search/README.md)要求同一批有限点同时实现两侧的投影顺序。四点线分支的两侧分别给出 2,552 和 26,972 串反转，没有一对能以相反的行序匹配。59 条三点线分支只剩 56 对匹配，均与行、列坐标差严格为正矛盾。最后一行还须检查没有基准线的情形，这时使用上面的选点定理，使九列各有两个点，十行中八行各有两个点，另两行各有一个点。
 
-按这项计算，全部候选均被排除，故二十点最大值为 57。见[完整分支和判据](Search/README.md)及[复验记录](Search/Results.txt)。帕普斯共线性和整数线性组合判据在 Lean 中有证明。枚举程序及其与这些定理的衔接尚未在 Lean 中验证。
+按这项计算，二十点最大值为 57。见[完整分支和判据](Search/README.md)及[复验记录](Search/Results.txt)。[SearchPath](Orchard/SearchPath.lean) 证明交换互不相交反转和按分数剪枝保留了终点顺序和直线集合。[ChartPaths](Orchard/ChartPaths.lean) 和 [Pivot](Orchard/Pivot.lean) 分别给出两类投影及其反转预算。内核已经验证[全部 76,688 条导出记录](Orchard/Catalogue.lean)的排除证据。[TwentyReduction](Orchard/TwentyReduction.lean) 和 [Words](Search/Words.lean) 因而把剩余任务明确为证明 Lean 配对枚举中的真实候选都受到已验记录的覆盖。四点线分支没有匹配记录，另用 Lean [生成终点](Search/EmitQuad.lean)并[验证具体终点表互不相交](Search/QuadData.lean)。仍缺少每个可能终点确实落入表中的证明。
 
 ### 排除整条三次曲线上的构造
 

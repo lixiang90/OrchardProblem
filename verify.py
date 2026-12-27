@@ -66,7 +66,7 @@ def verify() -> None:
 
         order = TopologicalSorter(deps)
         order.prepare()
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=int(os.environ.get('ORCHARD_WORKERS', '2'))) as pool:
             while order.is_active():
                 batch = sorted(order.get_ready())
                 for mod, _ in zip(batch, pool.map(compile_module, batch)):

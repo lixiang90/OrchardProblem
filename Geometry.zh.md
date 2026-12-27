@@ -1,6 +1,6 @@
 # 定理 1.3 的两个几何步骤
 
-[最终声明](Orchard/Complete.lean) 使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`，再由 [Savings](Orchard/Savings.lean) 改进为 `Competitive.net_price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $1825$ 的推导见[计数证明](Proof.zh.md)。
+[最终声明](Orchard/Complete.lean) 使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`，再由 [Savings](Orchard/Savings.lean) 改进为 `Competitive.net_price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。阈值 $1799$ 的推导见[计数证明](Proof.zh.md)。
 
 ## 一　从局部覆盖得到命题 5.3 的弱化形式
 
@@ -270,6 +270,40 @@ $$
 
 $$
 6\sum_p(kt_p+q_p)+(8k+28)\delta+54k\le(82k+86)n.
+$$
+
+#### 同时估计起点和中断
+
+权重 $k=9$ 对应两条不同三次曲线的交点数上界。若分别代入 $S$ 和 $C=C_++C_-$ 的上界，就会让同一个交点在两项估计中取到不同的极端值。[Joint](Orchard/Joint.lean) 直接控制组合 $10S+4C$。由 $S\le b+g$ 及 $C\le D+6(R_0+U-H)+b+2U$ 得
+
+$$
+10S+4C\le14b+10g+24R_0+32U-24H+4D.
+$$
+
+沿用上一节的权重和局部记号。令 $R_x,H_x$ 是对 $R_0,H$ 的指示数，$o_x$ 指示二重交点。对重数 $k\ge4$ 的交点令 $d_x=2k$，其余取零。逐点证明
+
+$$
+\begin{aligned}
+14r+10a+17j+2B_x+38(\lambda_x+\iota_x)
+&\le52R_x+76u_x+2F_x\\
+&\quad+28o_x+24H_x+124L_x+85d_x.
+\end{aligned}
+$$
+
+* 规则三重交点最多贡献 $14\cdot3+10=52$。不规则三重交点代入 $r+t\le4$（当 $r>0$ 时）、$a\le\max(r-2,0)$ 和 $B_x\le w(f)(t-j)$。按 $f\ge2$、$f=1$、$f=0$ 分别计算，上界为 76。
+* 对二重交点，把前述 `ordinary_charge` 乘以 2。还需控制 $14(\lambda_x+\iota_x)+j$。当 $j>0$ 时，$\lambda_x\le1$ 且 $u_x\ge1$。当 $j=0$ 时，若 $H_x=L_x=0$，则 $\lambda_x+\iota_x\le2$。否则用 $\lambda_x+\iota_x\le4$。
+* 重数 $k\ge4$ 时，$38\cdot4k+17k\le85\cdot2k$。
+
+求和消去转移权重。用 $38\sum_x(\lambda_x+\iota_x)\ge76R_0$、$L\le D-4o$、$\sum d_x=D-4o$ 及 $e=2n$，得到
+
+$$
+10S+4C+34n\le108U+28o+209(D-4o)+4D.
+$$
+
+代入 $U\le n+4o-3$、$3D\le4n+8o$、$\delta=4n-D$，得到 $10S+4C+72\delta+324\le550n$。取两方向中代价较低者，得到
+
+$$
+6\sum_p(9t_p+q_p)+100\delta+486\le813n.
 $$
 
 ### 5　三次曲线的分量与交点

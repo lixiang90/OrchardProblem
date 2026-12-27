@@ -72,10 +72,36 @@ lemma sorted_next (h : Before X Y T s a b) (ha : a ∈ Q) (hb : b ∈ Q)
   unfold height at he ⊢
   nlinarith only [he,mul_nonneg (sub_nonneg.mpr (hu _ hj)) (sub_nonneg.mpr hy.le)]
 
-lemma progress (hy : Paired Y Q) (ev : Events Q X Y T t)
+/-- The exact sequence of contiguous reversals, with a label for each
+line. A line is consumed once, with precisely its incident points. -/
+inductive Trace (Q : Finset Point) (X : Point → ℝ) :
+    Finset Flat → List Point → List Point → Prop where
+  | done (R) : Trace Q X ∅ R R
+  | step {T : Finset Flat} {l : Flat} {A B C R : List Point}
+      (hl : l ∈ T) (he : B.toFinset = onLine Q l)
+      (hlen : B.length = (onLine Q l).card)
+      (h₂ : 2 ≤ B.length) (h₄ : B.length ≤ 4)
+      (hi : B.Pairwise fun a b => X a < X b)
+      (tail : Trace Q X (T.erase l) (A ++ B.reverse ++ C) R) :
+      Trace Q X T (A ++ B ++ C) R
+
+lemma Trace.bound {R : List Point} (w : Trace Q X T L R) :
+    score X R ≤ score X L + ∑ l ∈ T, cost (onLine Q l).card := by
+  induction w with
+  | done => simp
+  | @step T l A B C R hl _ hlen h₂ h₄ hi _ ih =>
+    have hr := reverse_cost A C hi h₂ h₄
+    rw [hlen] at hr
+    rw [← add_sum_erase _ _ hl]
+    omega
+
+/-- Resolve simultaneous events on disjoint blocks one at a time.
+No assumption on the multiplicities of the terminal rows is needed. -/
+lemma trace_of_events (ev : Events Q X Y T t)
     (hs : ∀ l ∈ T, s ≤ t l) (hq : L.toFinset = Q)
     (h : L.Pairwise (Before X Y T s)) :
-    Q.card ≤ 2 * (score X L + ∑ l ∈ T, cost (onLine Q l).card) := by
+    ∃ R, Trace Q X T L R ∧ R.toFinset = Q ∧ R.Nodup ∧
+      R.Pairwise (fun a b => Y a ≤ Y b ∧ (Y a = Y b → X a < X b)) := by
   induction T using Finset.strongInductionOn generalizing s L with
   | _ T ih =>
   have nd : L.Nodup := h.imp (fun hr => hr.1)
@@ -134,15 +160,23 @@ lemma progress (hy : Paired Y Q) (ev : Events Q X Y T t)
       simpa only [List.toFinset_append,List.toFinset_reverse] using hq
     have hh' := ih (T.erase l) (erase_ssubset hl) (fun _ hm => ev _ (mem_erase.mp hm).2)
       (fun _ hm => hmin _ (mem_erase.mp hm).2) he' hh
-    have hr := reverse_cost A C hi (by rw [hlen]; exact Sweep.size hℓ) (by omega)
-    rw [hlen] at hr
-    rw [← add_sum_erase _ _ hl]
-    omega
+    obtain ⟨R,w,hR⟩ := hh'
+    exact ⟨R,.step hl he hlen (by rw [hlen]; exact Sweep.size hℓ) (by omega) hi w,hR⟩
   rw [not_nonempty_iff_eq_empty.mp hn] at h ⊢
-  have hy' : Paired Y L.toFinset := by rwa [hq]
-  have he := paired_score (X := X) hy' nd
-    (h.imp (fun r => le_of_not_gt fun g => notMem_empty _ (r.2.2.2.1 g)))
-    (k := 1) (h.imp (fun r e => ite_eq_left (r.2.2.1 e)))
-  rw [← hq,List.toFinset_card_of_nodup nd,sum_empty,add_zero,he,one_mul]
+  exact ⟨_,.done _,hq,nd,h.imp fun r =>
+    ⟨le_of_not_gt fun g => notMem_empty _ (r.2.2.2.1 g),r.2.2.1⟩⟩
+
+lemma progress (hy : Paired Y Q) (ev : Events Q X Y T t)
+    (hs : ∀ l ∈ T, s ≤ t l) (hq : L.toFinset = Q)
+    (h : L.Pairwise (Before X Y T s)) :
+    Q.card ≤ 2 * (score X L + ∑ l ∈ T, cost (onLine Q l).card) := by
+  obtain ⟨R,w,he,nd,hr⟩ := trace_of_events ev hs hq h
+  have hy' : Paired Y R.toFinset := by rwa [he]
+  have hp := paired_score (X := X) hy' nd (hr.imp fun h => h.1)
+    (k := 1) (hr.imp (fun r e => ite_eq_left (r.2 e)))
+  have := w.bound
+  have hlen := List.toFinset_card_of_nodup nd
+  rw [he] at hlen
+  omega
 
 end Orchard.Gaps

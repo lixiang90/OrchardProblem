@@ -66,9 +66,14 @@ lemma opposite (F : Frame Q X Y) :
   simp only [neg_lt_neg_iff] at h'
   grind
 
-theorem half (F : Frame Q X Y) (hx : Paired X Q) (hy : Paired Y Q)
+/-- Initial and terminal orders of one half of the enumeration.
+This statement also applies to the branches with two singleton rows. -/
+theorem sector_trace (F : Frame Q X Y)
     (h₄ : ∀ l ∈ sector Q X Y, (onLine Q l).card ≤ 4) :
-    Q.card ≤ 2 * ∑ l ∈ sector Q X Y, cost (onLine Q l).card := by
+    ∃ L R : List Point, L.toFinset = Q ∧ L.Nodup ∧
+      L.Pairwise (fun a b => X a < X b ∨ X a = X b ∧ Y a ≤ Y b) ∧
+      Trace Q X (sector Q X Y) L R ∧ R.toFinset = Q ∧ R.Nodup ∧
+      R.Pairwise (fun a b => Y a ≤ Y b ∧ (Y a = Y b → X a < X b)) := by
   let r := fun a b => decide (X a < X b ∨ X a = X b ∧ Y a ≤ Y b)
   let L := Q.toList.mergeSort r
   have tr : ∀ a b c, r a b → r b c → r a c := by
@@ -99,13 +104,25 @@ theorem half (F : Frame Q X Y) (hx : Paired X Q) (hy : Paired Y Q)
     intro l hl hal hbl
     exact ((sector_slope F hl (mem_onLine.mpr ⟨h₁,hal⟩) (mem_onLine.mpr ⟨h₂,hbl⟩)
       ne).resolve_right fun h => hle.not_gt h.1).1
-  have hp := paired_score (X := X) (k := 0) (show Paired X L.toFinset by rwa [hq]) nd
-    (hs.imp (fun h => h.elim le_of_lt (fun h => h.1.le)))
-    (hs.imp (fun _ e => ite_eq_right (not_lt.mpr e.ge)))
   choose! t ht hv using (fun l (hl : l ∈ sector Q X Y) => (mem_filter.mp hl).2)
   have ev : Events Q X Y (sector Q X Y) t :=
     fun l hl => ⟨(mem_filter.mp hl).1,h₄ l hl,ht l hl,hv l hl⟩
-  have := progress hy ev (fun l hl => (ht l hl).le) hq h
+  obtain ⟨R,hR⟩ := trace_of_events ev (fun l hl => (ht l hl).le) hq h
+  exact ⟨L,R,hq,nd,hs,hR⟩
+
+theorem half (F : Frame Q X Y) (hx : Paired X Q) (hy : Paired Y Q)
+    (h₄ : ∀ l ∈ sector Q X Y, (onLine Q l).card ≤ 4) :
+    Q.card ≤ 2 * ∑ l ∈ sector Q X Y, cost (onLine Q l).card := by
+  obtain ⟨L,R,hq,nd,hs,w,he,nd',hr⟩ := sector_trace F h₄
+  have hp := paired_score (X := X) (k := 0) (show Paired X L.toFinset by rwa [hq]) nd
+    (hs.imp (fun h => h.elim le_of_lt (fun h => h.1.le)))
+    (hs.imp (fun _ e => ite_eq_right (not_lt.mpr e.ge)))
+  have hy' : Paired Y R.toFinset := by rwa [he]
+  have hu := paired_score (X := X) hy' nd' (hr.imp fun h => h.1)
+    (k := 1) (hr.imp (fun r e => ite_eq_left (r.2 e)))
+  have := w.bound
+  have hlen := List.toFinset_card_of_nodup nd'
+  rw [he] at hlen
   omega
 
 end Orchard.Gaps

@@ -99,6 +99,28 @@ open Orchard
 #print axioms twenty_split
 #print axioms twenty_sixteen
 #print axioms twenty_centres
+#print axioms Gaps.trace_of_events
+#print axioms Gaps.trace_iff_search
+#print axioms Gaps.sector_trace
+#print axioms Gaps.clean_paths
+#print axioms Gaps.prefix_limit
+#print axioms Gaps.without_clean
+#print axioms Gaps.short_arc
+#print axioms Gaps.chart_arc
+#print axioms Gaps.Strip.six
+#print axioms Gaps.short_paths
+#print axioms Gaps.Cert.unique
+#print axioms Gaps.Cert.check_sound
+#print axioms Gaps.Cert.ptest_sound
+#print axioms Gaps.Cert.otest_sound
+#print axioms Gaps.Cert.sound
+#print axioms Gaps.Cert.catalogue_excluded
+#print axioms Gaps.Cert.Fits.possible
+#print axioms Gaps.catalogue_unrealizable
+#print axioms Gaps.twenty_unlisted
+#print axioms Sweep.joint_exit
+#print axioms Sweep.joint_limit
+#print axioms Competitive.nine_price
 #print axioms pappus_rows
 #print axioms positive_gap_obstruction
 #print axioms Sweep.weighted_exit
@@ -213,6 +235,28 @@ open Orchard
 #check twenty_split
 #check twenty_sixteen
 #check twenty_centres
+#check Gaps.trace_of_events
+#check Gaps.trace_iff_search
+#check Gaps.sector_trace
+#check Gaps.clean_paths
+#check Gaps.prefix_limit
+#check Gaps.without_clean
+#check Gaps.short_arc
+#check Gaps.chart_arc
+#check Gaps.Strip.six
+#check Gaps.short_paths
+#check Gaps.Cert.unique
+#check Gaps.Cert.check_sound
+#check Gaps.Cert.ptest_sound
+#check Gaps.Cert.otest_sound
+#check Gaps.Cert.sound
+#check Gaps.Cert.catalogue_excluded
+#check Gaps.Cert.Fits.possible
+#check Gaps.catalogue_unrealizable
+#check Gaps.twenty_unlisted
+#check Sweep.joint_exit
+#check Sweep.joint_limit
+#check Competitive.nine_price
 #check pappus_rows
 #check positive_gap_obstruction
 #check Sweep.weighted_exit
@@ -283,8 +327,8 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 13*137+44 := by decide
-example : n₀ = 1825 := by decide
+example : n₀ = 13*135+44 := by decide
+example : n₀ = 1799 := by decide
 example : orchardNumber 11 = 15 := by decide
 example : orchardNumber 16 = 35 := by decide
 example : orchardNumber 19 = 51 := by decide

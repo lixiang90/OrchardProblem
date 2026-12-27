@@ -16,10 +16,12 @@ def off (P : Finset Point) (l : Flat) := P.filter fun x => x ∉ l
 
 lemma off_mem : a ∈ off P l ↔ a ∈ P ∧ a ∉ l := mem_filter
 
-lemma coord (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p,q)) :
+lemma coord_with_scale (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p,q)) :
     ∃ X Y : Point → ℝ, Frame Q X Y ∧
       (∀ a ∈ Q, ∀ b ∈ Q, X a = X b ↔ area p a b = 0) ∧
-      (∀ a ∈ Q, ∀ b ∈ Q, Y a = Y b ↔ area q a b = 0) := by
+      (∀ a ∈ Q, ∀ b ∈ Q, Y a = Y b ↔ area q a b = 0) ∧
+      ∃ k : ℝ, k ≠ 0 ∧ ∀ a ∈ Q, ∀ b ∈ Q,
+        Y a-Y b = k*area q a b/(area p q a * area p q b) := by
   obtain ⟨s,hs⟩ : ∃ s : ℝ, q.1 + s*q.2 - (p.1 + s*p.2) ≠ 0 := by
     by_cases h : q.1 = p.1
     · refine ⟨1,?_⟩
@@ -57,7 +59,7 @@ lemma coord (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p,q)) :
       Y a = Y b ↔ area q a b = 0 := by
     rw [← sub_eq_zero,y a ha b hb,div_eq_zero_iff]
     simp [hk,hd a ha,hd b hb]
-  refine ⟨X,Y,⟨?_,?_⟩,xx,yy⟩
+  refine ⟨X,Y,⟨?_,?_⟩,xx,yy,k,hk,y⟩
   · intro a ha b hb ex ey
     have h₁ := (xx a ha b hb).mp ex
     have h₂ := (yy a ha b hb).mp ey
@@ -83,31 +85,44 @@ lemma coord (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p,q)) :
   rw [e]
   field_simp
 
-lemma pairs_of_pencil {X : Point → ℝ} (hp : p ∈ P) (hl : l ∈ spanned P) (hpl : p ∈ l)
-    (h : ∀ k ∈ spanned P, p ∈ k → k ≠ l → (onLine P k).card = 3)
-    (hx : ∀ a ∈ off P l, ∀ b ∈ off P l, X a = X b ↔ area p a b = 0) :
-    Paired X (off P l) := by
-  intro a ha
+lemma coord (n : p ≠ q) (hq : ∀ x ∈ Q, x ∉ joinPair (p,q)) :
+    ∃ X Y : Point → ℝ, Frame Q X Y ∧
+      (∀ a ∈ Q, ∀ b ∈ Q, X a = X b ↔ area p a b = 0) ∧
+      (∀ a ∈ Q, ∀ b ∈ Q, Y a = Y b ↔ area q a b = 0) := by
+  obtain ⟨X,Y,F,hx,hy,_⟩ := coord_with_scale n hq
+  exact ⟨X,Y,F,hx,hy⟩
+
+lemma pencil_fibre {X : Point → ℝ} (hp : p ∈ P) (hl : l ∈ spanned P) (hpl : p ∈ l)
+    (hx : ∀ a ∈ off P l, ∀ b ∈ off P l, X a = X b ↔ area p a b = 0) {a} (ha : a ∈ off P l) :
+    ∃ k ∈ spanned P, p ∈ k ∧ k ≠ l ∧ a ∈ k ∧
+      ((off P l).filter fun b => X b = X a) = (onLine P k).erase p := by
   obtain ⟨ha',n⟩ := off_mem.mp ha
   have ne : p ≠ a := by rintro rfl; contradiction
   let k := joinPair (p,a)
   have hk : k ∈ spanned P := join_mem hp ha' ne
   have pk : p ∈ k := left_mem_affineSpan_pair _ _ _
   have nl : k ≠ l := fun e => n (e ▸ (right_mem_affineSpan_pair ℝ p a : a ∈ k))
-  have eq : ((off P l).filter fun b => X b = X a) = (onLine P k).erase p := by
-    ext b
-    constructor
-    · intro hb
-      obtain ⟨hb,he⟩ := mem_filter.mp hb
-      obtain ⟨hb',no⟩ := off_mem.mp hb
-      exact mem_erase.mpr ⟨fun e => no (e ▸ hpl),mem_onLine.mpr
-        ⟨hb',(mem_iff_area ne).mpr ((hx _ ha _ hb).mp he.symm)⟩⟩
-    intro hb
-    obtain ⟨nb,hb⟩ := mem_erase.mp hb
-    obtain ⟨hb,hbk⟩ := mem_onLine.mp hb
-    have no : b ∉ l := fun e => nl ((join_eq hk hbk pk nb).symm.trans (join_eq hl e hpl nb))
-    have hh := off_mem.mpr ⟨hb,no⟩
-    exact mem_filter.mpr ⟨hh,((hx _ ha _ hh).mpr ((mem_iff_area ne).mp hbk)).symm⟩
+  refine ⟨k,hk,pk,nl,right_mem_affineSpan_pair _ _ _,?_⟩
+  ext b
+  constructor
+  · intro hb
+    obtain ⟨hb,he⟩ := mem_filter.mp hb
+    obtain ⟨hb',no⟩ := off_mem.mp hb
+    exact mem_erase.mpr ⟨fun e => no (e ▸ hpl),mem_onLine.mpr
+      ⟨hb',(mem_iff_area ne).mpr ((hx _ ha _ hb).mp he.symm)⟩⟩
+  intro hb
+  obtain ⟨nb,hb⟩ := mem_erase.mp hb
+  obtain ⟨hb,hbk⟩ := mem_onLine.mp hb
+  have no : b ∉ l := fun e => nl ((join_eq hk hbk pk nb).symm.trans (join_eq hl e hpl nb))
+  have hh := off_mem.mpr ⟨hb,no⟩
+  exact mem_filter.mpr ⟨hh,((hx _ ha _ hh).mpr ((mem_iff_area ne).mp hbk)).symm⟩
+
+lemma pairs_of_pencil {X : Point → ℝ} (hp : p ∈ P) (hl : l ∈ spanned P) (hpl : p ∈ l)
+    (h : ∀ k ∈ spanned P, p ∈ k → k ≠ l → (onLine P k).card = 3)
+    (hx : ∀ a ∈ off P l, ∀ b ∈ off P l, X a = X b ↔ area p a b = 0) :
+    Paired X (off P l) := by
+  intro a ha
+  obtain ⟨k,hk,pk,nl,_,eq⟩ := pencil_fibre hp hl hpl hx ha
   rw [eq,card_erase_of_mem (mem_onLine.mpr ⟨hp,pk⟩),h k hk pk nl]
 
 end Orchard.Gaps

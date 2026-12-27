@@ -50,7 +50,7 @@ lemma tangled_all (D : Conic) (d : Bool) :
   omega
 end Sweep
 
-lemma conic_115 (h : Competitive P) (hn : 1800 ≤ P.card) (D : Conic) :
+lemma conic_115 (h : Competitive P) (hn : 1750 ≤ P.card) (D : Conic) :
     (onConic P D).card ≤ 115 := by
   obtain ⟨W⟩ := Sweep.exists_sweep P
   have hs := W.start_limit h (by omega)
