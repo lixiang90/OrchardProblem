@@ -1,8 +1,7 @@
 module
 
-public import Orchard.Refine
-public import Orchard.GroupLaw
-public import Orchard.Cosets
+public import Orchard.Port875
+public import Research.Cover1776
 
 /-! Green–Tao, Theorem 1.3, with a sufficient explicit threshold.
 Neither a structure theorem nor a group law is an argument to these results. -/
@@ -29,61 +28,49 @@ theorem Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P)
   have := h.1
   exact ⟨hc,(coset_equality hc h.1).mpr (by omega)⟩
 
-/-- Sufficient size for the unconditional sharp bound and rigidity. -/
-def n₀ : ℕ := 1799
+/-- Sufficient size for the sharp bound, without an equality classification. -/
+def n₀ : ℕ := 875
 
-theorem competitive_exact {P : Finset Point} (hn : n₀ ≤ P.card)
+/-- The separate proof of the equality classification has a larger cutoff. -/
+def rigidityThreshold : ℕ := 1776
+
+theorem competitive_exact {P : Finset Point} (hn : rigidityThreshold ≤ P.card)
     (ht : orchardNumber P.card ≤ N P 3) :
-    CosetModel P ∧ N P 3 = orchardNumber P.card := by
-  have h : Competitive P := ⟨(show 3 ≤ n₀ by decide).trans hn,ht⟩
-  have hc := extremal_near cubic_law (refined_concentration h hn)
-    ((by decide : 10*(136+1)+51 ≤ n₀).trans hn) ht
-  have he := floor_lower h.1 ht
-  have hh := general_bound P
-  have := h.1
-  exact ⟨hc,(coset_equality hc h.1).mpr (by omega)⟩
+    CosetModel P ∧ N P 3 = orchardNumber P.card :=
+  Cover1776.competitive_exact hn ht
 
-theorem orchard : OrchardFrom n₀ := by
-  intro P hn
-  rcases le_total (N P 3) (orchardNumber P.card) with ht|ht
-  · exact ht
-  exact (competitive_exact hn ht).2.le
+theorem orchard : OrchardFrom n₀ := Port875.upper
 
 /-- Theorem 1.3 in the notation of the paper. No general-position assumption. -/
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 1799 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 875 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 := by
-  rw [← floor_real _ ((show 3 ≤ 1799 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 875 by decide).trans hn)]
   exact orchard P hn
 
-theorem orchard_real (P : Finset Point) (hn : 1799 ≤ P.card) :
+theorem orchard_real (P : Finset Point) (hn : 875 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 :=
   theorem_1_3 P hn
 
 /-- The upper bound is attained at every size above the threshold. -/
-theorem orchard_max (n : ℕ) (hn : 1799 ≤ n) :
-    IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) := by
-  constructor
-  · obtain ⟨P,hp,ht,_⟩ := attain n ((show 3 ≤ 1799 by decide).trans hn)
-    exact ⟨P,hp,ht⟩
-  · rintro t ⟨P,hp,rfl⟩
-    subst n
-    exact orchard P hn
+theorem orchard_max (n : ℕ) (hn : 875 ≤ n) :
+    IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) :=
+  Port875.maximum n hn
 
-theorem orchard_exact (n : ℕ) (hn : 1799 ≤ n) :
+theorem orchard_exact (n : ℕ) (hn : 875 ≤ n) :
     IsGreatest {t | ∃ P : Finset (ℝ × ℝ), P.card = n ∧ N P 3 = t}
       (⌊(n : ℝ) * (n - 3) / 6⌋₊ + 1) := by
-  rw [← floor_real _ ((show 3 ≤ 1799 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 875 by decide).trans hn)]
   exact orchard_max n hn
 
 variable {P : Finset Point}
 
-theorem extremal_coset (hn : 1799 ≤ P.card)
+theorem extremal_coset (hn : 1776 ≤ P.card)
     (ht : orchardNumber P.card ≤ N P 3) : CosetModel P :=
   (competitive_exact hn ht).1
 
-theorem extremal_iff (hn : 1799 ≤ P.card) :
+theorem extremal_iff (hn : 1776 ≤ P.card) :
     N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card := by
-  have h := (show 3 ≤ 1799 by decide).trans hn
+  have h := (show 3 ≤ 1776 by decide).trans hn
   constructor
   · intro ht
     have hc := extremal_coset hn ht.ge

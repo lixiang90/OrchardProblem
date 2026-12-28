@@ -14,16 +14,16 @@ open Finset
 open scoped Classical
 
 theorem least_cutoff :
-    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 1799 := by
+    ∃ k : ℕ, IsLeast {i : ℕ | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 875 := by
   have h : ∃ i, OrchardFrom i := ⟨n₀,orchard⟩
   refine ⟨Nat.find h,⟨Nat.find_spec h,?_⟩,cutoff_twenty (Nat.find_spec h),?_⟩
   · intro i hi
     exact Nat.find_min' h hi
-  exact Nat.find_min' h (show OrchardFrom 1799 from orchard)
+  exact Nat.find_min' h (show OrchardFrom 875 from orchard)
 
 theorem possible_exception {P : Finset Point} (hn : 20 ≤ P.card)
     (ht : orchardNumber P.card < N P 3) :
-    P.card ≤ 1798 ∧
+    P.card ≤ 874 ∧
     (∀ F : CubicForm, onCubic P F ≠ P) ∧
     (∀ F : CubicForm, F.irred → P.card < 10*(P \ onCubic P F).card+32) ∧
     (∀ F : CubicForm, ¬ F.irred → P.card < 7*(P \ onCubic P F).card+16) ∧

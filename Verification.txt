@@ -3,19 +3,294 @@ OrchardProblem | verification of Theorem 1.3
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
 mathlib v4.37.1  58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
-Sufficient threshold verified in Statement.lean: n >= 1799
-Upper bound verified in Statement.lean: N_3 <= 59 for n = 20
-The Lean enumerator covers projection paths. All 76688 exported records are excluded.
-Connecting every realizable pair of words to the exported records remains open.
+Sharp maximum for all n >= 875. The least cutoff is in [20,875].
+The separate equality classification holds for n >= 1776.
+At n = 20 the unconditional Lean upper bound is 59.
+Exhaustive coverage of the exported matching pairs remains open in Lean.
 
-1. Incremental build | LEAN_NUM_THREADS=2, lake build
-✔ [6063/6089] Built Orchard.Realize (4.5s)
-✔ [6083/6089] Built Orchard.Pivot (4.0s)
-✔ [6085/6089] Built Orchard.TwentyReduction (4.1s)
-✔ [6087/6089] Built Orchard (3.8s)
-Build completed successfully (6089 jobs).
+1. Port of the upstream Lean sources and incremental build
+https://github.com/ky-reflection/orchard-problem.git
+v1.1.0  46a95e221073f48e6b0b34f914ef445ecb0571b7
+python -B port875.py
+python -B port875.py --check
+266 modules  46a95e221073f48e6b0b34f914ef445ecb0571b7  501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
+LEAN_NUM_THREADS=2, lake build
+✔ [7031/7039] Built Orchard.Port875 (2.3s)
+✔ [7033/7039] Built Orchard.Complete (2.3s)
+✔ [7035/7039] Built Orchard.Range (2.2s)
+✔ [7037/7039] Built Orchard (2.1s)
+Build completed successfully (7039 jobs).
 
-2. Kernel replay from imports | LEAN_NUM_THREADS=1, lake env leanchecker -v Orchard
+2. Kernel replay from imports | LEAN_NUM_THREADS=2
+lake env leanchecker -v KyOrchard
+replaying KyOrchard.WholeUpper
+replaying KyOrchard.WholeStrips
+replaying KyOrchard.WholePrice
+replaying KyOrchard.WheelUpper
+replaying KyOrchard.Twice
+replaying KyOrchard.TurnObstruction
+replaying KyOrchard.TripleSectors
+replaying KyOrchard.Triples.orchard_weights
+replaying KyOrchard.Triples.orchard_uniform
+replaying KyOrchard.Triples.orchard_tail_bridge
+replaying KyOrchard.Triples.orchard_spectrum
+replaying KyOrchard.Triples.orchard_smooth
+replaying KyOrchard.Triples.orchard_shear
+replaying KyOrchard.Triples.orchard_scalar
+replaying KyOrchard.Triples.orchard_reflect
+replaying KyOrchard.Triples.orchard_range
+replaying KyOrchard.Triples.orchard_quarter
+replaying KyOrchard.Triples.orchard_poly_arith
+replaying KyOrchard.Triples.orchard_polyline
+replaying KyOrchard.Triples.orchard_plane_matrix
+replaying KyOrchard.Triples.orchard_pencil
+replaying KyOrchard.Triples.orchard_nine_bound
+replaying KyOrchard.Triples.orchard_losses
+replaying KyOrchard.Triples.orchard_incidence
+replaying KyOrchard.Triples.orchard_grid
+replaying KyOrchard.Triples.orchard_eight
+replaying KyOrchard.Triples.orchard_determinant
+replaying KyOrchard.Triples.orchard_cubic_line
+replaying KyOrchard.Triples.orchard_coverage
+replaying KyOrchard.Triples.orchard_components
+replaying KyOrchard.Triples.orchard_all
+replaying KyOrchard.TripleCredit
+replaying KyOrchard.Torsion
+replaying KyOrchard.Threshold
+replaying KyOrchard.TerminalTest
+replaying KyOrchard.TerminalOpening
+replaying KyOrchard.Sylvester
+replaying KyOrchard.SweepUpper
+replaying KyOrchard.SweepRun
+replaying KyOrchard.SweepReverse
+replaying KyOrchard.SweepQuarter
+replaying KyOrchard.SweepOrder
+replaying KyOrchard.SweepNames
+replaying KyOrchard.SweepMirror
+replaying KyOrchard.SweepGate
+replaying KyOrchard.Sweep
+replaying KyOrchard.StripTotal
+replaying KyOrchard.StripSystem
+replaying KyOrchard.StripStep
+replaying KyOrchard.StripSeeds
+replaying KyOrchard.StripRun
+replaying KyOrchard.StripRows
+replaying KyOrchard.StripRays
+replaying KyOrchard.StripPropagation
+replaying KyOrchard.StripPaths
+replaying KyOrchard.StripInterpolation
+replaying KyOrchard.StripHexagon
+replaying KyOrchard.StripGrid
+replaying KyOrchard.StripGap
+replaying KyOrchard.StripFactors
+replaying KyOrchard.StripExteriorRows
+replaying KyOrchard.StripExtent
+replaying KyOrchard.StripCover
+replaying KyOrchard.StarUpper
+replaying KyOrchard.StarProjection
+replaying KyOrchard.StarGroup
+replaying KyOrchard.SpectrumUpper
+replaying KyOrchard.SpectrumRows
+replaying KyOrchard.SpectrumHull
+replaying KyOrchard.SpectrumFourier
+replaying KyOrchard.SpectrumEstimate
+replaying KyOrchard.SpectrumClosure
+replaying KyOrchard.SpectrumBudget
+replaying KyOrchard.SpectrumArc
+replaying KyOrchard.SmoothUpper
+replaying KyOrchard.SmoothTranslation
+replaying KyOrchard.SmoothRows
+replaying KyOrchard.SmoothOutside
+replaying KyOrchard.SmoothCount
+replaying KyOrchard.SmoothCoset
+replaying KyOrchard.SmallUpper
+replaying KyOrchard.SmallTranslation
+replaying KyOrchard.SmallHoles
+replaying KyOrchard.SmallDefect
+replaying KyOrchard.SmallCoset
+replaying KyOrchard.SideUpper
+replaying KyOrchard.SideRefund
+replaying KyOrchard.SideCredit
+replaying KyOrchard.ShortCredit
+replaying KyOrchard.SectorWeight
+replaying KyOrchard.RunPartition
+replaying KyOrchard.RowUpper
+replaying KyOrchard.RimUpper
+replaying KyOrchard.RichSpan
+replaying KyOrchard.ReverseUpper
+replaying KyOrchard.RestoreUpper
+replaying KyOrchard.RestoreTransport
+replaying KyOrchard.RestoreTangents
+replaying KyOrchard.RestoreReal
+replaying KyOrchard.RestorePairs
+replaying KyOrchard.RestoreLines
+replaying KyOrchard.RestoreChart
+replaying KyOrchard.Restore
+replaying KyOrchard.RegularSectors
+replaying KyOrchard.RegularRim
+replaying KyOrchard.RegularCredit
+replaying KyOrchard.RegularConflict
+replaying KyOrchard.RefinedUpper
+replaying KyOrchard.RefinedRuns
+replaying KyOrchard.RefinedRow
+replaying KyOrchard.RefinedGate
+replaying KyOrchard.RealRows
+replaying KyOrchard.RealAdapters
+replaying KyOrchard.QuarterUpper
+replaying KyOrchard.QuarterEnergy
+replaying KyOrchard.QuarterDensity
+replaying KyOrchard.QuarterCoset
+replaying KyOrchard.QuadUpper
+replaying KyOrchard.QuadRim
+replaying KyOrchard.QuadFees
+replaying KyOrchard.QuadDiagonal
+replaying KyOrchard.QuadCredit
+replaying KyOrchard.QuadConflict
+replaying KyOrchard.QuadBridge
+replaying KyOrchard.ProjectiveCubic
+replaying KyOrchard.Projection
+replaying KyOrchard.Population
+replaying KyOrchard.Polar
+replaying KyOrchard.PendingUpper
+replaying KyOrchard.PairCount
+replaying KyOrchard.OutsidePrice
+replaying KyOrchard.OpenNeighbors
+replaying KyOrchard.OpeningRuns
+replaying KyOrchard.OpeningChart
+replaying KyOrchard.OneSided
+replaying KyOrchard.NineteenResult
+replaying KyOrchard.NineteenData
+replaying KyOrchard.Nineteen
+replaying KyOrchard.NextRuns
+replaying KyOrchard.NextGate
+replaying KyOrchard.MixedSmooth
+replaying KyOrchard.MixedPrice
+replaying KyOrchard.MixedOff
+replaying KyOrchard.Melchior
+replaying KyOrchard.Lower
+replaying KyOrchard.LiveSectors
+replaying KyOrchard.Lines
+replaying KyOrchard.HotCredit
+replaying KyOrchard.GuardUpper
+replaying KyOrchard.GuardedCredit
+replaying KyOrchard.GroupModel
+replaying KyOrchard.GroupBudget
+replaying KyOrchard.GateLoad
+replaying KyOrchard.GateBill
+replaying KyOrchard.GateAntipode
+replaying KyOrchard.FrozenRuns
+replaying KyOrchard.FrozenLines
+replaying KyOrchard.FrozenBanks
+replaying KyOrchard.FollowingRuns
+replaying KyOrchard.FollowingRow
+replaying KyOrchard.FollowingGate
+replaying KyOrchard.Flex
+replaying KyOrchard.EditPoints
+replaying KyOrchard.EditPair
+replaying KyOrchard.EditFamily
+replaying KyOrchard.DualWide
+replaying KyOrchard.DualWheel
+replaying KyOrchard.DualWalls
+replaying KyOrchard.DualVertex
+replaying KyOrchard.DualTouch
+replaying KyOrchard.DualSweep
+replaying KyOrchard.DualSurrounded
+replaying KyOrchard.DualSquare
+replaying KyOrchard.DualSplit
+replaying KyOrchard.DualSides
+replaying KyOrchard.DualSectors
+replaying KyOrchard.DualRow
+replaying KyOrchard.DualRimWeight
+replaying KyOrchard.DualRimSquare
+replaying KyOrchard.DualRimRate
+replaying KyOrchard.DualRimJoint
+replaying KyOrchard.DualRim
+replaying KyOrchard.DualRefined
+replaying KyOrchard.DualPending
+replaying KyOrchard.DualPair
+replaying KyOrchard.DualMissing
+replaying KyOrchard.DualMass
+replaying KyOrchard.DualLoad
+replaying KyOrchard.DualLayers
+replaying KyOrchard.DualJoint
+replaying KyOrchard.DualInterior
+replaying KyOrchard.DualGates
+replaying KyOrchard.DualFrontier
+replaying KyOrchard.DualFlip
+replaying KyOrchard.DualFlanked
+replaying KyOrchard.DualFlags
+replaying KyOrchard.DualFacets
+replaying KyOrchard.DualFace
+replaying KyOrchard.DualEuler
+replaying KyOrchard.DualErrors
+replaying KyOrchard.DualEntering
+replaying KyOrchard.DualCorners
+replaying KyOrchard.DualBesidePrice
+replaying KyOrchard.DualBeside
+replaying KyOrchard.DualBankWeight
+replaying KyOrchard.DualBankSquare
+replaying KyOrchard.DualBankRate
+replaying KyOrchard.DualBankJoint
+replaying KyOrchard.DualBank
+replaying KyOrchard.DualAntipode
+replaying KyOrchard.Dual
+replaying KyOrchard.DoubleOrdinary
+replaying KyOrchard.DirectionTests
+replaying KyOrchard.Degrees
+replaying KyOrchard.DegreePrice
+replaying KyOrchard.DefectHoles
+replaying KyOrchard.CyclicPoints
+replaying KyOrchard.CycleCount
+replaying KyOrchard.Cuts
+replaying KyOrchard.CubicUpper
+replaying KyOrchard.CubicStar
+replaying KyOrchard.CubicRegular
+replaying KyOrchard.CubicMedial
+replaying KyOrchard.CubicLine
+replaying KyOrchard.CubicLimits
+replaying KyOrchard.CubicGrid
+replaying KyOrchard.CubicFinite
+replaying KyOrchard.CubicDensity
+replaying KyOrchard.CrossWidth
+replaying KyOrchard.CrossTips
+replaying KyOrchard.CrossTerms
+replaying KyOrchard.CrossTen
+replaying KyOrchard.CrossPopulation
+replaying KyOrchard.CrossNet
+replaying KyOrchard.CrossLedger
+replaying KyOrchard.CrossInterior
+replaying KyOrchard.CrossHeight
+replaying KyOrchard.CrossCut
+replaying KyOrchard.CrossChecks
+replaying KyOrchard.CrossCap
+replaying KyOrchard.CrossBill
+replaying KyOrchard.CreditRuns
+replaying KyOrchard.CreditPartition
+replaying KyOrchard.CosetDeletion
+replaying KyOrchard.ConicSections
+replaying KyOrchard.ConicFactors
+replaying KyOrchard.ConicCover
+replaying KyOrchard.ConicBound
+replaying KyOrchard.CoarseTail
+replaying KyOrchard.ClosedCoset
+replaying KyOrchard.ClipWidth
+replaying KyOrchard.ClipTrim
+replaying KyOrchard.ClipLocal
+replaying KyOrchard.ClipEndpoints
+replaying KyOrchard.ClipCentered
+replaying KyOrchard.ClipAccount
+replaying KyOrchard.CleanUpper
+replaying KyOrchard.CleanTail
+replaying KyOrchard.Chord
+replaying KyOrchard.Chart
+replaying KyOrchard.Budget
+replaying KyOrchard.BrokenCenter
+replaying KyOrchard.Basic
+replaying KyOrchard.BasePair
+replaying KyOrchard.ArrangementRuns
+replaying KyOrchard.ArcRangeParity
+lake env leanchecker -v Orchard Research
+replaying Research.Cover1776
 replaying Orchard
 replaying Orchard.WSPoints
 replaying Orchard.WSChords
@@ -73,6 +348,7 @@ replaying Orchard.Range
 replaying Orchard.Pruning
 replaying Orchard.Prices
 replaying Orchard.Prefix
+replaying Orchard.Port875
 replaying Orchard.PolygonFacts
 replaying Orchard.Polygon
 replaying Orchard.Polar
@@ -151,127 +427,372 @@ replaying Orchard.Asymptotic
 replaying Orchard.Arcs
 replaying Orchard.AllCubics
 replaying Orchard.Algebraic
-PASS kernel replay of all 135 project modules (exit code 0)
+PASS kernel replay of all 403 modules (exit code 0)
 
-3. Isolated build | ORCHARD_WORKERS=3, LEAN_NUM_THREADS=2, lake env python -X utf8 -u verify.py
+3. Isolated build | ORCHARD_WORKERS=4, LEAN_NUM_THREADS=1, lake env python -B -X utf8 -u verify.py
+The Statement.lean and Audit.lean output below also matches separate lake env lean -DwarningAsError=true runs.
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PASS 266 ported modules at 46a95e221073f48e6b0b34f914ef445ecb0571b7  501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
 Isolated build with -DwarningAsError=true and no project olean cache.
-PASS source token scan over 137 Lean files
+PASS source token scan over 405 Lean files
+PASS KyOrchard.Triples.orchard_components
+PASS KyOrchard.Triples.orchard_determinant
+PASS KyOrchard.Triples.orchard_losses
+PASS KyOrchard.Triples.orchard_polyline
+PASS KyOrchard.Triples.orchard_scalar
+PASS KyOrchard.NineteenData
+PASS KyOrchard.Basic
+PASS KyOrchard.Torsion
+PASS KyOrchard.Triples.orchard_reflect
+PASS KyOrchard.Triples.orchard_uniform
+PASS KyOrchard.Triples.orchard_weights
+PASS KyOrchard.Triples.orchard_nine_bound
+PASS KyOrchard.Triples.orchard_poly_arith
+PASS KyOrchard.Chart
 PASS Orchard.Defect
 PASS Orchard.Plane
+PASS KyOrchard.Triples.orchard_quarter
+PASS KyOrchard.Lines
+PASS KyOrchard.Triples.orchard_cubic_line
+PASS KyOrchard.Triples.orchard_incidence
+PASS KyOrchard.Triples.orchard_range
 PASS Orchard.Triples
+PASS KyOrchard.Triples.orchard_spectrum
+PASS KyOrchard.Chord
+PASS KyOrchard.Dual
+PASS KyOrchard.EditPoints
+PASS KyOrchard.PairCount
+PASS KyOrchard.Triples.orchard_shear
+PASS KyOrchard.Projection
+PASS KyOrchard.Triples.orchard_coverage
 PASS Orchard.Chords
-PASS Orchard.CubicParam
+PASS KyOrchard.Nineteen
+PASS KyOrchard.Triples.orchard_eight
+PASS KyOrchard.DualSplit
+PASS KyOrchard.EditPair
+PASS KyOrchard.Triples.orchard_all
+PASS KyOrchard.Sylvester
 PASS Orchard.Pencil
-PASS Orchard.Algebraic
-PASS Orchard.Sylvester
+PASS KyOrchard.NineteenResult
+PASS KyOrchard.Triples.orchard_plane_matrix
+PASS KyOrchard.Triples.orchard_pencil
+PASS KyOrchard.EditFamily
+PASS KyOrchard.DualPair
+PASS KyOrchard.Triples.orchard_tail_bridge
 PASS Orchard.Threshold
-PASS Orchard.Certificate
+PASS KyOrchard.RealAdapters
+PASS KyOrchard.Triples.orchard_grid
+PASS KyOrchard.CyclicPoints
+PASS Orchard.CubicParam
+PASS KyOrchard.Triples.orchard_smooth
+PASS KyOrchard.DualWalls
+PASS KyOrchard.Budget
+PASS KyOrchard.CycleCount
+PASS Orchard.Algebraic
 PASS Orchard.Seven
 PASS Orchard.Sharp
-PASS Orchard.Examples
+PASS Orchard.Sylvester
+PASS KyOrchard.CubicLine
+PASS KyOrchard.RealRows
+PASS KyOrchard.DualEuler
+PASS KyOrchard.Degrees
+PASS KyOrchard.ClosedCoset
+PASS KyOrchard.Lower
+PASS Orchard.Certificate
 PASS Orchard.Ordinary
+PASS KyOrchard.ProjectiveCubic
+PASS KyOrchard.SmoothRows
+PASS KyOrchard.Polar
+PASS KyOrchard.DualSides
+PASS KyOrchard.Cuts
+PASS KyOrchard.CosetDeletion
+PASS KyOrchard.CubicStar
 PASS Orchard.Regular
+PASS KyOrchard.StripSystem
+PASS KyOrchard.DualFacets
+PASS KyOrchard.ConicFactors
+PASS KyOrchard.Sweep
+PASS KyOrchard.CubicGrid
+PASS KyOrchard.SmoothCount
+PASS KyOrchard.CubicRegular
+PASS Orchard.Examples
+PASS KyOrchard.StripPaths
 PASS Orchard.Geometry
+PASS KyOrchard.Melchior
+PASS KyOrchard.SweepOrder
+PASS KyOrchard.SweepReverse
+PASS KyOrchard.CubicFinite
+PASS KyOrchard.SmoothTranslation
+PASS KyOrchard.CubicLimits
+PASS KyOrchard.ConicSections
+PASS KyOrchard.StripRun
 PASS Orchard.Structure
+PASS KyOrchard.DualSweep
+PASS KyOrchard.RestoreLines
+PASS KyOrchard.SmoothCoset
+PASS KyOrchard.SpectrumClosure
+PASS KyOrchard.CubicDensity
+PASS KyOrchard.ConicBound
+PASS KyOrchard.DualFlip
+PASS KyOrchard.StripGrid
 PASS Orchard.Polar
-PASS Orchard.Discriminant
+PASS KyOrchard.RestorePairs
+PASS KyOrchard.SmoothOutside
+PASS KyOrchard.CubicMedial
+PASS KyOrchard.DualFace
+PASS KyOrchard.StripFactors
+PASS KyOrchard.StripHexagon
+PASS KyOrchard.StripInterpolation
 PASS Orchard.Transport
+PASS Orchard.Discriminant
+PASS KyOrchard.DualCorners
+PASS KyOrchard.SmoothUpper
+PASS KyOrchard.DualRow
+PASS KyOrchard.ConicCover
 PASS Orchard.Consequences
+PASS KyOrchard.StripPropagation
 PASS Orchard.Frame
 PASS Orchard.Tangents
-PASS Orchard.Classification
+PASS KyOrchard.DualErrors
+PASS KyOrchard.DualVertex
+PASS KyOrchard.GroupModel
+PASS KyOrchard.SmallDefect
+PASS KyOrchard.SpectrumArc
+PASS KyOrchard.SweepGate
+PASS KyOrchard.SweepNames
+PASS KyOrchard.StripSeeds
 PASS Orchard.Interpolation
+PASS Orchard.Classification
+PASS KyOrchard.DualAntipode
+PASS KyOrchard.DualLayers
+PASS KyOrchard.RestoreTangents
+PASS KyOrchard.StarGroup
+PASS KyOrchard.GroupBudget
+PASS KyOrchard.SmallTranslation
+PASS KyOrchard.SpectrumFourier
 PASS Orchard.Odd
+PASS KyOrchard.GateLoad
 PASS Orchard.Chasles
+PASS KyOrchard.SweepMirror
 PASS Orchard.Conic
 PASS Orchard.Polygon
+PASS KyOrchard.DualMass
+PASS KyOrchard.Twice
+PASS KyOrchard.Flex
+PASS KyOrchard.SmallHoles
+PASS KyOrchard.SpectrumRows
+PASS KyOrchard.GateAntipode
 PASS Orchard.SmoothFlex
-PASS Orchard.Components
+PASS KyOrchard.SpectrumEstimate
 PASS Orchard.Hexagon
-PASS Orchard.SingularFlex
+PASS KyOrchard.OpeningChart
+PASS Orchard.Components
 PASS Orchard.Torsion
 PASS Orchard.Wheel
-PASS Orchard.Normal
-PASS Orchard.PolygonFacts
+PASS KyOrchard.DualFrontier
+PASS KyOrchard.SmallCoset
+PASS KyOrchard.SpectrumHull
+PASS Orchard.SingularFlex
 PASS Orchard.Rotation
-PASS Orchard.Corollary
-PASS Orchard.Even
+PASS Orchard.PolygonFacts
+PASS KyOrchard.DualFlags
+PASS KyOrchard.DualWheel
+PASS KyOrchard.SmallUpper
+PASS KyOrchard.SpectrumBudget
 PASS Orchard.Strip
 PASS Orchard.Sweep
-PASS Orchard.WSPoints
-PASS Orchard.Run
-PASS Orchard.WSChords
+PASS Orchard.Corollary
+PASS KyOrchard.DualEntering
+PASS Orchard.Even
+PASS KyOrchard.QuarterCoset
+PASS KyOrchard.Restore
+PASS KyOrchard.DualSectors
 PASS Orchard.Wedge
-PASS Orchard.GroupLaw
+PASS Orchard.Run
+PASS KyOrchard.DualGates
+PASS KyOrchard.RestoreTransport
+PASS KyOrchard.QuarterEnergy
+PASS KyOrchard.StarProjection
+PASS KyOrchard.DualSurrounded
 PASS Orchard.Turn
+PASS KyOrchard.DualLoad
+PASS KyOrchard.StarUpper
+PASS KyOrchard.DualInterior
+PASS KyOrchard.QuarterDensity
+PASS Orchard.Normal
+PASS KyOrchard.DualRefined
 PASS Orchard.Crossing
-PASS Orchard.Eliminate
+PASS KyOrchard.CubicUpper
 PASS Orchard.Extremal
+PASS KyOrchard.DualRim
+PASS KyOrchard.DualSquare
+PASS KyOrchard.QuarterUpper
+PASS Orchard.WSPoints
+PASS KyOrchard.GateBill
+PASS KyOrchard.RefinedGate
+PASS Orchard.Match
+PASS KyOrchard.StripCover
 PASS Orchard.Asymptotic
 PASS Orchard.Cosets
-PASS Orchard.Intersection
-PASS Orchard.Match
 PASS Orchard.Small
-PASS Orchard.Extensions
+PASS KyOrchard.DualFlanked
+PASS KyOrchard.SpectrumUpper
 PASS Orchard.Flags
-PASS Orchard.StarCover
-PASS Orchard.ConicCover
+PASS Orchard.WSChords
+PASS KyOrchard.ArrangementRuns
+PASS KyOrchard.DualBeside
+PASS KyOrchard.RestoreReal
 PASS Orchard.Count
-PASS Orchard.Diagonal
-PASS Orchard.AllCubics
+PASS Orchard.GroupLaw
+PASS KyOrchard.CoarseTail
+PASS KyOrchard.StripRows
+PASS KyOrchard.DualBesidePrice
+PASS KyOrchard.RestoreChart
 PASS Orchard.Defects
 PASS Orchard.Ends
-PASS Orchard.Intermediate
+PASS Orchard.Eliminate
+PASS Orchard.Extensions
+PASS KyOrchard.MixedOff
+PASS KyOrchard.RunPartition
+PASS KyOrchard.OneSided
+PASS KyOrchard.DualTouch
+PASS KyOrchard.StripExteriorRows
+PASS KyOrchard.RestoreUpper
+PASS Orchard.Intersection
+PASS KyOrchard.CreditPartition
+PASS Orchard.Diagonal
+PASS KyOrchard.DirectionTests
+PASS KyOrchard.SweepQuarter
+PASS KyOrchard.SweepRun
+PASS KyOrchard.CleanTail
+PASS Orchard.StarCover
+PASS KyOrchard.RefinedRow
+PASS Orchard.AllCubics
+PASS KyOrchard.SweepUpper
+PASS KyOrchard.OutsidePrice
+PASS KyOrchard.WholeStrips
+PASS Orchard.ConicCover
+PASS KyOrchard.RefinedRuns
 PASS Orchard.Edits
-PASS Orchard.LocalCover
+PASS KyOrchard.Threshold
 PASS Orchard.Nearby
+PASS KyOrchard.MixedPrice
+PASS KyOrchard.Population
+PASS Orchard.Intermediate
+PASS KyOrchard.WholePrice
+PASS KyOrchard.CreditRuns
+PASS KyOrchard.CleanUpper
+PASS Orchard.LocalCover
+PASS KyOrchard.BrokenCenter
+PASS KyOrchard.RichSpan
+PASS KyOrchard.NextGate
 PASS Orchard.Budget
 PASS Orchard.Pack
+PASS KyOrchard.RefinedUpper
+PASS KyOrchard.TurnObstruction
 PASS Orchard.Boundary
+PASS KyOrchard.DefectHoles
+PASS KyOrchard.OpenNeighbors
 PASS Orchard.LeanCover
+PASS KyOrchard.CrossLedger
+PASS KyOrchard.DegreePrice
+PASS KyOrchard.TerminalTest
 PASS Orchard.Isolated
+PASS KyOrchard.OpeningRuns
 PASS Orchard.Packed
+PASS KyOrchard.NextRuns
+PASS KyOrchard.ShortCredit
+PASS KyOrchard.WheelUpper
 PASS Orchard.Pruning
 PASS Orchard.Sparse
+PASS KyOrchard.FrozenLines
+PASS KyOrchard.GuardUpper
 PASS Orchard.Concentration
 PASS Orchard.Horizon
+PASS KyOrchard.FrozenRuns
 PASS Orchard.Twenty
+PASS KyOrchard.WholeUpper
 PASS Orchard.Charge
-PASS Orchard.Gaps
 PASS Orchard.Opposite
+PASS KyOrchard.FollowingGate
+PASS KyOrchard.GuardedCredit
 PASS Orchard.Rim
-PASS Orchard.Wiring
+PASS Orchard.Gaps
+PASS KyOrchard.DualPending
+PASS KyOrchard.FrozenBanks
 PASS Orchard.Gates
-PASS Orchard.Sector
 PASS Orchard.Square
-PASS Orchard.Axes
+PASS Orchard.Wiring
+PASS KyOrchard.PendingUpper
+PASS KyOrchard.SideRefund
 PASS Orchard.Edges
-PASS Orchard.SearchPath
-PASS Orchard.Arcs
-PASS Orchard.Flanks
-PASS Orchard.Matching
+PASS Orchard.Sector
+PASS KyOrchard.SideCredit
 PASS Orchard.Neighbours
-PASS Orchard.Degrees
+PASS Orchard.SearchPath
+PASS Orchard.Axes
+PASS KyOrchard.DualJoint
+PASS KyOrchard.QuadRim
+PASS KyOrchard.RegularSectors
+PASS Orchard.Flanks
 PASS Orchard.Prices
+PASS Orchard.Arcs
+PASS Orchard.Matching
+PASS KyOrchard.DualWide
+PASS KyOrchard.DualBank
+PASS KyOrchard.BasePair
+PASS KyOrchard.QuadDiagonal
+PASS KyOrchard.TripleSectors
 PASS Orchard.Blocked
-PASS Orchard.IncidenceTests
-PASS Orchard.ChartPaths
+PASS Orchard.Degrees
+PASS KyOrchard.CrossTips
+PASS KyOrchard.DualBankRate
+PASS KyOrchard.QuadBridge
+PASS KyOrchard.LiveSectors
 PASS Orchard.Front
-PASS Orchard.PackedSums
-PASS Orchard.GapProducts
-PASS Orchard.Prefix
+PASS KyOrchard.CrossInterior
+PASS Orchard.IncidenceTests
+PASS KyOrchard.FollowingRow
+PASS KyOrchard.DoubleOrdinary
+PASS KyOrchard.DualBankSquare
+PASS KyOrchard.QuadConflict
+PASS KyOrchard.SectorWeight
+PASS KyOrchard.CrossTen
 PASS Orchard.Savings
+PASS Orchard.ChartPaths
+PASS Orchard.PackedSums
+PASS KyOrchard.TerminalOpening
+PASS KyOrchard.RegularRim
+PASS KyOrchard.DualBankWeight
+PASS KyOrchard.TripleCredit
+PASS KyOrchard.StripStep
 PASS Orchard.ConicRuns
-PASS Orchard.GapCheck
+PASS KyOrchard.QuadFees
+PASS Orchard.Prefix
 PASS Orchard.Joint
+PASS KyOrchard.FollowingRuns
+PASS Orchard.GapProducts
+PASS KyOrchard.RegularConflict
+PASS KyOrchard.StripRays
+PASS KyOrchard.SideUpper
+PASS KyOrchard.DualBankJoint
+PASS KyOrchard.QuadCredit
 PASS Orchard.Single
-PASS Orchard.Pivot
 PASS Orchard.Refine
+PASS Orchard.GapCheck
+PASS KyOrchard.StripGap
+PASS KyOrchard.HotCredit
+PASS KyOrchard.RowUpper
+PASS Orchard.Pivot
+PASS Research.Cover1776
+PASS KyOrchard.StripExtent
 PASS Orchard.TableCheck
-PASS Orchard.Complete
+PASS KyOrchard.RegularCredit
+PASS KyOrchard.QuadUpper
+PASS KyOrchard.StripTotal
 PASS Orchard.Packet
-PASS Orchard.Range
+PASS KyOrchard.DualMissing
+PASS KyOrchard.CrossWidth
 PASS Orchard.Realize
 PASS Orchard.Tables00
 PASS Orchard.Tables01
@@ -281,18 +802,43 @@ PASS Orchard.Tables04
 PASS Orchard.Tables05
 PASS Orchard.Tables06
 PASS Orchard.Tables07
-PASS Orchard.Tables08
-PASS Orchard.Tables09
 PASS Orchard.Tables10
+PASS Orchard.Tables09
+PASS Orchard.Tables08
 PASS Orchard.Tables11
-PASS Orchard.Tables12
-PASS Orchard.Tables13
-PASS Orchard.Tables14
 PASS Orchard.Tables15
+PASS KyOrchard.DualRimRate
+PASS KyOrchard.ClipAccount
+PASS KyOrchard.CrossHeight
+PASS Orchard.Tables14
+PASS KyOrchard.DualRimSquare
+PASS KyOrchard.ClipLocal
+PASS KyOrchard.DualRimWeight
+PASS KyOrchard.ClipWidth
+PASS KyOrchard.DualRimJoint
+PASS Orchard.Tables13
+PASS Orchard.Tables12
+PASS KyOrchard.RimUpper
 PASS Orchard.Catalogue
+PASS KyOrchard.CrossCap
+PASS KyOrchard.ClipTrim
+PASS KyOrchard.MixedSmooth
 PASS Orchard.TwentyReduction
+PASS KyOrchard.ClipCentered
+PASS KyOrchard.ArcRangeParity
+PASS KyOrchard.ClipEndpoints
+PASS KyOrchard.CrossCut
+PASS KyOrchard.CrossTerms
+PASS KyOrchard.CrossPopulation
+PASS KyOrchard.CrossChecks
+PASS KyOrchard.CrossNet
+PASS KyOrchard.CrossBill
+PASS KyOrchard.ReverseUpper
+PASS Orchard.Port875
+PASS Orchard.Complete
+PASS Orchard.Range
 PASS Orchard
-PASS all 135 modules
+PASS all 403 modules
 
 Statement.lean
 twenty_upper_expanded (P : Finset (ℝ × ℝ)) (h : #P = 20) :
@@ -309,9 +855,9 @@ sixteen_maximum_expanded :
     37
 'nineteen_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'sixteen_maximum_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-orchard_expanded (P : Finset (ℝ × ℝ)) (h : 1799 ≤ #P) :
+orchard_expanded (P : Finset (ℝ × ℝ)) (h : 875 ≤ #P) :
   #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) ≤ ⌊↑(#P) * (↑(#P) - 3) / 6⌋₊ + 1
-orchard_sharp_expanded (n : ℕ) (h : 1799 ≤ n) :
+orchard_sharp_expanded (n : ℕ) (h : 875 ≤ n) :
   IsGreatest {t | ∃ P, #P = n ∧ #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) = t}
     (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
 'orchard_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -460,6 +1006,35 @@ Audit.lean
 'Orchard.smooth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.least_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.possible_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.Violates.rim_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.line37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.population101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.quote875_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.reverse_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.upper_from_986' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.upper_from_875' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.maximum_from_875' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.lines_of_size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.triples_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.attainable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.strip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.boundary' does not depend on any axioms
+'Orchard.Port875.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Competitive.joint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.refined_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.competitive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.external_cover_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.ReverseTest.allowance' does not depend on any axioms
+'Orchard.Cover1776.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.orchard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.orchard_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -526,7 +1101,7 @@ Orchard.extremal_near {P : Finset Point} (groups : CubicLaw) {b : ℕ} (ha' : Al
   (hn : 10 * (b + 1) + 51 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
 Orchard.Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P) (hs : CoverBudget P k) (hk : 29 ≤ k)
   (hn : (9 * k + 18) * k ≤ P.card) : CosetModel P ∧ N P 3 = orchardNumber P.card
-Orchard.competitive_exact {P : Finset Point} (hn : n₀ ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) :
+Orchard.competitive_exact {P : Finset Point} (hn : rigidityThreshold ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) :
   CosetModel P ∧ N P 3 = orchardNumber P.card
 Orchard.Sweep.isolated_limit {P : Finset Point} (W : Sweep P) (hn : 4 ≤ P.card) :
   W.isolated.card ≤ 2 * W.openCorners.card
@@ -779,9 +1354,9 @@ Orchard.coset_extension {P A : Finset Point} (ha : A ⊆ P) (hm : CosetModel A) 
   N P 3 ≤ orchardNumber P.card
 Orchard.smooth_bound {P : Finset Point} {F : CubicForm} (hF : F.irred) (hP : regularPart P F = P) (hn : 24 ≤ P.card) :
   N P 3 ≤ orchardNumber P.card
-Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 1799
+Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 875
 Orchard.possible_exception {P : Finset Point} (hn : 20 ≤ P.card) (ht : orchardNumber P.card < N P 3) :
-  P.card ≤ 1798 ∧
+  P.card ≤ 874 ∧
     (∀ (F : CubicForm), onCubic P F ≠ P) ∧
       (∀ (F : CubicForm), F.irred → P.card < 10 * (P \ onCubic P F).card + 32) ∧
         (∀ (F : CubicForm), ¬F.irred → P.card < 7 * (P \ onCubic P F).card + 16) ∧
@@ -791,13 +1366,87 @@ Orchard.possible_exception {P : Finset Point} (hn : 20 ≤ P.card) (ht : orchard
                 have d := (X \ P).card;
                 have e := (P \ X).card;
                 (d + 2 * e) * P.card < d * d + 12 * d + 7 * d * e + 4 * e * e + 36 * e
+KyOrchard.Violates.rim_charge {S : Finset KyOrchard.Point} (hv : KyOrchard.Violates S) (hn : 12 ≤ S.card) :
+  ∃ c,
+    c.Witnessed ∧
+      KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 288 +
+                90 * ↑(KyOrchard.RealRows.highPoints S).card +
+              22 * ↑(KyOrchard.richCost S) +
+            3 * ↑(KyOrchard.Dual.wideBank S).card +
+          8 * ↑(KyOrchard.Dual.multiple S).card ≤
+        90 * ↑(KyOrchard.defects S)
+KyOrchard.RealRows.ArrangementRuns.line37 {S : Finset KyOrchard.Point} (c : KyOrchard.RealRows.ArrangementRuns S)
+  (hv : KyOrchard.Violates S) (hn : 875 ≤ S.card) (hu : S.card < 986)
+  (hb :
+    KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 + 22 * ↑(KyOrchard.richCost S) ≤
+      90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card)) :
+  KyOrchard.maxLine S ≤ 37
+KyOrchard.RealRows.ArrangementRuns.population101 {S : Finset KyOrchard.Point} {F : KyOrchardPlane.Form ℝ}
+  (c : KyOrchard.RealRows.ArrangementRuns S) (hv : KyOrchard.Violates S) (hn : 815 ≤ S.card)
+  (hl : KyOrchard.maxLine S ≤ 37)
+  (hb :
+    KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 ≤
+      90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card))
+  (hf : F.full) (hg : F.noLine) : (KyOrchard.RealRows.zeroSet S F).card ≤ 101
+KyOrchard.RealRows.quote875_checks : KyOrchard.RealRows.quote875.Checks
+KyOrchard.RealRows.ArrangementRuns.reverse_price {S : Finset KyOrchard.Point} {a : KyOrchard.RealRows.Quote}
+  (c : KyOrchard.RealRows.ArrangementRuns S) (hs : KyOrchard.Dual.Spans S) (hn : 2 ≤ S.card) (hw : c.Witnessed)
+  (ha : a.Checks) (hl : KyOrchard.maxLine S ≤ a.sides)
+  (hb : ∀ (F : KyOrchardPlane.Form ℝ), F.full → F.noLine → (KyOrchard.RealRows.smoothSet S F).card ≤ a.population) :
+  8 * ((↑S.card - ↑(KyOrchard.RealRows.highPoints S).card) * ((↑S.card - 1) * ↑a.price)) +
+      (↑a.allowance - 8 * (↑a.price + ↑a.cap)) * (2 * ↑(KyOrchard.defects S)) ≤
+    ↑a.allowance * KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge
+KyOrchard.upper_from_986 (n : ℕ) (hn : 986 ≤ n) : KyOrchard.Upper n
+KyOrchard.reverse_gap {n H D J : ℤ} (hn : 875 ≤ n) (hh : 0 ≤ H) (hh' : H ≤ n) (hd : D ≤ n - 4)
+  (hj : J + 288 + 90 * H ≤ 90 * D) (hp : 8 * ((n - H) * ((n - 1) * 16)) + 1061 * (2 * D) ≤ 1277 * J) : False
+KyOrchard.upper_from_875 (n : ℕ) (hn : 875 ≤ n) : KyOrchard.Upper n
+KyOrchard.maximum_from_875 (n : ℕ) (hn : 875 ≤ n) : KyOrchard.Maximum n
+Orchard.Port875.line_eq {a b : Point} (h : a ≠ b) : KyOrchard.line a b = Port875.carrier (joinPair (a, b))
+Orchard.Port875.lines_of_size_eq (P : Finset Point) (k : ℕ) :
+  KyOrchard.linesOfSize P k = Finset.image Port875.carrier (rich P k)
+Orchard.Port875.count_eq (P : Finset Point) (k : ℕ) : (KyOrchard.linesOfSize P k).card = N P k
+Orchard.Port875.triples_eq (P : Finset Point) : KyOrchard.triples P = N P 3
+Orchard.Port875.formula_eq {n : ℕ} (hn : 3 ≤ n) : KyOrchard.formula n = orchardNumber n
+Orchard.Port875.attainable_eq (n : ℕ) : KyOrchard.attainable n = {t | ∃ P, P.card = n ∧ N P 3 = t}
+Orchard.Port875.strip_bounds {P : Finset Point} (hn : 875 ≤ P.card) (hu : P.card < 986)
+  (ht : orchardNumber P.card < N P 3) :
+  ∃ H D J,
+    0 ≤ H ∧
+      0 ≤ J ∧ D ≤ ↑P.card - 4 ∧ J + 288 + 90 * H ≤ 90 * D ∧ 128 * (↑P.card - H) * (↑P.card - 1) + 2122 * D ≤ 1277 * J
+Orchard.Port875.margin {n H D J : ℤ} (hn : 875 ≤ n) (hj : 0 ≤ J) (hd : D ≤ n - 4) (hb : J + 288 + 90 * H ≤ 90 * D) :
+  1277 * J + 8 + 3058 * H + 88 * (n - 875) ≤ 128 * (n - H) * (n - 1) + 2122 * D
+Orchard.Port875.boundary : 128 * 875 * 874 + 2122 * 871 = 1277 * (90 * 871 - 288) + 8
+Orchard.Port875.upper (P : Finset Point) (hn : 875 ≤ P.card) : N P 3 ≤ orchardNumber P.card
+Orchard.Port875.maximum (n : ℕ) (hn : 875 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
+Orchard.Competitive.joint_price {P : Finset Point} (h : Competitive P) (hn : 4 ≤ P.card) (a : ℕ) :
+  ∃ T,
+    (∀ (p : Point), ∀ F ∈ T p, ZeroAt F p) ∧
+      6 * ∑ p ∈ P, billAt T P (a + 9) p + (8 * a + 102) * slack P + (54 * a + 486) ≤ (82 * a + 813) * P.card
+Orchard.Cover1776.refined_concentration {P : Finset Point} (h : Competitive P) (hn : 1776 ≤ P.card) : AlmostCubic P 137
+Orchard.Cover1776.exact_maximum (n : ℕ) (hn : 1776 ≤ n) :
+  IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
+Orchard.Cover1776.competitive_exact {P : Finset Point} (hn : 1776 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) :
+  CosetModel P ∧ N P 3 = orchardNumber P.card
+Orchard.Cover1776.fifteen {P : Finset Point} (h : Competitive P) : ∃ R, R.card ≤ 15 ∧ ∀ q ∈ P, ∃ F ∈ R, ZeroAt F q
+Orchard.Cover1776.sixteen {P : Finset Point} (h : Competitive P) :
+  ∃ p ∈ P, ∃ R, R.card ≤ 16 ∧ (∀ F ∈ R, ZeroAt F p) ∧ ∀ q ∈ P, ∃ F ∈ R, ZeroAt F q
+Orchard.Cover1776.external_cover_test {P : Finset Point} {T : Point → Finset CubicForm} (hn : 12 ≤ P.card)
+  (ht : ∀ (p : Point), ∀ F ∈ T p, ZeroAt F p) (hw : ∑ p ∈ P, billAt T P 8 p + 648 ≤ 90 * P.card) :
+  ∃ p ∈ P, ∃ R, (R.card ≤ if P.card < 648 then 11 else 12) ∧ (∀ F ∈ R, ZeroAt F p) ∧ ∀ q ∈ P, ∃ F ∈ R, ZeroAt F q
+Orchard.Cover1776.ReverseTest.allowance :
+  (∀ (m : Fin 38), 5 ≤ ↑m → 54 * ↑m ≤ 1277 + (2 * ↑m - 8) * Cover1776.ReverseTest.score ↑m) ∧
+    (∀ (m : Fin 49),
+        5 ≤ ↑m → 32 * ↑m + Cover1776.ReverseTest.reverseSum ↑m ≤ 1277 + (2 * ↑m - 8) * Cover1776.ReverseTest.score ↑m) ∧
+      32 * 47 + Cover1776.ReverseTest.reverseSum 47 = 1277 + (2 * 47 - 8) * Cover1776.ReverseTest.score 47
+Orchard.Cover1776.reverse_gap {n H D J : ℤ} (hn : 875 ≤ n) (hh : 0 ≤ H) (hj : 0 ≤ J) (hd : D ≤ n - 4)
+  (hb : J + 288 + 90 * H ≤ 90 * D) (hr : 128 * (n - H) * (n - 1) + 2122 * D ≤ 1277 * J) : False
 Orchard.orchard : OrchardFrom n₀
-Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 1799 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_exact (n : ℕ) (hn : 1799 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
-Orchard.orchard_real (P : Finset Point) (hn : 1799 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_max (n : ℕ) (hn : 1799 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
-Orchard.extremal_coset {P : Finset Point} (hn : 1799 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
-Orchard.extremal_iff {P : Finset Point} (hn : 1799 ≤ P.card) :
+Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 875 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_exact (n : ℕ) (hn : 875 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
+Orchard.orchard_real (P : Finset Point) (hn : 875 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_max (n : ℕ) (hn : 875 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
+Orchard.extremal_coset {P : Finset Point} (hn : 1776 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
+Orchard.extremal_iff {P : Finset Point} (hn : 1776 ≤ P.card) :
   N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card
 Orchard.Param.shift_nine : ∃ P C, C.labels = {1, 4, 7} ∧ P.card = 3 ∧ N P 2 = 3 ∧ N P 3 = 0
 Orchard.Param.shift_twelve : ∃ P C, C.labels = {1, 4, 7, 10} ∧ P.card = 4 ∧ N P 2 = 3 ∧ N P 3 = 1
@@ -937,10 +1586,12 @@ fun n m => IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} m
 def Orchard.coarseThreshold : ℕ :=
 2 ^ 134
 def Orchard.n₀ : ℕ :=
-1799
-1799
+875
+def Orchard.rigidityThreshold : ℕ :=
+1776
+875
 
-PASS all 164 axiom checks
+PASS all 193 axiom checks
 
 SHA-256 of checked source and build inputs
 7e79bd7ee5b93959db177a77dd63ab939af250dd0bdffe7045e653a1df2ae56c Orchard.lean
@@ -959,7 +1610,7 @@ aece8d85063650676bcbb51caff9f60bdc9f9ae954488ceee876d3f6322251ff Orchard/ChartPa
 d9d9ba34ddc45fc4916032a26ac747e74693634c100f5b9c7d630b13f14d49be Orchard/Chasles.lean
 9a0827f44de70f772596377e7a643055e4e87fe30aa2e1da1b44561c01b2e9eb Orchard/Chords.lean
 aab82bae2f450438555bdfa3b0d23c46bfc7c9c43eac0a41d8a17670137c4604 Orchard/Classification.lean
-9e8a0588326f5ee6dadde84cb04bc091617032e2a5c51765c50dadedda79d3dc Orchard/Complete.lean
+0474a65b6201f00a4dbd03872e76771f4d0867d09d731e30132d326ea91eba86 Orchard/Complete.lean
 bd7b979009fd0fa2afa2978429ea32ea82b1e2a8650a0e1c128698ea9644447f Orchard/Components.lean
 49f6992a626d1aec9a07c1367675a40629f47d2074f77876b2852345f9a3666d Orchard/Concentration.lean
 1edc5656036182080608828232f5c9cd40355dc94cb3f3d21db952650b25db3b Orchard/Conic.lean
@@ -1022,10 +1673,11 @@ e3540e2ff9c334460c5fb163b47afa65cfaa8dae928fedd0a2393923a3925fcf Orchard/Packet.
 3e2f6a3241b410ac387da0870dd988b50e40426be11e13e5593ce3e21adf17c7 Orchard/Polar.lean
 a2fb4eab54ede0c9de24918ebb838c70088ca70df8b51530ff51f323e5e86884 Orchard/Polygon.lean
 de168132d928e1738b4a2d844bd14f1c43994a7ee404e895d63e64626965d1c6 Orchard/PolygonFacts.lean
+907cebd965e6a39eae7da4825c597397023700711a54b556a655966457f5b529 Orchard/Port875.lean
 08b811d0b22e6e0c38613248ea048df465b9bcc0425a34e9ea0c0dcd3a6d8cf0 Orchard/Prefix.lean
 2659e7e228ddee2d9690e4612e2d653884e2c093bd9b75ceb9375328222abfd1 Orchard/Prices.lean
 0c98af6ad4113d604ba71cffac1cf2c6e43e3d6c9c93646f583ebd844c66dc56 Orchard/Pruning.lean
-db10ea5b98005c8f0a4217f4073e872eeb7189447e778c523dae8dcc9a549a2d Orchard/Range.lean
+04b97212a4e301f294515c873c2cea7da959460b982cba69d48eaeeff16ed0f0 Orchard/Range.lean
 7600d85343f4c2583c5e389c86061166269f90bd3b561a81d431f248ac4d0076 Orchard/Realize.lean
 b5672a5e9879d61501967a46af9231818c7994c52ac82ecf9dfa820032c286db Orchard/Refine.lean
 7a9a22fc7f71c1296dbd566d4496be6a1d28e92919d4478c8c3d2716b9de48ba Orchard/Regular.lean
@@ -1078,14 +1730,285 @@ f9f77638d68b3e344eca9e3673b9c2fa4567b269ac9ac41af7f8238bf67299b1 Orchard/Wheel.l
 8721c98d90343b8cf58a5f67372af8eda5f645f137652488707b95a882937c61 Orchard/Wiring.lean
 f72d854b1883e7d63e67bfd128ad4434e69530b0b2112a4610edef93a9891ef9 Orchard/WSChords.lean
 52e97b7aee430bbfbb4ead8f765bef89894beefb95ed0b17efebf120d6801abf Orchard/WSPoints.lean
-5cc61aa25f19e4e3553259faa35d8290c0edd372e9d23028158c2ae7ce997fcf Statement.lean
-37417ae120470ccb18ee00619554a98d92364b2e39c934b410ed361efdf0b956 Audit.lean
-4edb24d6429096e35ea7e2e20594c4825f0917f8c6bbe9d4e8305e317c613d94 lakefile.toml
+4ece8a3001515683be0b5aa16e80387471ae7c05f430571daf857b821a0a79e2 Research/Cover1776.lean
+607794a9555e06b956448a33450edc018d023c065c369f4c8067c158de4d9aef .lake/port875/KyOrchard/ArcRangeParity.lean
+faaba1e1c2d1c1f6d25f34039096944f09109eafbb3036323216d57a97c164fa .lake/port875/KyOrchard/ArrangementRuns.lean
+e8d887c258469683c82f7225770cf91daf00933db7fdaddb2998940bda4b7aa3 .lake/port875/KyOrchard/BasePair.lean
+b21c3752264122d4080b1bc8587c88e85a23e88d93d422269347997e9271317e .lake/port875/KyOrchard/Basic.lean
+8fcdbb5423faee809cab59589851ee92ad4e163b07d53f99f508da8b75409100 .lake/port875/KyOrchard/BrokenCenter.lean
+ac091678b75184e58a5320b695ef702f2ba891347309372a5d809e8454f4732e .lake/port875/KyOrchard/Budget.lean
+4a4a7b12088a83a35ba29239b58863c0467a183e0a07dd8b61d1ae0d3f0564ad .lake/port875/KyOrchard/Chart.lean
+2cb51645a3a51add84a433a9d6af4b7353ee66dae12526b5f1edca9c235fa8ee .lake/port875/KyOrchard/Chord.lean
+9039568ee92839c48242e2623b1fcc6fbfe4c59cb14f518f519007a9b4feeef6 .lake/port875/KyOrchard/CleanTail.lean
+c39e62d17fb1fe5471e7860ce575ad858588de63850e797bb0f08a1eedf4690f .lake/port875/KyOrchard/CleanUpper.lean
+37b4d4a02caa06ef2706fefb150249400bfcd4b09811648f030c60ebd263f1a8 .lake/port875/KyOrchard/ClipAccount.lean
+6c8b93337ba0197b1bf9c394c3c4a09fcb9563d20aac093cdcefdcee1dc83c33 .lake/port875/KyOrchard/ClipCentered.lean
+5e0c4490f94f31a3e4024d68456eea2a1342e347607d97d5384b8c3dd44de08a .lake/port875/KyOrchard/ClipEndpoints.lean
+138ef8f96cf57896f7f143569069678ed3b48eb910189a72a03209dac7ed0e3e .lake/port875/KyOrchard/ClipLocal.lean
+e8d7bd770e456c8eba6792023f971f30b53c705f96c78a84bc6be00065e5da2e .lake/port875/KyOrchard/ClipTrim.lean
+5ceb21b3b3fed1fa49d48eff58a22932b7d4a5804500dd489b0ba65fc86105f9 .lake/port875/KyOrchard/ClipWidth.lean
+50fa64d928efa950da5b8aa48a2ef57a42e809614060397c41e5fa05aa935962 .lake/port875/KyOrchard/ClosedCoset.lean
+89855368d88f36e4e3373dc912df766727f6d345f070afdce521f6765149894f .lake/port875/KyOrchard/CoarseTail.lean
+585ec76730c005e9f1e93347614acd9a899e2815d4e671a2d1e6d46c9c7f04a7 .lake/port875/KyOrchard/ConicBound.lean
+f3c7ea981035b36a0270bb0a735f67b438f2110213be26c4bf0103ffb9cef684 .lake/port875/KyOrchard/ConicCover.lean
+867e2c840434fd5a7c2619bb446d2ccf5ca8ea743d0f8e4f2068455336c0af17 .lake/port875/KyOrchard/ConicFactors.lean
+72a05852c8714a6861565aca50860e2402b7c2f7a345fd42d87fb18aa19d1096 .lake/port875/KyOrchard/ConicSections.lean
+fdcfb1ae94551fa02e8532df9379b273c2901131e6465b4aba2a62f0b94f5e4e .lake/port875/KyOrchard/CosetDeletion.lean
+4d773c2cf65591162efb613bec4c9a06f747557931a14f20b8e5cba0f1d67ed6 .lake/port875/KyOrchard/CreditPartition.lean
+36a6e55feba8255d4cf4a6b37d402886afc9de11acb972950d97dbfe9bbe0511 .lake/port875/KyOrchard/CreditRuns.lean
+6001cf33ec1bbf0cf2326c1955ea91527fdaba4af91a5ed72aa9ba01d0c60627 .lake/port875/KyOrchard/CrossBill.lean
+7be58dfc9a0eba72f9720598cd8057df2a7cb8dbad1e668df348563b1f9cbf0c .lake/port875/KyOrchard/CrossCap.lean
+eca65ec436c43433c899ffb8c219c050befd34e53f743d001c88f7125e35f66f .lake/port875/KyOrchard/CrossChecks.lean
+341984b3b7664409889bc7346198a9e602078e5d4303fd70554044f170af7426 .lake/port875/KyOrchard/CrossCut.lean
+e09d511791decd97035f66ecc713ac67222b08abbae48dc92bb1e2625a14bbd5 .lake/port875/KyOrchard/CrossHeight.lean
+7f12d30db55b22f317116a4a0a2df3b91ea6a7d1b7e5201e54b00ec4f36fc117 .lake/port875/KyOrchard/CrossInterior.lean
+c6c9685b993f78308e05515c14be853adccae1266dc58c4988840dadac02ae60 .lake/port875/KyOrchard/CrossLedger.lean
+d39009b86850163178445ff313072a63271b678517fb8cd59043a493ab50d2fd .lake/port875/KyOrchard/CrossNet.lean
+f4550b44014b006394da2defd2771222d02ee450566cc2accd5bc2da8b6250f4 .lake/port875/KyOrchard/CrossPopulation.lean
+0070d348dcbbd822e6b28a10e25daa3e534ac5e5f203ccdb1616685d1c4245c5 .lake/port875/KyOrchard/CrossTen.lean
+6f4a9477e46e7737b504c1233b522f6aeebba0dd016679ffcb8dd48bbe784358 .lake/port875/KyOrchard/CrossTerms.lean
+ad6ca36a8c041436775567751ec5678268c402b8a13405fb4315e0ca64832409 .lake/port875/KyOrchard/CrossTips.lean
+ae0ddabf0d9e5819cf7252441bcdab274faa91e733c649ba0cb775bcc4237c24 .lake/port875/KyOrchard/CrossWidth.lean
+e4ea1a29aac85fafb5d7f300c3feef49f822ab549952d7890728851c1b3c722b .lake/port875/KyOrchard/CubicDensity.lean
+e7c3dcec9dfd4b913d946ce7f981fd03408053c4f7d1bbc0627d167104f5bcba .lake/port875/KyOrchard/CubicFinite.lean
+885ea931f5aae75e0c4b97127ea11b93aacf1163d475adb48b3afd3a93868698 .lake/port875/KyOrchard/CubicGrid.lean
+00569e7f30947713c8b2b679f430b65ae9f5cce7f3be88472f84c76ff69704a6 .lake/port875/KyOrchard/CubicLimits.lean
+4cdb0b80589c58b2fcd2b2c0d5a9f12e1643dcd0f6fca067555678068337f48a .lake/port875/KyOrchard/CubicLine.lean
+f711f48f159de3ff3416abea44dca4eed9f1005225876dec53878ba045bb1865 .lake/port875/KyOrchard/CubicMedial.lean
+9af199213bb683ccbe52f62acd635af4a030c1f7d0f8b4090a602e27e5e5fab3 .lake/port875/KyOrchard/CubicRegular.lean
+475ac105ddb52d2b0ff88f2830c63afc48c249d286d37cb7d3b3c16606d8a7ed .lake/port875/KyOrchard/CubicStar.lean
+d7a77199d5062267733876f8d53445e81ab0688160d7375922d364d3a3b3dc2e .lake/port875/KyOrchard/CubicUpper.lean
+765c8a74a3d590d195103126f9160a7e7b487e21f5f60d57557b82d4a2bc9d28 .lake/port875/KyOrchard/Cuts.lean
+93732082b93702e4a6b2f16fdf62b0fbd3edafbc11ec919ebc4ddfb167115de9 .lake/port875/KyOrchard/CycleCount.lean
+55da16a82f8268eb069563a82cef69f9771553bc5ddb54649fdaf442fa570cf2 .lake/port875/KyOrchard/CyclicPoints.lean
+13a78d63ad8f88217fb34cabdfc97d901a893dacd3bd8516638d9cf8003cec65 .lake/port875/KyOrchard/DefectHoles.lean
+a8d3974b2bd723edbeed3a34f7163f4002914b07c3a641479251bab101e6683b .lake/port875/KyOrchard/DegreePrice.lean
+48f5c53336c427e08208fd03ec1ff9c093a75d1c48dc844dfc16cf1c5a06a8a9 .lake/port875/KyOrchard/Degrees.lean
+aeebcc6aa06cfff5239befb18696cb0111002c95b62871c17b8f515003dd2d83 .lake/port875/KyOrchard/DirectionTests.lean
+e2c03a5dcfd063d213e39d9685f48ea69244022587a67a98599684489d4d3198 .lake/port875/KyOrchard/DoubleOrdinary.lean
+8b6d00b6e64cc4871969377c125f7bcc9b2aeddedc51b1fab3f195e2e6cf9c5e .lake/port875/KyOrchard/Dual.lean
+2787dfc54e59a4171afb7593e6383f16c196bc65bc8f3d42cddd54522667ec1a .lake/port875/KyOrchard/DualAntipode.lean
+dd823fa0e85d5a54a697c8c44f55e88eebe0f58cb86cf4f9d8dc6debc1f4e4f6 .lake/port875/KyOrchard/DualBank.lean
+0c0c49aacd5bf211a6d79e38b9bb0a4b51dab1c8d66eafba1eca565592551928 .lake/port875/KyOrchard/DualBankJoint.lean
+48c1a3fefc23c9517c5a28cef178b6ca8d9644a7e4bdabba1ffeeb3bf5cdcd4b .lake/port875/KyOrchard/DualBankRate.lean
+68ffa3b7e62354963b54febc3adce24d91415b0c8827bd4697ce37fbc3f55b08 .lake/port875/KyOrchard/DualBankSquare.lean
+cf95cdb5e837b193e1451beea0d52196c5aa0ad2766528d0d2eac39625093b66 .lake/port875/KyOrchard/DualBankWeight.lean
+d1a0f1b79a7e39f8e565de3e20de994053d92cbeff822d03b30c21ebcc177fbc .lake/port875/KyOrchard/DualBeside.lean
+c51295f4a054be754d6d2fe75d71cbdc7bea44c3e92b7a84c280de44db72f4cb .lake/port875/KyOrchard/DualBesidePrice.lean
+f50bdb7ef62b1e222541065ac4e7b7c4d4c6ac144b77b7d4ed1c813c44db0e7c .lake/port875/KyOrchard/DualCorners.lean
+aa90673521fab07b6265907f5fae83cbce66bfccaa45fed113f470b8fd6edaa3 .lake/port875/KyOrchard/DualEntering.lean
+bf23fcf8054b818978a808aa70bcf4061c725112639813e1eb502de4c3a28f12 .lake/port875/KyOrchard/DualErrors.lean
+b3573028b053e280e6d21f9762e8fcb2e01b73a2cd983214b091ac9e44b95e29 .lake/port875/KyOrchard/DualEuler.lean
+b9b5f027dc1542d2d90c4a2462a58d8380ca161b1257ef7d562618d68fca4142 .lake/port875/KyOrchard/DualFace.lean
+afe163166612f62fcea8dcb4a6c62ca9e9c821b06d3e3dfdbd59d7481ae0d077 .lake/port875/KyOrchard/DualFacets.lean
+3f6cbf371bdd433b571c2bc8573b2023fe3662d8188831acb324537a5570ad2e .lake/port875/KyOrchard/DualFlags.lean
+9f1b03fec017725b89805b74d43ce2a08a2809889f26aa3791dc217ae1c16584 .lake/port875/KyOrchard/DualFlanked.lean
+9ced110863b906943d7846ce578961dd75520d495ca153416d24b1b0d011587b .lake/port875/KyOrchard/DualFlip.lean
+c316a61c3a2e8f1527675ae3fc5f3ff88f77a9bbf9e91644c1683fadd67ecfb6 .lake/port875/KyOrchard/DualFrontier.lean
+04d6f6ab2303c7918c268cf0d21fcc7ba5eb207e46752d5fdbaaeca33ae3c990 .lake/port875/KyOrchard/DualGates.lean
+af226146c5f0149a3992a1b285ad4ba2edde162f03193053148b55d399f7eae0 .lake/port875/KyOrchard/DualInterior.lean
+2539a0ea514ec163a0353314d47ca5be7aeef0534a539bfef03b43994d554e0e .lake/port875/KyOrchard/DualJoint.lean
+d3cdd6b84593bf93df7115eb55076b976f13f10ba6da42faa0f1d687d426b32d .lake/port875/KyOrchard/DualLayers.lean
+8477a55ca1cfde3cfad0b6b0cc9ec851d7d65a2003bed0ebfb2dcc318838ba28 .lake/port875/KyOrchard/DualLoad.lean
+1f8ee86dd654dcae6315f67074c17e569858f55866727ab59a3794465b9a491a .lake/port875/KyOrchard/DualMass.lean
+ceea41b9b468da12a3f590e19053e0f562dea48e29520bfcf31cc9ae6c6c1ad4 .lake/port875/KyOrchard/DualMissing.lean
+b2def4f62ebcee4fc09a7b0bc879894200bb33fef7f18ce224f88022ef524617 .lake/port875/KyOrchard/DualPair.lean
+9df890e0c68ba2ed80b09bc902edfa8cec248c3ab4aebf353e7f87633a51d87b .lake/port875/KyOrchard/DualPending.lean
+4976e6a10387a9dfc6cc25e9dbdc2627411c871837400d55ba04c9184f586528 .lake/port875/KyOrchard/DualRefined.lean
+e22efac08a21f3023f143442593ee449edfc5d0b17ccafadaf9ed3fb0f6fab58 .lake/port875/KyOrchard/DualRim.lean
+b564b57d79b65148fb19f6e5812f8edb1ce394d97574afb252e863aa87a1269f .lake/port875/KyOrchard/DualRimJoint.lean
+aac035133131c02b92b9ec25d69e65be46da0d138ca6abfa408856eaf619e8dd .lake/port875/KyOrchard/DualRimRate.lean
+0c037ffa407bf60633fe197a44abe442947641ecbace120aca1087016dacc3d0 .lake/port875/KyOrchard/DualRimSquare.lean
+8e9517f13cd4458c66412d38af4e39200da87f4990887045de1165a283db51ea .lake/port875/KyOrchard/DualRimWeight.lean
+18d95e36227e6fc4ed4c69299734ee3551863f55423f3cc211341032b64152b4 .lake/port875/KyOrchard/DualRow.lean
+b395c00dd4aa3337a3b2e823e9d999811ff4e3af6c3bf5cdb72e6e279ad60682 .lake/port875/KyOrchard/DualSectors.lean
+1e39447d6f59fa06d49ccea662cb584eb06affe40c9d5e214dc13d38781ee753 .lake/port875/KyOrchard/DualSides.lean
+9c769e4ae5f7618ad99870ef0d3b4bd47fa025ec62e0e01b355c43ae56dda5b5 .lake/port875/KyOrchard/DualSplit.lean
+db351adc515e9bcfb8f806ce422f35ecd5579ebf0d1e4a40af3dec4f60a49b08 .lake/port875/KyOrchard/DualSquare.lean
+87150934a363c0046271a79407db79678d6ffb8723ae29f4eb97a5b09e2b2f4f .lake/port875/KyOrchard/DualSurrounded.lean
+442042c155c15a6e4fb7131e902da93b29ec206496e7ae5b7a7d842c3c4e5493 .lake/port875/KyOrchard/DualSweep.lean
+54521a02a474298d730e031946dfa7738cb627b064e34f884b512ddaf9753649 .lake/port875/KyOrchard/DualTouch.lean
+0e56167d53c9d329ef4368ffeab0b6654b1352d2f26bdada51694fa94f6bf9b5 .lake/port875/KyOrchard/DualVertex.lean
+449b801bb41834a87d46fcb4ed889b2035dfd30b0ac38bc502982e1ec495c78f .lake/port875/KyOrchard/DualWalls.lean
+04dfc91111a67cd123ebd8b2b3f95dad5cc62d4d58d9bdf9db7a60fc9b6c5a3d .lake/port875/KyOrchard/DualWheel.lean
+ed477053d5f7b93e0dd0ba7f901fe216dc71f43a0e319e262551dc19d870bc49 .lake/port875/KyOrchard/DualWide.lean
+dee588e5fcd32a6657164d8628f679ecfb40a86c871dedfb6ae19c53a2ade5d6 .lake/port875/KyOrchard/EditFamily.lean
+8b62f72000fe85b6d2e339a293052da8187c4049219e531c3c6c40cdbba5c318 .lake/port875/KyOrchard/EditPair.lean
+aab03befb45ff35f6ab36a70fdb366d84727a7ec7a043af5fbb00c9ccb10dadf .lake/port875/KyOrchard/EditPoints.lean
+187c14fd738feedf95a218679ff7c005ad1585b893b9ccdd41bfb7799cd4616a .lake/port875/KyOrchard/Flex.lean
+a0ce1d329c9edc8918fc8bac3501bacf5b383c101df6f6bde0ac7b42c692ae3c .lake/port875/KyOrchard/FollowingGate.lean
+007cce64b14469ccfeb9c032ece495dfdebedc343aad5c6721f7cf0dd1b9810e .lake/port875/KyOrchard/FollowingRow.lean
+3388aff9af8911248e559adeee8fcc161cd68ccb767f32b8ceec93144e6e5aa9 .lake/port875/KyOrchard/FollowingRuns.lean
+b2ff46bbaf6df6e3d4086ac419d90983610b42b1c011d79c03e9884ab4c3c85f .lake/port875/KyOrchard/FrozenBanks.lean
+09480b847baac55839474851b34d7076364b4cc5a91dcb0bebe98ee2ae88bc48 .lake/port875/KyOrchard/FrozenLines.lean
+940acf070f08ae1b78d434a2a92f0b3c0e51ca35d5ea4063ad892104b17f5188 .lake/port875/KyOrchard/FrozenRuns.lean
+40a80eaf2d460250d1cd556bcfc060f9b9e5829938b6d004629d2be681493534 .lake/port875/KyOrchard/GateAntipode.lean
+b3bf4060001c1dacad47acd39f366c0a5e4e57190ce134d2b1a52fb1bfd82a6f .lake/port875/KyOrchard/GateBill.lean
+246b1c1e05a2bc30d214ad88c3aa4985b93c0ef50a000926db373d06b6758f29 .lake/port875/KyOrchard/GateLoad.lean
+88feb4b752cb7a01f974b84a50450b71174912893c9b52b864dfe5f017def82d .lake/port875/KyOrchard/GroupBudget.lean
+0b12837e615d790abb29c57f61df9671db561ddf4c3dfe39c7e55dd24a5ae39b .lake/port875/KyOrchard/GroupModel.lean
+4db67736a52408d7ed1223f5dc97c7dd5ad5eb201707158176aa69b62bc414a7 .lake/port875/KyOrchard/GuardUpper.lean
+3cfdb660d2b1b18f2bf836a7ad96c825d46e821e6dbb1dcf78af73bd6892424d .lake/port875/KyOrchard/GuardedCredit.lean
+9956e8fd77fb0409772bc5217d38e2315e59d1077cb50207f3179088bff81bd8 .lake/port875/KyOrchard/HotCredit.lean
+a71cadb9ec6c048b4eb71cbe9736e9c9c6bfabb15224245666be0651e2360b8e .lake/port875/KyOrchard/Lines.lean
+6f48b46725d9291740cdaceeeb24be65866655025752169417865a4a8bcad7f0 .lake/port875/KyOrchard/LiveSectors.lean
+218062d4104ee148c6c27a651904dc9bb652d73ce5889716e014873ec140563a .lake/port875/KyOrchard/Lower.lean
+2e6a3b75a6dc0492052fdadcd456e52ec4ef162f9b2d6107821b77865f29216f .lake/port875/KyOrchard/Melchior.lean
+5720b0a6d875d48e0d93699518a927d84549641f25c8fba886f3aaeb4024101b .lake/port875/KyOrchard/MixedOff.lean
+677a62d41dcb99ccb3633fbe1be51b56bd841455d0f94c77157aa6104568460b .lake/port875/KyOrchard/MixedPrice.lean
+0c11d8170797a558bf984364e5a36e74dc6083e9f9d03509688b22b4753e1b5c .lake/port875/KyOrchard/MixedSmooth.lean
+684cefb7e65c7c853e34eacc490ad4176acf1a01e2bbb9080570f5ffe8ac3faa .lake/port875/KyOrchard/NextGate.lean
+0f46fec489f03450fc343f0dd7a95831c932c3736617af0618748ab213ad0185 .lake/port875/KyOrchard/NextRuns.lean
+bfd910c346ee1a7f9682cc0385601ac82708d97cbc48c7b1677a7f83ad8d1e5a .lake/port875/KyOrchard/Nineteen.lean
+50b4b9c2619f49601a4fc4ca50ffb8c0869502680944c5f4a653bdee1c80ecb6 .lake/port875/KyOrchard/NineteenData.lean
+6da89bc3fec51ca21f4124fd6b90d0d0057a4d87be58bacf5964f8217516f16c .lake/port875/KyOrchard/NineteenResult.lean
+736047856b7fd37ce5900a3e864332049a6123f6381361333ebf4ca442a7f3d5 .lake/port875/KyOrchard/OneSided.lean
+1a3d364e1792eee173d7cf9acde6870174b211e5818ae0bcc40a88b7dea1f6dd .lake/port875/KyOrchard/OpenNeighbors.lean
+410af4826548bb72fa5316e6384139fdd473907dd07f38da3d26becea723ad83 .lake/port875/KyOrchard/OpeningChart.lean
+29f11952477c7aa085836806a4542b050b745f81f557cf7abaa98479d0ce2029 .lake/port875/KyOrchard/OpeningRuns.lean
+7829eb9fef0e0df51428d6e77d1f8e3c17bb1225830ebb2238bfcbe807fe5b69 .lake/port875/KyOrchard/OutsidePrice.lean
+1f156c98aaf79f2d87abaed0603b8ce715b65ccd92fc2df8129c4f6837099527 .lake/port875/KyOrchard/PairCount.lean
+fde0d49a704dea8ef49bfc145e177bb15fc9109ad17d477d4c57324a9410e671 .lake/port875/KyOrchard/PendingUpper.lean
+2401da45672d06afe5d114a09f4d6da1ae8d96dedee0352ac6851ecaba6ea146 .lake/port875/KyOrchard/Polar.lean
+35b2f470c74c848f0b8a0ed77a4a9d6f1407c9d83fb2d6602cc265e5219561a0 .lake/port875/KyOrchard/Population.lean
+7ad2bb3dda02cb022b3ed5bf6f0f0e8abe1bb3419800c8fc8b8dbf9caf38e1ef .lake/port875/KyOrchard/Projection.lean
+6a3f26df9e301ef9ea6ba8ac4f5af010f2973ae58636997e942614963cd844c8 .lake/port875/KyOrchard/ProjectiveCubic.lean
+5658be3d6fc824f5a2600103e1b6c909d4785778cf069b35ba912f27b2ad25ae .lake/port875/KyOrchard/QuadBridge.lean
+e2d6fe4840803fc6eaf24085f1e661616ff5a0c9839a984dd487c6e26c253fee .lake/port875/KyOrchard/QuadConflict.lean
+394ecda03d2bd0074d9835bb17c6fca7bdf8210ff0f5d5416efa310923363dfb .lake/port875/KyOrchard/QuadCredit.lean
+13fcdc77d8fe51fa4a09438dee1ce8e9a8dba8523440e26790da8a44f07dc442 .lake/port875/KyOrchard/QuadDiagonal.lean
+5928eccb0e54aa251569ca2cb76a4995001d6d833d5001f26b5a2e5b0b00e5ad .lake/port875/KyOrchard/QuadFees.lean
+dda8e5ff2ae075f975e17823c8820e5f39889a2f4af96abfaad71bb5509e577a .lake/port875/KyOrchard/QuadRim.lean
+561b84f6f8916d9628454f341fde984054bab7074437eafe5518a58dfb73cf7a .lake/port875/KyOrchard/QuadUpper.lean
+5406ae7cac7309e408f7f86244648eb77fe8a4983e5d2ebd17c75f0c15762c3e .lake/port875/KyOrchard/QuarterCoset.lean
+a748945487b202f60704c158bca208e86e9bb3b604ac189c903340e3e42befdf .lake/port875/KyOrchard/QuarterDensity.lean
+4b5b51fbf9e0f1aad9bef1616815525de04dd721f2114eaeadba2b8d4358fecf .lake/port875/KyOrchard/QuarterEnergy.lean
+41f12dad43301115d464e773c263879335fadda7da5c91f7f8c1cdeae5ea435b .lake/port875/KyOrchard/QuarterUpper.lean
+1ae3f529ed6b56e519d4c13be78749c8fe7d56677498f951213a9c5c4c4a1d87 .lake/port875/KyOrchard/RealAdapters.lean
+f2dce37111e48121e82d6c4ea415875599ef75b7de8e03b000ccade0930358eb .lake/port875/KyOrchard/RealRows.lean
+8c464b29f4aed585a186f407e1158dadae61d5debdceec64411de6540844e93c .lake/port875/KyOrchard/RefinedGate.lean
+45463717b8dc5652209e64dd68d17e89b4ad7b1775ae24308146e42a157a2836 .lake/port875/KyOrchard/RefinedRow.lean
+01e0f842a8630d884e51a5f5447e8c78f8729180101ab056c99d6b3035a7c47a .lake/port875/KyOrchard/RefinedRuns.lean
+4fdece831d8470aa25d206bcb5f8c01f0ab28a5da315930d6721d2e929b44bad .lake/port875/KyOrchard/RefinedUpper.lean
+920b94209f621ec20123c9e0393000099e5a76cf27ca62daba2d76e4883fa507 .lake/port875/KyOrchard/RegularConflict.lean
+c7991b1bff7a097043552499866c30405e763163734de4bbc1bf24a0b020a1c1 .lake/port875/KyOrchard/RegularCredit.lean
+ef7510b1604a20416dbc2a122152134f31f5345049b2e3d0f715b787b9759a75 .lake/port875/KyOrchard/RegularRim.lean
+340da89cd3f9150292a203b77349c3207256ec20896b417e89566832c1f6624e .lake/port875/KyOrchard/RegularSectors.lean
+80623b36c95e69fff5b81cc88332a8334518bf64dd9c9b0b1f7ef42359d674bb .lake/port875/KyOrchard/Restore.lean
+17bcc5142aebb96a8b85e0a600b65f2129a6e4f4bd4835b850f9faedd8cb08f6 .lake/port875/KyOrchard/RestoreChart.lean
+23ad37292afec5866956b21a2febe3896033bba096968bd64f50d035f1f3193f .lake/port875/KyOrchard/RestoreLines.lean
+019ec1ca749d9e65cad9b1b3c7b053c30f026c50703ec61cb4844b6dcd0854e9 .lake/port875/KyOrchard/RestorePairs.lean
+3a44d6ef5758e0634c7dff92846e1b6185c325e57d8c25a92dd1e96668c1c002 .lake/port875/KyOrchard/RestoreReal.lean
+9fe54ac965ec55ac07db22228a731f1cbfd6a2968aa92ee55b501cbd5ba0f841 .lake/port875/KyOrchard/RestoreTangents.lean
+0e6ee5192aef90dca31e97ca73b108992bb09c2f5986e3e1622ebd0416d7b005 .lake/port875/KyOrchard/RestoreTransport.lean
+23aa5e44aa6bbdd182fba66787a58afe9c3d10280a1145fc067e3e26559a9ff6 .lake/port875/KyOrchard/RestoreUpper.lean
+ddaeeb5012e82e18ec55acd8b049c11547c459c1a19d8dda3af48c0ba90033fe .lake/port875/KyOrchard/ReverseUpper.lean
+5786d4eae6be640d442b7d1719c3594f4c178e61d1baf0e947ce7975c648e9fa .lake/port875/KyOrchard/RichSpan.lean
+8a42d60ae8a9cc8eaedb41d6192f3228f0cca67c101d5a727b3229200589e83b .lake/port875/KyOrchard/RimUpper.lean
+069507a9af6e16a67fe51435cd74249879fb081dfed6988c4f9bafe4eba220be .lake/port875/KyOrchard/RowUpper.lean
+2460ef43eca7e9abf404fb8cd3891099f0884ba46fd009b7324ebc9bbd7f51c3 .lake/port875/KyOrchard/RunPartition.lean
+4eefb8e7ee286998d5b13e5ea050aa06d04a51a0963bcb6bf4e6067422c32ea1 .lake/port875/KyOrchard/SectorWeight.lean
+c6db8646539e547a388fb5dd1ff01c1527718cb31cae236013d4bc872d853be7 .lake/port875/KyOrchard/ShortCredit.lean
+1e2c984097c0fd72e997f0fb8135ea5d7351497bf07570efd1067641d3879177 .lake/port875/KyOrchard/SideCredit.lean
+50a69a7da89622b5719bb953e375e0b8e81c6cd62d8f28c66116c2eb11783ce9 .lake/port875/KyOrchard/SideRefund.lean
+f200d8a35864019821af24bd50557a7d3d4a1137f4eacfa577e537c349ba040f .lake/port875/KyOrchard/SideUpper.lean
+17b935f1515bbd238f2812af7e899e0a1368a5f89911cd4a0fdaf2948efa10f2 .lake/port875/KyOrchard/SmallCoset.lean
+01b3fb26c80b1dfe551fa2ce00a5b825e5ca2925b98353b7998ec82335e18443 .lake/port875/KyOrchard/SmallDefect.lean
+a5bc4272aaf4195bc883186897b96765737abbd5750a044a9d505bbe275d2dbf .lake/port875/KyOrchard/SmallHoles.lean
+e4aeb4130c74893f33736bdf42d07fa6e65b232f2cad2ec639d52f397a4cb186 .lake/port875/KyOrchard/SmallTranslation.lean
+63d94e83f095318fb38f0caf7a60615aedf1783c0d715494b1a9d4a43d20ff06 .lake/port875/KyOrchard/SmallUpper.lean
+d219b4971f9ea42ad9d09c9d27c70878577cdf71c7b5c78a25c2564d4cbe19f0 .lake/port875/KyOrchard/SmoothCoset.lean
+9ee02a1eb17b8358b9e3ebcaa21c2cb05e3c8147ad5bbd81885587230cc28232 .lake/port875/KyOrchard/SmoothCount.lean
+014de4b8bddb769fdf98a524644a85c47173ba134bd58ddb970c0ca87b5dd246 .lake/port875/KyOrchard/SmoothOutside.lean
+d9256b19bd0add41d59e68134f4ea1754bc9ef2ba2675cc1b3bc3014aa73d1be .lake/port875/KyOrchard/SmoothRows.lean
+7e9295eb87f5300de15bce8fbe219aa4c50fc73b74468a2c5ffd963266c79822 .lake/port875/KyOrchard/SmoothTranslation.lean
+99763d95e1e0fcfee923183f5145aba1e155eb3e34500afb3bf845a2d84a236e .lake/port875/KyOrchard/SmoothUpper.lean
+5312fd5650230bd07a036f3a29e2dcb875d3bea178d77d8f45667aab7fbfb6fd .lake/port875/KyOrchard/SpectrumArc.lean
+4aeeb1184afbd11ea95a8ce4352d21cabd40e92314b79fa47d8dc571d02c78eb .lake/port875/KyOrchard/SpectrumBudget.lean
+769cff5bf8647cd9055650e3b02aef188113ecae24765aaf1450e2b4b60182b1 .lake/port875/KyOrchard/SpectrumClosure.lean
+92bae149eed253d06bc9f234fa12b11077a00e448917e792b074463bc5266742 .lake/port875/KyOrchard/SpectrumEstimate.lean
+0ae750668da05b178ab13e29f3d792ac65ddfd2cd6875f5ba383e20019c4daa6 .lake/port875/KyOrchard/SpectrumFourier.lean
+c31660fa280a8b6180ae4b2d1f02417afa173910a4141f363dcd9ffd07f83c09 .lake/port875/KyOrchard/SpectrumHull.lean
+57ca1a83885868cb759182b150fe85b3a4fab6a872b28a3be20c4bdc25c480fe .lake/port875/KyOrchard/SpectrumRows.lean
+01735bcbe0c20107e9052ab33c810e807a11df160cca94fcd291a3503cfeb036 .lake/port875/KyOrchard/SpectrumUpper.lean
+f3121b8f075e28bf9989d000b0896fed824a01515396e6daa2251e3b905a14a8 .lake/port875/KyOrchard/StarGroup.lean
+eca165331d1fc777a6cddb66aaa038fe47fdcebf6ef2e91efd7964d9ac333af9 .lake/port875/KyOrchard/StarProjection.lean
+928c957cd9fb2ea20135a5a97c12a5de3f4081053fd3800f3928c10a8bf25ad0 .lake/port875/KyOrchard/StarUpper.lean
+820f801042294b4bdcedb0c38fc2dc111b31e60cafc03d22b09ae5974afe8422 .lake/port875/KyOrchard/StripCover.lean
+73015464d40c7c3e311f93255303555faa87828f968863ba182d51e790fb1d96 .lake/port875/KyOrchard/StripExtent.lean
+004c44a11571db91992d4e2c91fb25bdbcce519c9e22022c1d69c9505c2a0150 .lake/port875/KyOrchard/StripExteriorRows.lean
+a36432b269b0f712a7b9c49c75a78b17f0d202c046afc1116ebed5ab3f42305d .lake/port875/KyOrchard/StripFactors.lean
+fa3937212612efd9717df9fe79cdcf2abe5af7bd37561fa03878ce855003e92a .lake/port875/KyOrchard/StripGap.lean
+2e3a916fcbb9c1dea940d9234bdc1bc2a9afefeacaeeba5d86f69145dc4722d8 .lake/port875/KyOrchard/StripGrid.lean
+9730eb3c2f1dd8d7cf2227a23be12f36a31cc8e426e4df98915b2cdcb339e49b .lake/port875/KyOrchard/StripHexagon.lean
+e380fef60f6339a6a82a1384b1b758bdb8fb825faa3d4c373a56bb1e6764341e .lake/port875/KyOrchard/StripInterpolation.lean
+6fe77be22465fce3399b4ee1dccb122a252188b33b389a8c15986d28826ea0b9 .lake/port875/KyOrchard/StripPaths.lean
+a42290f59e3f092d6d0d557ccc0df60afdee0f78714eb6e1c1249616ba695b58 .lake/port875/KyOrchard/StripPropagation.lean
+34c4ea5ad0df714fd9cc4bbeeaa8c21d9c0b9607653a43bf808c19401b344147 .lake/port875/KyOrchard/StripRays.lean
+d34930e1d7c52ee7fcd9492729816d5efb50fd3e96322437c73a39c912c42d1b .lake/port875/KyOrchard/StripRows.lean
+162cd9631e20b80fecae5d604df3ddfaa22c27acf86bc10866339208e221ff00 .lake/port875/KyOrchard/StripRun.lean
+1421b709d497e63d5b4ff6c08e4315dc162986270dca4fc5b502b74a1d7ad455 .lake/port875/KyOrchard/StripSeeds.lean
+f3c2ecd33f5b30a01321326a0c111b035b88a26855566a2cc8e78c65f5c323cf .lake/port875/KyOrchard/StripStep.lean
+bdd1976ca43169fe1ebc94d72aa80f262bd0197a74d3db620bd273834c23a95d .lake/port875/KyOrchard/StripSystem.lean
+3bae68ede7792291de0fd100f0d8c936fb22f5eacfd76af6a74de5b996c40c24 .lake/port875/KyOrchard/StripTotal.lean
+b66f143c8f8adcceebaec2f12dd75c54c9f0f0750011b2fd79e6f4656448f3ad .lake/port875/KyOrchard/Sweep.lean
+735b0eaad25437396dfdc8a3ecd3ff7c6fd47094025592da892ca73165ded787 .lake/port875/KyOrchard/SweepGate.lean
+696e8ae38a7522483cda9dcab19deb30e519c37fa4a8d6d07442e55d4fc50d81 .lake/port875/KyOrchard/SweepMirror.lean
+1c658bfea18510abea60f9a1e55590cc770c2eefac75d64ad6cc9f1f2f253410 .lake/port875/KyOrchard/SweepNames.lean
+12202820bf6204190190762b3704c30d35fa55127ae6a0ec7cfebb2daa955fcf .lake/port875/KyOrchard/SweepOrder.lean
+3014335a0c274458c3c1a8605f724d486fe9a95a462b477f73122d1cc3f6aec8 .lake/port875/KyOrchard/SweepQuarter.lean
+3e144975514ca2a0f2e994930b43f50f934906be58ab0022881464d255f8e92d .lake/port875/KyOrchard/SweepReverse.lean
+09881ae6234651e8186004f38da146415ab6a8ce79f648adb65d9693ed11838c .lake/port875/KyOrchard/SweepRun.lean
+843a10def691f253e0c4a4dd7fe3909f1f675eb7cfeb81e4a105c3afff040ae7 .lake/port875/KyOrchard/SweepUpper.lean
+01ce81ba8217941bbf0aafea6c63470a73442309c30534e462de1279fc8fec59 .lake/port875/KyOrchard/Sylvester.lean
+0ccb28707f21732bd9cf85d8ab24224bfc8c2e3967bd4518e38fb3cdabf7f06d .lake/port875/KyOrchard/TerminalOpening.lean
+4fae06b37c74fa337882343ec3840db2fc59930cdf9bb7e4be5a6d90f1a6f3fe .lake/port875/KyOrchard/TerminalTest.lean
+804437f8991627d1b30c5540e108ebb853bb5d7bab167cd6bf590f6369bd2f37 .lake/port875/KyOrchard/Threshold.lean
+ef969250e0c92d76ff873881b5148e1a6f49bce457b89b7775b222eb6c082736 .lake/port875/KyOrchard/Torsion.lean
+0ddd3eb6babd6fee0fe64d44291f55915fb6563e18076014744d6a065df7f6a1 .lake/port875/KyOrchard/TripleCredit.lean
+3abab7d134f842026d9e5e8acfbeb08addae4c068586ad9f8eb9058d085f8ac4 .lake/port875/KyOrchard/TripleSectors.lean
+f1ada7bd55d1991b73540fdc187a5651d5e6b44d84167071090e84619eea5382 .lake/port875/KyOrchard/Triples/orchard_all.lean
+3ec5b2ad8ddb37d4bf5a686d72bc33e6574bec5cc2512bb3615ab9c643853548 .lake/port875/KyOrchard/Triples/orchard_components.lean
+ab0b63c293453b640957ad537148175b19c88d8bb28cdfadbb8aa6e43b5c5072 .lake/port875/KyOrchard/Triples/orchard_coverage.lean
+b33877690b0b2e9d3c8e734aafcbbf597c416bcbbb830bd2fa19b9997109a43a .lake/port875/KyOrchard/Triples/orchard_cubic_line.lean
+6cc04fc718000eea657526eeef1b8fa4cfa81e096ad870a9330eb592cfc73738 .lake/port875/KyOrchard/Triples/orchard_determinant.lean
+11b689c6989496aa5eb0dcdd7bc12e29e7f608c4db40ad16d967ab8af6892e84 .lake/port875/KyOrchard/Triples/orchard_eight.lean
+695086b9898100e23316c3598e37e65b426a8eec15cc390b56b64889c80fe130 .lake/port875/KyOrchard/Triples/orchard_grid.lean
+a3aae4d5891a8ce6b2409e45f11827411d09f35efa2caf064f60c59c728144a7 .lake/port875/KyOrchard/Triples/orchard_incidence.lean
+41d3ce39b1886967b233e805e81e51023b57ada1abdb5669aece651d505ff0a0 .lake/port875/KyOrchard/Triples/orchard_losses.lean
+be9fb4c69cff7acb159abed65fd874a6042e7a91176bd5fc8e156b8bc668d709 .lake/port875/KyOrchard/Triples/orchard_nine_bound.lean
+1b76c3b110c9e8f016254847d6a7cd80a84626e2bd9546b8adfcaf955de3f6e9 .lake/port875/KyOrchard/Triples/orchard_pencil.lean
+544ca6ecc25843bdfffa0804a0d7b1333690fbd5ef31a6e4db8b9f0a958ad419 .lake/port875/KyOrchard/Triples/orchard_plane_matrix.lean
+818cf79af960105bffbca5020d429b6d7f3f359e8538904c6baf7cee544ffb9a .lake/port875/KyOrchard/Triples/orchard_poly_arith.lean
+f58ff3539771ac565185144d30fd502602daa21fbebc6c8e4c88add1179c4eda .lake/port875/KyOrchard/Triples/orchard_polyline.lean
+40132d90d1bf842db79d77d2099d10407d32a416637e4f9a8c42d5e671aab9a0 .lake/port875/KyOrchard/Triples/orchard_quarter.lean
+d2317ad8ed4302bd27d63eb47ecec85ba392e5d2cd8b81ebbc6d23071279f7bf .lake/port875/KyOrchard/Triples/orchard_range.lean
+c59da3fc1e721542892a39f58d32d75918e20ce28c2c0ac2db95c7da7a2847cc .lake/port875/KyOrchard/Triples/orchard_reflect.lean
+1a2a9022001e9dedf535b62f04279675a666947df4896d3ba7893a738e2d8e94 .lake/port875/KyOrchard/Triples/orchard_scalar.lean
+a2c7745eab6bfe1fc30be3b1625441a9a7d06fc485b903e444145e99efa250e2 .lake/port875/KyOrchard/Triples/orchard_shear.lean
+8c94bb3be69ebf80277fb22d28a6319e67d05740dd17fd44dbd8dcfd28a204fa .lake/port875/KyOrchard/Triples/orchard_smooth.lean
+5e1b8ff1ef40bde01566b4c571602fbc8d9d71fff45c7a7ae94b134c1998ce5c .lake/port875/KyOrchard/Triples/orchard_spectrum.lean
+c8a11ac9bfdadb739fe5b27fa529171757e829437af1a527b13068e9e9c5c571 .lake/port875/KyOrchard/Triples/orchard_tail_bridge.lean
+4ecb5a829e5f1afecae97e47208c2643340519cd716f722ab042bc6102d92ed8 .lake/port875/KyOrchard/Triples/orchard_uniform.lean
+37c83f15e829bf100bfa715a6110fa3db9a30838582a56532e47acc9938f1907 .lake/port875/KyOrchard/Triples/orchard_weights.lean
+36a194c400aa8835d75e8678b403f55263a64a810b68e9ac32f719e75cec2aa1 .lake/port875/KyOrchard/TurnObstruction.lean
+733162e7db56d8b580b7ec9ffb020e31f26f5520803f212a03cf188287664213 .lake/port875/KyOrchard/Twice.lean
+677c35c848309e441333ff37d2af6cfcd7b1993e892232755b53b0ac0c1e787f .lake/port875/KyOrchard/WheelUpper.lean
+21eebba23f241643c06cc40b573b934bb4c2d6400b5a44b75366d1bbbec14067 .lake/port875/KyOrchard/WholePrice.lean
+c53f7473255980c58d9db18056d62b94f702edc06b86911e5a462beb234e666f .lake/port875/KyOrchard/WholeStrips.lean
+5fb78b15958e3429874beb9fbdaaa97791239d8830d5767a77b601c22291dc23 .lake/port875/KyOrchard/WholeUpper.lean
+34d140bf996197a8dc85a14f5e217108dbcdb121e714766c8314c43e4a394501 Statement.lean
+65dfb4c4e46edd7cf68a87e80dbc5e1e3c9d308292330f4f10f8cab797bef0a3 Audit.lean
+07aab26d134fca1eb69a50d9968c999272fcfc3ac3ed0463a3748f937d406bc7 port875.py
+d4ac9608c1cf5bd4f144ef47440d296a355e74117fee79271677673f485d3393 verify.py
+fc1a5ac907109d863f17c8b79b71e208269286a2e716245447248d0da72f553d lakefile.toml
 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205 lean-toolchain
 d7b39606badc0b0726051cd769a0a8f1014b040560ea287ac832758bb1f4937d lake-manifest.json
 
-4. Executable enumeration | lake env lean -DwarningAsError=true Search/Words.lean
-PASS with library imports and with isolated build imports
+4. Independent checks on the four additional modules in Search/ | LEAN_NUM_THREADS=1
+A fresh directory <scratch> was prepended to the lake env search path.
+b3c338dcef3cd76afca4e0fc5dc046414bc39c26af317b78fe5f43d3c8b11457 Search/Words.lean
+lean -DwarningAsError=true -o <scratch>/Search/Words.olean Search/Words.lean
 'Orchard.Gaps.Words.enumerated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Gaps.Words.path_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Gaps.Words.align_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1094,52 +2017,22 @@ PASS with library imports and with isolated build imports
 'Orchard.Gaps.Words.remaining_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Gaps.Words.twenty_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
 Orchard.Gaps.Words.twenty_covered {P : Finset Point} (hn : #P = 20) (ht : 57 < N P 3) : ∃ l ∈ rich P 2, Occurs P l
-PASS all 7 additional axiom checks and independent kernel replay
-replaying Search.Words
-
-4b. Lean execution for the quad branch and kernel proof for the concrete data
-lean -DwarningAsError=true --run Search/EmitQuad.lean tmp/qlean2
-python -I -S -X utf8 Search/ExportQuad.py --dir tmp/qlean2
-left 2552
-right 26972
-Verified the input for 2552 + 26972 terminal orders.
+aa8792615ec819d5bc8dd99b593ef9f24d37b36c4f435a72d2c31bd995a9ed58 Search/Quad.lean
+lean -DwarningAsError=true -o <scratch>/Search/Quad.olean Search/Quad.lean
+dbf7ccd13fa5f7c855eb43b1fea9b1d4c2f673c93ae0bbd1eb5c00e16cc92671 Search/EmitQuad.lean
+lean -DwarningAsError=true -o <scratch>/Search/EmitQuad.olean Search/EmitQuad.lean
+a2330577ece6fe5f9f21f4231e83a05288f7e274e812f0bfbfab7333b8ada8a2 Search/QuadData.lean
+lean -DwarningAsError=true -o <scratch>/Search/QuadData.olean Search/QuadData.lean
 Orchard.Gaps.Words.Quad.quad_disjoint :
   List.countP first endpoints.data = 2552 ∧
     endpoints.data.length = 2552 + 26972 ∧
       ∀ (L R : List ℕ), left L ∈ endpoints.data → right R ∈ endpoints.data → ¬aligns 0 L R.reverse = true
 'Orchard.Gaps.Words.Quad.quad_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS all 8 checks on additional declarations in Search/ (including the 7 above)
+leanchecker -v Search
 replaying Search.Words
 replaying Search.QuadData
 replaying Search.Quad
 replaying Search.EmitQuad
-PASS kernel replay of all four additional modules (exit code 0)
-dbf7ccd13fa5f7c855eb43b1fea9b1d4c2f673c93ae0bbd1eb5c00e16cc92671 Search/EmitQuad.lean
-aa8792615ec819d5bc8dd99b593ef9f24d37b36c4f435a72d2c31bd995a9ed58 Search/Quad.lean
-a2330577ece6fe5f9f21f4231e83a05288f7e274e812f0bfbfab7333b8ada8a2 Search/QuadData.lean
-b3c338dcef3cd76afca4e0fc5dc046414bc39c26af317b78fe5f43d3c8b11457 Search/Words.lean
-
-5. Rechecking previously generated matching pairs in tmp/ (no new C++ run)
-python -I -S -X utf8 -u Search/Check.py --dir tmp
-quad 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 {}
-59a 24 f40b66fc271ad5aecdb77d1c51f4e3ebf2111fc556a491a9c8aa2492002f47c5 {'xy': 24}
-59b 32 d6329cbdc1be1b9c7272ab3b4eebba2490fcd6d5eb2bebfa64c6584a0371314f {'xy': 32}
-58a 10272 9db274d4524b06064370fc19231a14aaaf8f78e4dd4251e4e14d5bc8b88d2d8a {'Pappus': 9000, 'xxy': 16, 'xy': 1256}
-58b 23652 8681ca230ee4234d994893469315b549005f7282578971d94216e654fa69587e {'Pappus': 20712, 'xxy': 8, 'xy': 2932}
-58c 36464 3ba638db45db85de76976e87b2e9404e5b85ab36391de1d24f37173664810bec {'Pappus': 33100, 'xxy': 20, 'xy': 3344}
-s3 20 8ef5cd9bf0799e40cda7e70a5eddfbc1d3af67827582636120dd51f62e8a6478 {'Pappus': 2, 'clean': 18}
-s4 948 093b59ead22848b82f3fb8520b01065096896d6a7d67def9b701ec6f704bf61c {'Pappus': 30, 'clean': 918}
-s5 2030 89812d7856e7d869064fedb8e774882377e1e3d582e7dd7ac1b9544d24f27a51 {'Pappus': 40, 'clean': 1980, 'xy': 10}
-s6 3246 564dd1278ddccf1695e3d49e8ffcac0cca374e547c811058452f0e4215572294 {'Pappus': 54, 'clean': 3180, 'xy': 12}
-python -I -S -X utf8 -u Search/Export.py --dir tmp
-quad 0 records starting at 0
-59a 24 records starting at 0
-59b 32 records starting at 24
-58a 10272 records starting at 56
-58b 23652 records starting at 10328
-58c 36464 records starting at 33980
-s3 20 records starting at 70444
-s4 948 records starting at 70464
-s5 2030 records starting at 71412
-s6 3246 records starting at 73442
-Verified the Lean input for all 76688 matched pairs.
+PASS Search kernel replay
+PASS 8 additional axiom checks and kernel replay of all four Search modules.
+The earlier enumeration and exported data checks are recorded at bcd985b7b1b37ed696d10ef5c2c3481290fa2823.

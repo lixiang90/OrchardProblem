@@ -7,13 +7,13 @@ open scoped Classical
 
 noncomputable section
 
-theorem orchard_expanded (P : Finset (ℝ × ℝ)) (h : 1799 ≤ P.card) :
+theorem orchard_expanded (P : Finset (ℝ × ℝ)) (h : 875 ≤ P.card) :
     ((P.offDiag.image fun ab => line[ℝ, ab.1, ab.2]).filter fun l =>
       (P.filter fun p => p ∈ l).card = 3).card ≤
       ⌊(P.card : ℝ) * ((P.card : ℝ) - 3) / 6⌋₊ + 1 :=
   Orchard.theorem_1_3 P h
 
-theorem orchard_sharp_expanded (n : ℕ) (h : 1799 ≤ n) :
+theorem orchard_sharp_expanded (n : ℕ) (h : 875 ≤ n) :
     IsGreatest { t : ℕ | ∃ P : Finset (ℝ × ℝ), P.card = n ∧
       ((P.offDiag.image fun ab => line[ℝ, ab.1, ab.2]).filter fun l =>
         (P.filter fun p => p ∈ l).card = 3).card = t }

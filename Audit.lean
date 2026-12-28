@@ -146,6 +146,35 @@ open Orchard
 #print axioms smooth_bound
 #print axioms least_cutoff
 #print axioms possible_exception
+#print axioms KyOrchard.Violates.rim_charge
+#print axioms KyOrchard.RealRows.ArrangementRuns.line37
+#print axioms KyOrchard.RealRows.ArrangementRuns.population101
+#print axioms KyOrchard.RealRows.quote875_checks
+#print axioms KyOrchard.RealRows.ArrangementRuns.reverse_price
+#print axioms KyOrchard.upper_from_986
+#print axioms KyOrchard.reverse_gap
+#print axioms KyOrchard.upper_from_875
+#print axioms KyOrchard.maximum_from_875
+#print axioms Port875.line_eq
+#print axioms Port875.lines_of_size_eq
+#print axioms Port875.count_eq
+#print axioms Port875.triples_eq
+#print axioms Port875.formula_eq
+#print axioms Port875.attainable_eq
+#print axioms Port875.strip_bounds
+#print axioms Port875.margin
+#print axioms Port875.boundary
+#print axioms Port875.upper
+#print axioms Port875.maximum
+#print axioms Competitive.joint_price
+#print axioms Cover1776.refined_concentration
+#print axioms Cover1776.exact_maximum
+#print axioms Cover1776.competitive_exact
+#print axioms Cover1776.fifteen
+#print axioms Cover1776.sixteen
+#print axioms Cover1776.external_cover_test
+#print axioms Cover1776.ReverseTest.allowance
+#print axioms Cover1776.reverse_gap
 #print axioms orchard
 #print axioms theorem_1_3
 #print axioms orchard_exact
@@ -282,6 +311,35 @@ open Orchard
 #check smooth_bound
 #check least_cutoff
 #check possible_exception
+#check KyOrchard.Violates.rim_charge
+#check KyOrchard.RealRows.ArrangementRuns.line37
+#check KyOrchard.RealRows.ArrangementRuns.population101
+#check KyOrchard.RealRows.quote875_checks
+#check KyOrchard.RealRows.ArrangementRuns.reverse_price
+#check KyOrchard.upper_from_986
+#check KyOrchard.reverse_gap
+#check KyOrchard.upper_from_875
+#check KyOrchard.maximum_from_875
+#check Port875.line_eq
+#check Port875.lines_of_size_eq
+#check Port875.count_eq
+#check Port875.triples_eq
+#check Port875.formula_eq
+#check Port875.attainable_eq
+#check Port875.strip_bounds
+#check Port875.margin
+#check Port875.boundary
+#check Port875.upper
+#check Port875.maximum
+#check Competitive.joint_price
+#check Cover1776.refined_concentration
+#check Cover1776.exact_maximum
+#check Cover1776.competitive_exact
+#check Cover1776.fifteen
+#check Cover1776.sixteen
+#check Cover1776.external_cover_test
+#check Cover1776.ReverseTest.allowance
+#check Cover1776.reverse_gap
 #check orchard
 #check theorem_1_3
 #check orchard_exact
@@ -324,11 +382,13 @@ open Orchard
 #print maximumAt
 #print coarseThreshold
 #print n₀
+#print rigidityThreshold
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 13*135+44 := by decide
-example : n₀ = 1799 := by decide
+example : n₀ = 875 := by decide
+example : orchardNumber 875 = 127167 := by decide
+example : rigidityThreshold = 1776 := by decide
 example : orchardNumber 11 = 15 := by decide
 example : orchardNumber 16 = 35 := by decide
 example : orchardNumber 19 = 51 := by decide

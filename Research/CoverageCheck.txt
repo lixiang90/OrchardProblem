@@ -1,0 +1,51 @@
+OrchardProblem | Selected audit results for 875 and 1776
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+https://github.com/ky-reflection/orchard-problem.git
+46a95e221073f48e6b0b34f914ef445ecb0571b7
+Generated tree | SHA-256 over sorted module names, NULs and binary file digests
+501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
+907cebd965e6a39eae7da4825c597397023700711a54b556a655966457f5b529 Orchard/Port875.lean
+4ece8a3001515683be0b5aa16e80387471ae7c05f430571daf857b821a0a79e2 Research/Cover1776.lean
+34d140bf996197a8dc85a14f5e217108dbcdb121e714766c8314c43e4a394501 Statement.lean
+65dfb4c4e46edd7cf68a87e80dbc5e1e3c9d308292330f4f10f8cab797bef0a3 Audit.lean
+
+lake env lean -DwarningAsError=true Statement.lean
+lake env lean -DwarningAsError=true Audit.lean
+
+'orchard_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'orchard_sharp_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.least_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.Violates.rim_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.line37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.population101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.quote875_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.RealRows.ArrangementRuns.reverse_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.upper_from_986' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.upper_from_875' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KyOrchard.maximum_from_875' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.lines_of_size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.triples_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.attainable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.strip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.boundary' does not depend on any axioms
+'Orchard.Port875.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Port875.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Competitive.joint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.refined_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.competitive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.external_cover_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Cover1776.ReverseTest.allowance' does not depend on any axioms
+'Orchard.Cover1776.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.orchard_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+See Verification.txt for the types and the full dependency report.

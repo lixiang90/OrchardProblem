@@ -9,3 +9,12 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Orchard"
+
+[[lean_lib]]
+name = "KyOrchard"
+srcDir = ".lake/port875"
+globs = ["KyOrchard.+"]
+
+[[lean_lib]]
+name = "Research"
+globs = ["Research.Cover1776"]
