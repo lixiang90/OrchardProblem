@@ -166,6 +166,46 @@ open Orchard
 #print axioms Port875.boundary
 #print axioms Port875.upper
 #print axioms Port875.maximum
+#print axioms Depth.row_tests
+#print axioms Depth.score_mono
+#print axioms Depth.short_test
+#print axioms Depth.cases_test
+#print axioms Depth.long_test
+#print axioms Depth.witness
+#print axioms Depth.defect_zero
+#print axioms Depth.score_sum
+#print axioms Depth.Ray.stop
+#print axioms Depth.clear_rays
+#print axioms Depth.contact
+#print axioms Depth.extents
+#print axioms Depth.both_returns
+#print axioms Depth.returns
+#print axioms Depth.curve_bound
+#print axioms Depth.high_bound
+#print axioms Depth.clean_bound
+#print axioms Depth.holes
+#print axioms Depth.account
+#print axioms Depth.reverse
+#print axioms Depth.line_bound
+#print axioms Depth.Cycle.inj
+#print axioms Depth.Cycle.reserve
+#print axioms Depth.cycle
+#print axioms Depth.Cycle.limits
+#print axioms Depth.gap_three
+#print axioms Depth.full_score
+#print axioms Depth.arm_bound
+#print axioms Depth.partner_eq
+#print axioms Depth.transfer_eq
+#print axioms Depth.transfer_bounds
+#print axioms Depth.transfer_zero
+#print axioms Depth.column_eq
+#print axioms Depth.column_le
+#print axioms Depth.rim
+#print axioms Depth.at827
+#print axioms Depth.bounds
+#print axioms Depth.margin
+#print axioms Depth.upper
+#print axioms Depth.relaxed827
 #print axioms Competitive.joint_price
 #print axioms Cover1776.refined_concentration
 #print axioms Cover1776.exact_maximum
@@ -331,6 +371,46 @@ open Orchard
 #check Port875.boundary
 #check Port875.upper
 #check Port875.maximum
+#check Depth.row_tests
+#check Depth.score_mono
+#check Depth.short_test
+#check Depth.cases_test
+#check Depth.long_test
+#check Depth.witness
+#check Depth.defect_zero
+#check Depth.score_sum
+#check Depth.Ray.stop
+#check Depth.clear_rays
+#check Depth.contact
+#check Depth.extents
+#check Depth.both_returns
+#check Depth.returns
+#check Depth.curve_bound
+#check Depth.high_bound
+#check Depth.clean_bound
+#check Depth.holes
+#check Depth.account
+#check Depth.reverse
+#check Depth.line_bound
+#check Depth.Cycle.inj
+#check Depth.Cycle.reserve
+#check Depth.cycle
+#check Depth.Cycle.limits
+#check Depth.gap_three
+#check Depth.full_score
+#check Depth.arm_bound
+#check Depth.partner_eq
+#check Depth.transfer_eq
+#check Depth.transfer_bounds
+#check Depth.transfer_zero
+#check Depth.column_eq
+#check Depth.column_le
+#check Depth.rim
+#check Depth.at827
+#check Depth.bounds
+#check Depth.margin
+#check Depth.upper
+#check Depth.relaxed827
 #check Competitive.joint_price
 #check Cover1776.refined_concentration
 #check Cover1776.exact_maximum
@@ -386,7 +466,21 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 875 := by decide
+example : n₀ = 828 := by decide
+example : orchardNumber 828 = 113851 := by decide
+example : (224 : ℤ)*828*827 + 3792*822 = 2120*(90*822-288) + 275328 := by decide
+
+/- The two tight rows of the certificate. Uniformly scaling the scores
+   and changing the base K cannot by itself close the gap at 827. -/
+example : Depth.outgoing 37 = 840 ∧ Depth.outgoing 46 = 1056 ∧
+    Depth.incoming .first .last 46 2 4 4 = 1512 ∧
+    Depth.incoming .first .last 46 2 3 5 = 1512 := by decide +kernel
+example (K z C : ℤ) (hK : 0 ≤ K)
+    (h37 : 74*(K+12*z) ≤ C + 840*z)
+    (h46 : 92*(K+12*z) + 1512*z ≤ C + 1056*z + 48*42*z) :
+    530*K ≤ 7*C ∧ 8*K*827*826 + 2*(C-8*K)*823 ≤ C*73782 := by
+  constructor <;> linarith
+
 example : orchardNumber 875 = 127167 := by decide
 example : rigidityThreshold = 1776 := by decide
 example : orchardNumber 11 = 15 := by decide

@@ -1,4 +1,6 @@
-# 植树问题从 875 起的完整证明与覆盖估计
+# 植树问题的 875 阶段与覆盖估计
+
+本文记录上游移植和独立的等号分类。后续的[条带双向计数](Depth.zh.md) 把本仓库的最大值阈值进一步降到 $828$，等号分类的阈值仍为 $1776$。
 
 检索日期为 2026 年 12 月 28 日。设 $P\subset\mathbb R^2$ 有 $n$ 个互异点，$N_j$ 是恰含 $j$ 个点的直线条数，$T(n)=\lfloor n(n-3)/6\rfloor+1$。
 
@@ -12,7 +14,7 @@
 
 | 范围 | 结论与适用条件 |
 |---|---|
-| $n\ge875$ | [Maximum 的定义](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/Basic.lean) 对实平面点集取可达值的最大元。[maximum_from_875](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/ReverseUpper.lean#L31-L52) 只有点数假设。连同 [19 点达到 52 条的构造](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/NineteenResult.lean)，最小连续阈值落在 $[20,875]$。|
+| $n\ge875$ | [Maximum 的定义](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/Basic.lean) 对实平面点集取可达值的最大元。[maximum_from_875](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/ReverseUpper.lean#L31-L52) 只有点数假设。连同 [19 点达到 52 条的构造](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/NineteenResult.lean)，这一步给出最小连续阈值属于 $[20,875]$。|
 | $n\ge1776$ | [本地补充证明](Cover1776.lean) 同时证明最大值和极值集的陪集结构，使用本仓库 Lean 4.37.1，不依赖外部项目。|
 | $n\ge75$ | 对方的 [Lean 数值排除](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/research/triples/orchard_75.lean) 仍需证明每个几何反例都能产生规定的输入。[未完成的几何归约](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/research/triples/geometry-audit.md) 包含同时成立的计数界和整数标号。|
 | $n=60$ 或 $n\ge62$ | [研究草稿](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/research/triples/README.md) 在附加几何条件下给出数值排除，61 单独留下。|
