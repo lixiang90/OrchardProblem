@@ -29,7 +29,7 @@ theorem Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P)
   exact ⟨hc,(coset_equality hc h.1).mpr (by omega)⟩
 
 /-- Sufficient size for the sharp bound, without an equality classification. -/
-def n₀ : ℕ := 795
+def n₀ : ℕ := 794
 
 /-- The separate proof of the equality classification has a larger cutoff. -/
 def rigidityThreshold : ℕ := 1776
@@ -42,17 +42,17 @@ theorem competitive_exact {P : Finset Point} (hn : rigidityThreshold ≤ P.card)
 theorem orchard : OrchardFrom n₀ := Edge.upper
 
 /-- Theorem 1.3 in the notation of the paper. No general-position assumption. -/
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 795 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 794 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 := by
-  rw [← floor_real _ ((show 3 ≤ 795 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 794 by decide).trans hn)]
   exact orchard P hn
 
-theorem orchard_real (P : Finset Point) (hn : 795 ≤ P.card) :
+theorem orchard_real (P : Finset Point) (hn : 794 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 :=
   theorem_1_3 P hn
 
 /-- The upper bound is attained at every size above the threshold. -/
-theorem orchard_max (n : ℕ) (hn : 795 ≤ n) :
+theorem orchard_max (n : ℕ) (hn : 794 ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) := by
   constructor
   · obtain ⟨P,hp,ht,_⟩ := attain n (by omega)
@@ -61,11 +61,21 @@ theorem orchard_max (n : ℕ) (hn : 795 ≤ n) :
     subst n
     exact orchard P hn
 
-theorem orchard_exact (n : ℕ) (hn : 795 ≤ n) :
+theorem orchard_exact (n : ℕ) (hn : 794 ≤ n) :
     IsGreatest {t | ∃ P : Finset (ℝ × ℝ), P.card = n ∧ N P 3 = t}
       (⌊(n : ℝ) * (n - 3) / 6⌋₊ + 1) := by
-  rw [← floor_real _ ((show 3 ≤ 795 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 794 by decide).trans hn)]
   exact orchard_max n hn
+
+/-- The stronger defect budget at 792 also gives the sharp maximum there. -/
+theorem orchard_792 :
+    IsGreatest {t | ∃ P : Finset Point, P.card = 792 ∧ N P 3 = t} 104149 := by
+  rw [show 104149 = orchardNumber 792 by decide]
+  constructor
+  · obtain ⟨P,hp,ht,_⟩ := attain 792 (by decide)
+    exact ⟨P,hp,ht⟩
+  · rintro _ ⟨P,hp,rfl⟩
+    simpa only [hp] using Edge.at792 P hp
 
 variable {P : Finset Point}
 

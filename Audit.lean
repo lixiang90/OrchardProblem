@@ -247,10 +247,11 @@ open Orchard
 #print axioms Edge.bounds
 #print axioms Edge.margin
 #print axioms Edge.upper
-#print axioms Edge.at794
-#print axioms Edge.overlap794
+#print axioms Edge.at792
+#print axioms Edge.at793
+#print axioms Edge.overlap793
 #print axioms Edge.scaling
-#print axioms Edge.relaxed794
+#print axioms Edge.relaxed793
 #print axioms Competitive.joint_price
 #print axioms Cover1776.refined_concentration
 #print axioms Cover1776.exact_maximum
@@ -261,6 +262,8 @@ open Orchard
 #print axioms Cover1776.ReverseTest.allowance
 #print axioms Cover1776.reverse_gap
 #print axioms orchard
+#print axioms orchard_792
+#print axioms possible_sizes
 #print axioms theorem_1_3
 #print axioms orchard_exact
 #print axioms orchard_real
@@ -497,10 +500,11 @@ open Orchard
 #check Edge.bounds
 #check Edge.margin
 #check Edge.upper
-#check Edge.at794
-#check Edge.overlap794
+#check Edge.at792
+#check Edge.at793
+#check Edge.overlap793
 #check Edge.scaling
-#check Edge.relaxed794
+#check Edge.relaxed793
 #check Competitive.joint_price
 #check Cover1776.refined_concentration
 #check Cover1776.exact_maximum
@@ -511,6 +515,8 @@ open Orchard
 #check Cover1776.ReverseTest.allowance
 #check Cover1776.reverse_gap
 #check orchard
+#check orchard_792
+#check possible_sizes
 #check theorem_1_3
 #check orchard_exact
 #check orchard_real
@@ -556,12 +562,13 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 795 := by decide
-example : orchardNumber 795 = 104941 := by decide
-example : (12 : ℤ)*795*794 + 194*789 = 109*(90*789-288) + 19128 := by decide
-example : (12 : ℤ)*796*795 + 194*792 = 109*(90*792-288) + 9360 := by decide
-example : Edge.outgoing 26 = 32 ∧ Edge.outgoing 43 = 258 ∧
-    Edge.incoming .last .first 43 2 14 0 = 364 := by decide +kernel
+example : n₀ = 794 := by decide
+example : orchardNumber 792 = 104149 := by decide
+example : orchardNumber 794 = 104676 := by decide
+example : (16 : ℤ)*792*791 + 258*786 = 145*(90*786-288) + 10800 := by decide
+example : (16 : ℤ)*794*793 + 258*790 = 145*(90*790-288) + 10352 := by decide
+example : Edge.outgoing 29 = 58 ∧ Edge.outgoing 46 = 184 ∧
+    Edge.incoming .last .first 46 2 3 5 = 242 := by decide +kernel
 
 /- Endpoints of the preceding four-step estimate. -/
 example : orchardNumber 798 = 105736 := by decide

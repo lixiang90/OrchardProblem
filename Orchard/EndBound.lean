@@ -4,10 +4,10 @@ public import Orchard.EndBill
 public import Orchard.EndPopulation
 
 /-!
-# The exact real orchard maximum from 795
+# The exact real orchard maximum from 794
 
 First use the 103-point population bound to obtain a minimum clean
-charge of 72. This excludes a line of 37 originals. On the same runs
+charge of 72 from 793, and 71 at 792. This excludes a line of 37 originals. On the same runs
 the parity cut, cycle bounds and endpoint scores now apply together.
 -/
 @[expose] public section
@@ -30,30 +30,30 @@ lemma coarse_line (hd : defects S ≤ 823) : maxLine S ≤ 41 := by
   omega
 
 theorem line_bound (c : ArrangementRuns S) (hu : S.card < 828)
-    (hmin : ∀ p ∈ S, p ∉ highPoints S → 72 ≤ (c.system.pivot p).charge)
+    (hmin : ∀ p ∈ S, p ∉ highPoints S → (if S.card = 792 then (71:ℤ) else 72) ≤ (c.system.pivot p).charge)
     (hb : total c.system.pivots Pivot.charge + 648 + 22*(richCost S:ℤ) ≤
       90*((S.card:ℤ) - (highPoints S).card)) : maxLine S ≤ 36 := by
   by_contra! h
   have := rich_line_cost S (by omega)
   have hs : (37:ℤ)*36 ≤ (maxLine S:ℤ)*((maxLine S:ℤ)-1) :=
     mul_le_mul (by omega) (by omega) (by decide) (by omega)
-  have ht : (∑ _p ∈ S \ highPoints S, (72:ℤ)) ≤
+  have ht : (∑ _p ∈ S \ highPoints S, (if S.card = 792 then (71:ℤ) else 72)) ≤
       ∑ p ∈ S \ highPoints S, (c.system.pivot p).charge := by
     apply sum_le_sum
     intro p hp
     exact hmin p (mem_sdiff.mp hp).1 (mem_sdiff.mp hp).2
   have hl := ht.trans (c.system.subset_charge sdiff_subset)
   rw [sum_const,nsmul_eq_mul,clean_count] at hl
-  omega
+  split at hl <;> omega
 
-theorem bounds (hn : 794 ≤ S.card) (hu : S.card < 828)
+theorem bounds (hn : 792 ≤ S.card) (hu : S.card < 828)
     (ht : orchardNumber S.card < N S 3) :
     let H := ((highPoints S).card : ℤ)
     let D := (defects S : ℤ)
-    ∃ J : ℤ, 0 ≤ J ∧ D ≤ (S.card:ℤ)-4 ∧ (S.card = 795 → D ≤ 789) ∧
+    ∃ J : ℤ, 0 ≤ J ∧ D ≤ (S.card:ℤ)-4 ∧ (S.card = 792 → D ≤ 786) ∧
       J+288+90*H+22*(richCost S : ℤ) ≤ 90*D ∧
       J+288+360*(N S 4 : ℤ)+67*(richCost S : ℤ) ≤ 90*D ∧
-      12*((S.card:ℤ)-H)*((S.card:ℤ)-1)+194*D ≤ 109*J := by
+      16*((S.card:ℤ)-H)*((S.card:ℤ)-1)+258*D ≤ 145*J := by
   have hv : Violates S := by
     unfold Violates
     rwa [Port875.triples_eq,Port875.formula_eq (by omega)]
@@ -63,7 +63,7 @@ theorem bounds (hn : 794 ≤ S.card) (hu : S.card < 828)
   have hd : (defects S : ℤ) ≤ (S.card : ℤ) - 4 := by
     have h := hv.budget
     split at h <;> omega
-  have hs : S.card = 795 → (defects S : ℤ) ≤ 789 := by
+  have hs : S.card = 792 → (defects S : ℤ) ≤ 786 := by
     intro h
     have hb := hv.budget
     rw [h] at hb
@@ -74,54 +74,52 @@ theorem bounds (hn : 794 ≤ S.card) (hu : S.card < 828)
       90*((S.card:ℤ) - (highPoints S).card) := by omega
   obtain ⟨hmin,hcap⟩ := bootstrap c hw hv hn hl hb
   have hl' := line_bound c hu hmin (by omega)
-  have hj : 0 ≤ total c.system.pivots Pivot.charge := by
-    rw [System.total_charge]
-    exact sum_nonneg fun p _ => c.system.charge_nonneg p
-  refine ⟨total c.system.pivots Pivot.charge,hj,hd,hs,by omega,hc,?_⟩
-  by_cases h : S.card = 794 ∧ 212230 ≤ 3*total c.system.pivots Pivot.charge +
-      217*((highPoints S).card:ℤ)
-  · rw [h.1]
-    norm_num
-    omega
   have hr := reverse c (hv.spans (by omega)) (by omega) hw hl' (by
     intro F hf hg
-    have := population101 c hcap (by omega) hw hn hl hb hf hg
+    have := population101 c hw hn hl hb hf hg (hcap F hf hg)
     have := smooth_add_singular S F
     omega)
-  linarith only [hr]
+  refine ⟨total c.system.pivots Pivot.charge,?_,hd,hs,by omega,hc,by linarith only [hr]⟩
+  rw [System.total_charge]
+  exact sum_nonneg fun p _ => c.system.charge_nonneg p
 
-theorem margin {n H D J : ℤ} (hn : 796 ≤ n) (hj : 0 ≤ J)
+theorem margin {n H D J : ℤ} (hn : 794 ≤ n) (hj : 0 ≤ J)
     (hd : D ≤ n-4) (hb : J+288+90*H ≤ 90*D) :
-    109*J + 9360 + 270*H + 20*(n-796) ≤ 12*(n-H)*(n-1)+194*D := by
+    145*J + 10352 + 362*H + 24*(n-794) ≤ 16*(n-H)*(n-1)+258*D := by
   have h : 8 ≤ n-H := by omega
   have step := mul_nonneg (sub_nonneg.mpr hn) (sub_nonneg.mpr h)
   linarith only [hd,hb,step]
 
-theorem upper (S : Finset Orchard.Point) (hn : 795 ≤ S.card) :
+theorem upper (S : Finset Orchard.Point) (hn : 794 ≤ S.card) :
     N S 3 ≤ orchardNumber S.card := by
   rcases lt_or_ge S.card 828 with hu|hu
   · by_contra! ht
-    obtain ⟨J,hJ,hD,hs,hb,_,hr⟩ := bounds (by omega) hu ht
-    by_cases h : S.card = 795
-    · have he := hs h
-      rw [h] at hr
-      norm_num at hr
-      omega
-    have := margin (H := ((highPoints S).card:ℤ)) (show 796 ≤ (S.card:ℤ) by omega)
+    obtain ⟨J,hJ,hD,_,hb,_,hr⟩ := bounds (by omega) hu ht
+    have := margin (H := ((highPoints S).card:ℤ)) (show 794 ≤ (S.card:ℤ) by omega)
       hJ hD (by omega)
     omega
   exact Depth.upper S hu
 
-/-- The deficit below 795 is small enough to leave only nine candidate
-multiplicity vectors for a strict counterexample on 794 points. -/
-theorem at794 (S : Finset Orchard.Point) (hn : S.card = 794) :
-    N S 3 ≤ 104676 ∨
-      (N S 3 = 104677 ∧ N S 2 + 6 * N S 4 = 790 ∧ N S 4 ≤ 8 ∧
+/-- The stronger defect budget also settles the size two below the cutoff. -/
+theorem at792 (S : Finset Orchard.Point) (hn : S.card = 792) :
+    N S 3 ≤ orchardNumber S.card := by
+  by_contra! ht
+  obtain ⟨_,_,_,hs,hb,_,hr⟩ := bounds (by omega) (by omega) ht
+  have := hs hn
+  rw [hn] at hr
+  norm_num at hr
+  omega
+
+/-- The deficit below 794 is small enough to leave only two candidate
+multiplicity vectors for a strict counterexample on 793 points. -/
+theorem at793 (S : Finset Orchard.Point) (hn : S.card = 793) :
+    N S 3 ≤ 104412 ∨
+      (N S 3 = 104413 ∧ N S 2 + 6 * N S 4 = 789 ∧ N S 4 ≤ 1 ∧
        ∀ k, 5 ≤ k → N S k = 0) := by
-  by_cases ht : N S 3 ≤ 104676
+  by_cases ht : N S 3 ≤ 104412
   · exact .inl ht
   right
-  have he : orchardNumber S.card = 104676 := by rw [hn]; decide
+  have he : orchardNumber S.card = 104412 := by rw [hn]; decide
   obtain ⟨J,_,hd,_,hb,hb',hr⟩ := bounds (S := S) (by omega) (by omega) (by omega)
   have hp := pair_equation S
   rw [Port875.triples_eq,hn] at hp
@@ -153,12 +151,12 @@ theorem at794 (S : Finset Orchard.Point) (hn : S.card = 794) :
     have := line_le_max (by omega : 2 ≤ S.card) hi
     omega
 
-/-- At the boundary, four-point lines are disjoint on the given set. -/
-theorem overlap794 (S : Finset Orchard.Point) (hn : S.card = 794) (h : 104676 < N S 3) :
+/-- At the boundary, there is at most one four-point line. -/
+theorem overlap793 (S : Finset Orchard.Point) (hn : S.card = 793) (h : 104412 < N S 3) :
     let t := N S 4
     let H := (highPoints S).card
     H = 4*t := by
-  have hf : orchardNumber S.card = 104676 := by rw [hn]; decide
+  have hf : orchardNumber S.card = 104412 := by rw [hn]; decide
   obtain ⟨_,_,_,_,_,hc,hr⟩ := bounds (S := S) (by omega) (by omega) (by omega)
   have hh := highPoints_bound S
   rw [Orchard.Port875.count_eq] at hh
@@ -166,7 +164,7 @@ theorem overlap794 (S : Finset Orchard.Point) (hn : S.card = 794) (h : 104676 < 
   rw [hn,Port875.triples_eq] at he
   rw [hn] at hr
   norm_num at hr he
-  have ht := (at794 S hn).resolve_left (by omega)
+  have ht := (at793 S hn).resolve_left (by omega)
   have hx : KyOrchard.richCost S = 0 := by
     unfold KyOrchard.defects KyOrchard.ordinaryLines at he
     rw [Port875.count_eq,Port875.count_eq] at he
@@ -174,22 +172,22 @@ theorem overlap794 (S : Finset Orchard.Point) (hn : S.card = 794) (h : 104676 < 
   dsimp only
   omega
 
-/-- The short case at length 26 and the long case at length 43
-force a normalized allowance of at least 218/3 under uniform rescaling. -/
+/-- The short case at length 29 and the long case at length 46 force
+a normalized allowance of at least 145/2 under uniform rescaling. -/
 theorem scaling (K z C : ℤ) (hK : 0 ≤ K)
-    (h₂₆ : 52*(K+3*z) ≤ C + 32*z)
-    (h₄₃ : 86*(K+3*z) + 364*z ≤ C + 258*z + 12*37*z) :
-    218*K ≤ 3*C ∧ 8*K*794*793 + 2*(C-8*K)*790 ≤ C*70812 := by
+    (h₂₉ : 58*(K+2*z) ≤ C + 58*z)
+    (h₄₆ : 92*(K+2*z) + 242*z ≤ C + 184*z + 8*40*z) :
+    145*K ≤ 2*C ∧ 8*K*793*792 + 2*(C-8*K)*789 ≤ C*70722 := by
   constructor <;> linarith
 
 /-- This arithmetic witness meets the relaxed inequalities. It has no
 assertion of geometric realizability. -/
-theorem relaxed794 :
-    orchardNumber 794 = 104676 ∧
-    Nat.choose 794 2 = 3*104677 + 790 ∧
-    (70812 : ℤ) = 8*8654 + 2*790 ∧
-    (70812 : ℤ)+288 = 90*790 ∧
-    (12 : ℤ)*794*793 + 194*790 + 9544 = 109*70812 := by
+theorem relaxed793 :
+    orchardNumber 793 = 104412 ∧
+    Nat.choose 793 2 = 3*104413 + 789 ∧
+    (70722 : ℤ) = 8*8643 + 2*789 ∧
+    (70722 : ℤ)+288 = 90*789 ∧
+    (16 : ℤ)*793*792 + 258*789 + 2232 = 145*70722 := by
   decide +kernel
 
 end Orchard.Edge
