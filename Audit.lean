@@ -206,6 +206,51 @@ open Orchard
 #print axioms Depth.margin
 #print axioms Depth.upper
 #print axioms Depth.relaxed827
+#print axioms Edge.valid_rev
+#print axioms Edge.traced_rev
+#print axioms Edge.labelled_rev
+#print axioms Edge.endpoint
+#print axioms Edge.row_tests
+#print axioms Edge.score_mono
+#print axioms Edge.short_test
+#print axioms Edge.cases_test
+#print axioms Edge.long_test
+#print axioms Edge.full_score
+#print axioms Edge.witness
+#print axioms Edge.defect_zero
+#print axioms Edge.score_sum
+#print axioms Edge.extents
+#print axioms Edge.arm_bound
+#print axioms Edge.both_returns
+#print axioms Edge.returns
+#print axioms Edge.curve_bound
+#print axioms Edge.partner_eq
+#print axioms Edge.transfer_bounds
+#print axioms Edge.transfer_zero
+#print axioms Edge.column_eq
+#print axioms Edge.high_bound
+#print axioms Edge.clean_bound
+#print axioms Edge.holes
+#print axioms Edge.account
+#print axioms Edge.reverse
+#print axioms Edge.long_support
+#print axioms Edge.bootstrap
+#print axioms Edge.outside
+#print axioms Edge.cheap_card
+#print axioms Edge.cheap_subset
+#print axioms Edge.union_bound
+#print axioms Edge.shared
+#print axioms Edge.inside
+#print axioms Edge.population101
+#print axioms Edge.coarse_line
+#print axioms Edge.line_bound
+#print axioms Edge.bounds
+#print axioms Edge.margin
+#print axioms Edge.upper
+#print axioms Edge.at797
+#print axioms Edge.overlap797
+#print axioms Edge.scaling
+#print axioms Edge.relaxed797
 #print axioms Competitive.joint_price
 #print axioms Cover1776.refined_concentration
 #print axioms Cover1776.exact_maximum
@@ -411,6 +456,51 @@ open Orchard
 #check Depth.margin
 #check Depth.upper
 #check Depth.relaxed827
+#check Edge.valid_rev
+#check Edge.traced_rev
+#check Edge.labelled_rev
+#check Edge.endpoint
+#check Edge.row_tests
+#check Edge.score_mono
+#check Edge.short_test
+#check Edge.cases_test
+#check Edge.long_test
+#check Edge.full_score
+#check Edge.witness
+#check Edge.defect_zero
+#check Edge.score_sum
+#check Edge.extents
+#check Edge.arm_bound
+#check Edge.both_returns
+#check Edge.returns
+#check Edge.curve_bound
+#check Edge.partner_eq
+#check Edge.transfer_bounds
+#check Edge.transfer_zero
+#check Edge.column_eq
+#check Edge.high_bound
+#check Edge.clean_bound
+#check Edge.holes
+#check Edge.account
+#check Edge.reverse
+#check Edge.long_support
+#check Edge.bootstrap
+#check Edge.outside
+#check Edge.cheap_card
+#check Edge.cheap_subset
+#check Edge.union_bound
+#check Edge.shared
+#check Edge.inside
+#check Edge.population101
+#check Edge.coarse_line
+#check Edge.line_bound
+#check Edge.bounds
+#check Edge.margin
+#check Edge.upper
+#check Edge.at797
+#check Edge.overlap797
+#check Edge.scaling
+#check Edge.relaxed797
 #check Competitive.joint_price
 #check Cover1776.refined_concentration
 #check Cover1776.exact_maximum
@@ -466,7 +556,14 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 828 := by decide
+example : n₀ = 798 := by decide
+example : orchardNumber 798 = 105736 := by decide
+example : (8 : ℤ)*798*797 + 130*792 = 73*(90*792-288) + 8592 := by decide
+example : (8 : ℤ)*799*798 + 130*795 = 73*(90*795-288) + 2040 := by decide
+example : Edge.outgoing 25 = 8 ∧ Edge.outgoing 46 = 184 ∧
+    Edge.incoming .last .first 46 2 3 5 = 228 := by decide +kernel
+
+/- Historical checks for the interior-only certificate. -/
 example : orchardNumber 828 = 113851 := by decide
 example : (224 : ℤ)*828*827 + 3792*822 = 2120*(90*822-288) + 275328 := by decide
 

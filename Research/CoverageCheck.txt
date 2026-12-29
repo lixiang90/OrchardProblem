@@ -1,9 +1,15 @@
-OrchardProblem | Selected audit results for 828, 875 and 1776
+OrchardProblem | Selected audit results for 798, 828, 875 and 1776
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 https://github.com/ky-reflection/orchard-problem.git
 46a95e221073f48e6b0b34f914ef445ecb0571b7
 Generated tree | SHA-256 over sorted module names, NULs and binary file digests
 501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
+ca3b32e316f953f8920916a98c483097b86b62783083fa19287f5f3cdab7907d Orchard/EndGeometry.lean
+d8110a19f4f6c1b4e66cf742a135c832f2531c6f7a5232c4f3c41bc261a74f0a Orchard/EndTable.lean
+1fe36e0916d4c2099bc6c74ff27e2398eb2534d95a4f349da376fdccc3f75ea8 Orchard/EndStrip.lean
+1990c4a5f873ebd16137227640f78694665540f56f6fc9117111c987e71d7da6 Orchard/EndBill.lean
+404f522e3d4a5efdc791b167c003b379f307c601688d0ac719c2aba1950d7c9d Orchard/EndPopulation.lean
+b9844e7aa9776395fd9b2a292e47fe62a117e70c2f34dd3b33992aaad014f151 Orchard/EndBound.lean
 118388b2ab29998249d0a6c61e32e459b55510bb1ef38ea8fe580d8b20e6d388 Orchard/DepthTable.lean
 d7b2b390e268ec63c037366d171d486be12670c2ca4c73d4b6e6c14f17efcbe0 Orchard/DepthOrbit.lean
 df6286ec7220071b86daf4fa94e3034288c4fd261546911e2f26c141ecadaa6c Orchard/DepthStrip.lean
@@ -11,8 +17,8 @@ df6286ec7220071b86daf4fa94e3034288c4fd261546911e2f26c141ecadaa6c Orchard/DepthSt
 fa166ff5f7b3e894a8e0ab49b45019e824ccdeab48f5cc301d3415b35e6ed19b Orchard/DepthBound.lean
 907cebd965e6a39eae7da4825c597397023700711a54b556a655966457f5b529 Orchard/Port875.lean
 4ece8a3001515683be0b5aa16e80387471ae7c05f430571daf857b821a0a79e2 Research/Cover1776.lean
-31d5d3ee0d9760c974d32153fe7c1dc93fd3641ef65c8c20e4402a3759640593 Statement.lean
-0deac69f942ba97efd05eb0565216079374c48e9f9c7f3cf297d1afc00758f3e Audit.lean
+36271861c6d62023064615d001ab9b98c18f68cb97c358067f2d123427609a80 Statement.lean
+301e74fd910e416f700e0155af086221f15ba547cc8be6c58ed51be260501f24 Audit.lean
 
 lake env lean -DwarningAsError=true Statement.lean
 lake env lean -DwarningAsError=true Audit.lean
@@ -80,6 +86,51 @@ lake env lean -DwarningAsError=true Audit.lean
 'Orchard.Depth.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Depth.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Depth.relaxed827' does not depend on any axioms
+'Orchard.Edge.valid_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.traced_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.labelled_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.row_tests' does not depend on any axioms
+'Orchard.Edge.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.short_test' depends on axioms: [propext]
+'Orchard.Edge.cases_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.long_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.full_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.extents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.arm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.both_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.curve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.partner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.transfer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.transfer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.column_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.clean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.long_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.bootstrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.cheap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.cheap_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.population101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.coarse_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.at797' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.overlap797' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.relaxed797' does not depend on any axioms
 'Orchard.Competitive.joint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.refined_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]

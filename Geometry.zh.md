@@ -1,6 +1,6 @@
 # 定理 1.3 的两个几何步骤
 
-[最终声明](Orchard/Complete.lean) 中的等号分类使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`，再由 [Savings](Orchard/Savings.lean) 改进为 `Competitive.net_price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。原阈值 $1799$ 的推导见[计数证明](Proof.zh.md)，加强到 $1776$ 的等号分类和 $875$ 的最大值证明见[覆盖与反向计数](Research/Coverage.zh.md)。从 $828$ 起的最大值证明另见[条带上的双向计数](Research/Depth.zh.md)。
+[最终声明](Orchard/Complete.lean) 中的等号分类使用局部三次曲线覆盖和[群律](Orchard/GroupLaw.lean) `cubic_law`。从[完整覆盖](Orchard/Packed.lean) `Competitive.cover` 与[部分覆盖](Orchard/Sparse.lean) `Competitive.sparse` 出发，第 4 节进一步证明 [Prices](Orchard/Prices.lean) 中的 `Competitive.cover19` 和 `Competitive.price`，再由 [Savings](Orchard/Savings.lean) 改进为 `Competitive.net_price`。第一部分还给出 [LocalCover](Orchard/LocalCover.lean) 中命题 5.3 的弱化形式 `intermediate`。原阈值 $1799$ 的推导见[计数证明](Proof.zh.md)，加强到 $1776$ 的等号分类和 $875$ 的最大值证明见[覆盖与反向计数](Research/Coverage.zh.md)。将最大值阈值先后降至 $828$ 和 $798$ 的证明见[条带上的双向计数](Research/Depth.zh.md)和[端点与公共点](Research/Endpoint.zh.md)。
 
 ## 一　从局部覆盖得到命题 5.3 的弱化形式
 

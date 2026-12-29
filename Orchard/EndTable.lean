@@ -1,0 +1,108 @@
+module
+
+public import Orchard.DepthTable
+
+/-!
+# A three-valued column score including endpoints
+
+The gap bounds and the cycle cut are unchanged. An endpoint scores two
+when there are at least 26 further columns. The inner sum starts at depth
+four, so every reverse witness can be transferred to the same cubic.
+-/
+@[expose] public section
+namespace Orchard.Edge
+open KyOrchard.RealRows.Clip
+open Orchard.Depth (left right kind)
+
+def row (a b : ℕ) : ℕ :=
+  if b ≥ 26 ∨ a ≥ 17 ∨ (a ≥ 5 ∧ b ≥ 25) ∨ (a ≥ 7 ∧ b ≥ 23) ∨
+    (a ≥ 9 ∧ b ≥ 22) ∨ (a ≥ 14 ∧ b ≥ 21) ∨ (a ≥ 15 ∧ b ≥ 19) ∨
+    (a ≥ 16 ∧ b ≥ 17) then 2 else
+  if b ≥ 24 ∨ a ≥ 15 ∨ (a ≥ 1 ∧ b ≥ 23) ∨ (a ≥ 3 ∧ b ≥ 22) ∨
+    (a ≥ 5 ∧ b ≥ 20) ∨ (a ≥ 10 ∧ b ≥ 17) then 1 else 0
+
+def score (i j : ℕ) : ℕ := row (min 26 (min i j)) (min 26 (max i j))
+
+theorem score_comm (i j : ℕ) : score i j = score j i := by
+  rw [score,score,min_comm i j,max_comm i j]
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 30000000
+
+theorem row_tests :
+    ∀ a b : Fin 27, row a b ≤ 2 ∧ row a b ≤ row (a.val+1) b ∧
+      row a b ≤ row a (b.val+1) := by decide +kernel
+
+theorem score_le (i j : ℕ) : score i j ≤ 2 :=
+  (row_tests ⟨min 26 (min i j),by omega⟩ ⟨min 26 (max i j),by omega⟩).1
+
+theorem score_mono {a b c d : ℕ} (ha : a ≤ c) (hb : b ≤ d) : score a b ≤ score c d := by
+  have step {i j k l : ℕ} (h : i ≤ k) (h' : j ≤ l) (hk : k ≤ 26) (hl : l ≤ 26) :
+      row i j ≤ row k l := by
+    have s : row i j ≤ row k j := by
+      induction k, h using Nat.le_induction with
+      | base => exact le_rfl
+      | succ k _ ih =>
+        exact (ih (by omega)).trans (row_tests ⟨k,by omega⟩ ⟨j,by omega⟩).2.1
+    induction l, h' using Nat.le_induction with
+    | base => exact s
+    | succ l _ ih =>
+      exact (ih (by omega)).trans (row_tests ⟨k,by omega⟩ ⟨l,by omega⟩).2.2
+  unfold score
+  apply step <;> omega
+
+/-- Both partners receive the same score. -/
+def outgoing (m : ℕ) : ℕ :=
+  ((List.range m).map fun i => score i (m-1-i) + score i (m-1-i)).sum
+
+/-- s is the unused allowance, truncated to seven. A cycle of q gives a
+second cap when the allowance is small. Interchanging the contacts treats r. -/
+def arm (x y : Entry) (k l i j s : ℕ) : ℕ :=
+  let a := left x k i j
+  let b := right y l i j
+  match x,y with
+  | .first,.last =>
+    if 44 ≤ i+j+1 ∧ i+j+1+s ≤ 50 then score (min a (j+s)) (min b (i+s)) else score a b
+  | _,_ => score a b
+
+def mix (a b : ℕ) := a + b + 2*max a b
+
+def pair (x y : Entry) (k l i j s : ℕ) : ℕ :=
+  mix (arm x y k l i j s) (arm y x l k i j s)
+
+def incoming (x y : Entry) (m k l s : ℕ) : ℕ :=
+  ((List.range (m-8)).map fun a => pair x y k l (a+4) (m-1-(a+4)) s).sum
+
+theorem full_score {i j : ℕ} (hm : 37 ≤ i+j+1) :
+    score i j = 2 := by
+  have hu := score_le i j
+  unfold score row at *
+  split_ifs <;> omega
+
+theorem short_test : ∀ m : Fin 37, 2*m.val*6 ≤ 292 + outgoing m := by
+  decide +kernel
+
+theorem cases_test : ∀ a : Fin 12, ∀ b : Fin 24, ∀ t : Fin 8,
+    let m := a.val + 37
+    let k := b.val + 2
+    let s := t.val
+    (m < 44 → s = 0) → k + 3 + s ≤ 102 - 2*m → ∀ u v : Fin 3,
+    12*m + incoming (kind u) (kind v) m k (102-2*m-k-s) s ≤
+      292 + outgoing m + 8*(m-8) := by
+  decide +kernel
+
+theorem long_test (x y : Entry) {m k s : ℕ} (hm : 37 ≤ m) (hu : m ≤ 48) (hk : 2 ≤ k)
+    (ht : s ≤ 7) (hz : m < 44 → s = 0) (hs : k+3+s ≤ 102-2*m) :
+    12*m + incoming x y m k (102-2*m-k-s) s ≤ 292 + outgoing m + 8*(m-8) := by
+  have cover (z : Entry) : ∃ u : Fin 3, kind u = z := by
+    cases z
+    · exact ⟨0,rfl⟩
+    · exact ⟨1,rfl⟩
+    · exact ⟨2,rfl⟩
+  obtain ⟨u,rfl⟩ := cover x
+  obtain ⟨v,rfl⟩ := cover y
+  have h := cases_test ⟨m-37,by omega⟩ ⟨k-2,by omega⟩ ⟨s,by omega⟩
+  simp only [Nat.sub_add_cancel hm,Nat.sub_add_cancel hk] at h
+  exact h hz hs u v
+
+end Orchard.Edge
