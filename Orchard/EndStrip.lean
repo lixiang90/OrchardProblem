@@ -36,11 +36,11 @@ lemma Column.regular {i : ℕ} (h : Column S p x d i) : Regular S p x (d.r i) :=
   exact h.valid.central i (by have := h.bound; omega)
 
 def scores (S : Finset Point) (p x : Point) : Finset ℕ :=
-  (range 3).filter fun v => ∃ e i, Column S p x e i ∧ v = score i (e.m-1-i)
+  (range 4).filter fun v => ∃ e i, Column S p x e i ∧ v = score i (e.m-1-i)
 
 def value (S : Finset Point) (p x : Point) : ℕ := (scores S p x).sup id
 
-lemma value_le (S : Finset Point) (p x : Point) : value S p x ≤ 2 := by
+lemma value_le (S : Finset Point) (p x : Point) : value S p x ≤ 3 := by
   apply Finset.sup_le
   intro n hn
   exact Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp hn).1)
@@ -82,10 +82,17 @@ lemma score_sum (h : d.Valid S p) (ht : d.Traced S p) :
 of the first strip. A missing witness contributes zero. -/
 lemma extents (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
     (hs : Spans S) (hf : Supports p d.partners F) (hl : F.noLine)
-    {i : ℕ} (hi : 4 ≤ i) (hj : i+4 < d.m) :
+    {k l : ℕ} (hk : Gap d (smoothSet S F) p g k) (hb : Gap d.flip (smoothSet S F) p g l)
+    {i : ℕ} (hi : 3 ≤ i) (hj : i+3 < d.m) :
     ∃ a b, Ray ((smoothSet S F).image g) (g p) (g (d.q i)) (g (d.r i)) (d.delta p g) a ∧
       Ray ((smoothSet S F).image g) (g p) (g (d.q i)) (g (d.r i)) (-d.delta p g) b ∧
-      value S (d.q i) p ≤ score a b := by
+      (¬ ((k = 2 ∧ d.m-1-i = 3) ∨ (l = 2 ∧ i = 3)) → value S (d.q i) p ≤ score a b) := by
+  have hk₂ := h.gap_two hk
+  have hl₂ := h.flip.gap_two hb
+  by_cases blocked : (k = 2 ∧ d.m-1-i = 3) ∨ (l = 2 ∧ i = 3)
+  · obtain ⟨a,b,ha,hb',_⟩ := (h.zero_width (i := i) (by omega)).extent
+    exact ⟨0,0,Ray.empty ha (mem_image_of_mem _ (h.second (by omega))),
+      Ray.empty hb' (mem_image_of_mem _ (h.second (by omega))),fun h' => (h' blocked).elim⟩
   by_cases hz : value S (d.q i) p = 0
   · obtain ⟨a,b,ha,hb,_⟩ := (h.zero_width (i := i) (by omega)).extent
     exact ⟨0,0,Ray.empty ha (mem_image_of_mem _ (h.second (by omega))),
@@ -96,7 +103,14 @@ lemma extents (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
   have inside : e.region (d.q i) ⊆ smoothSet S F ∧
       (e.delta (d.q i) g = d.delta p g ∨ e.delta (d.q i) g = -d.delta p g) := by
     cases j with
-    | zero => exact endpoint h ht hs hf.1 hl hi hj he.valid he.traced he.partner
+    | zero =>
+      apply endpoint h ht hs hf.1 hl hi hj _ _ he.valid he.traced he.partner
+      · intro hlast
+        exact (mem_sdiff.mp (hk.inside 2 (by omega))).2
+      intro hfirst
+      have he' := hb.inside 2 (by omega)
+      rw [Run.flip_unused] at he'
+      exact (mem_sdiff.mp he').2
     | succ j =>
       have hh : Interior S (d.q i) p e j := ⟨he.valid,he.traced,he.bound,he.partner⟩
       exact ⟨hd.transverse_inside hs hh hf hl (.inl ⟨by omega,by omega⟩),
@@ -109,10 +123,10 @@ lemma extents (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
   rw [he.partner,← hr] at h₁ h₂
   rcases inside.2 with hδ | hδ
   · rw [hδ] at h₁ h₂
-    exact ⟨_,_,h₁,h₂,(hv.trans (score_comm _ _)).le⟩
+    exact ⟨_,_,h₁,h₂,fun _ => (hv.trans (score_comm _ _)).le⟩
   rw [hδ] at h₁ h₂
   rw [neg_neg] at h₂
-  exact ⟨_,_,h₂,h₁,hv.le⟩
+  exact ⟨_,_,h₂,h₁,fun _ => hv.le⟩
 
 lemma arm_bound {W : Finset Point} (h : Labelled S W κ g p d)
     {i j k l k' l' a b s : ℕ} {x y : Clip.Entry} (hij : i+j+1 = d.m)
@@ -148,12 +162,12 @@ lemma both_returns (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
     (hx : Hit p d g u k) (hy : Hit p d.flip g v l)
     (hk : Contact (smoothSet S F) p d g u k) (hb : Contact (smoothSet S F) p d.flip g v l)
     (he : 44 ≤ d.m → d.m+s ≤ 50 → 2*d.m+k+l+s = 102)
-    (hll : l ≤ l') (hu : (smoothSet S F).card ≤ 101)
-    {i : ℕ} (hi : 4 ≤ i) (hj : i+4 < d.m) :
+    (hl₃ : 3 ≤ l) (hll : l ≤ l') (hu : (smoothSet S F).card ≤ 101)
+    {i : ℕ} (hi : 3 ≤ i) (hj : i+3 < d.m) :
     mix (value S (d.q i) p) (value S (d.r i) p) ≤ pair u v k l' i (d.m-1-i) s := by
-  obtain ⟨a,b,ha,hb',hq⟩ := extents h ht hs hf hl hi hj
+  obtain ⟨a,b,ha,hb',hq⟩ := extents h ht hs hf hl hg hg' hi hj
   have hf' : Supports p d.flip.partners F := by rwa [Run.partners_flip]
-  obtain ⟨e,f,h₁,h₂,hr⟩ := extents h.flip ht.flip hs hf' hl hi hj
+  obtain ⟨e,f,h₁,h₂,hr⟩ := extents h.flip ht.flip hs hf' hl hg' hg hi hj
   have hsum : i+(d.m-1-i)+1 = d.m := by omega
   have h₁' := h₁
   have h₂' := h₂
@@ -163,17 +177,26 @@ lemma both_returns (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
   have hb'' := hb'
   rw [← h.flip_delta] at h₁' hb''
   obtain ⟨he',hb₀⟩ := hb hsum h₁' hb'' l' hll
-  have hq' := hq.trans (arm_bound h hsum hg hg' hx hy ha hb' ha' hb₀ he hu)
-  have hr' := hr.trans (arm_bound h.flip hsum hg' hg hy hx h₁ h₂ he' hf''
-    (s := s) (by change 44 ≤ d.m → _; intro hm hs'; have := he hm hs'; change 2*d.m+l+k+s = 102; omega) hu)
+  have hq' : value S (d.q i) p ≤ cap u v k l' i (d.m-1-i) s := by
+    unfold cap
+    split
+    · exact value_le _ _ _
+    exact (hq (by omega)).trans (arm_bound h hsum hg hg' hx hy ha hb' ha' hb₀ he hu)
+  have hr' : value S (d.r i) p ≤ cap v u l' k i (d.m-1-i) s := by
+    unfold cap
+    split
+    · exact value_le _ _ _
+    exact (hr (by change ¬ ((l = 2 ∧ d.m-1-i = 3) ∨ (k = 2 ∧ i = 3)); omega)).trans
+      (arm_bound h.flip hsum hg' hg hy hx h₁ h₂ he' hf''
+        (s := s) (by change 44 ≤ d.m → _; intro hm hs'; have := he hm hs'; change 2*d.m+l+k+s = 102; omega) hu)
   unfold pair mix
   exact Nat.add_le_add (Nat.add_le_add hq' hr') (Nat.mul_le_mul_left _ (max_le_max hq' hr'))
 
 lemma returns (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
     (ho : d.OneSided S) (hs : Spans S) (hf : Supports p d.partners F) (hl : F.noLine)
     (ha : (smoothSet S F).card ≤ 101) (hm : 37 ≤ d.m) (hu : d.m ≤ 48) :
-    12*d.m + (∑ i ∈ Ico 4 (d.m-4), mix (value S (d.q i) p) (value S (d.r i) p)) ≤
-      292 + outgoing d.m + 8*(d.m-8) := by
+    18*d.m + (∑ i ∈ Ico 3 (d.m-3), mix (value S (d.q i) p) (value S (d.r i) p)) ≤
+      436 + outgoing d.m + 12*(d.m-6) := by
   have hsize := h.unused_card
   have hc : (d.unused (smoothSet S F) g).card < d.m := by omega
   obtain ⟨k,_,hk⟩ := h.gap_exists hc
@@ -190,18 +213,18 @@ lemma returns (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
   have hs₃ : 44 ≤ d.m → d.m+s ≤ 50 → 2*d.m+k+l+s = 102 := by unfold s; split <;> omega
   have test := long_test u v hm hu (h.gap_two hk) hs₀ hs₁ (by omega)
   refine le_trans (Nat.add_le_add_left ?_ _) test
-  rw [incoming,← Clip.trimmed d.m 4 (fun i => pair u v k (102-2*d.m-k-s) i (d.m-1-i) s)]
+  rw [incoming,← Clip.trimmed d.m 3 (fun i => pair u v k (102-2*d.m-k-s) i (d.m-1-i) s)]
   apply sum_le_sum
   intro i hi
   rw [mem_Ico] at hi
-  exact both_returns h ht hs hf hl hk hl' hx hy hx' hy' hs₃ (by omega) ha hi.1 (by omega)
+  exact both_returns h ht hs hf hl hk hl' hx hy hx' hy' hs₃ (by omega) (by omega) ha hi.1 (by omega)
 
 /-- The table applies to the actual real cubic supporting the run. -/
 theorem curve_bound (h : d.Valid S p) (ht : d.Traced S p) (ho : d.OneSided S)
     (hs : Spans S) (hf : Supports p d.partners F) (hl : F.noLine)
     (ha : (smoothSet S F).card ≤ 101) (hm : 37 ≤ d.m) :
-    12*d.m + (∑ i ∈ Ico 4 (d.m-4), mix (value S (d.q i) p) (value S (d.r i) p)) ≤
-      292 + outgoing d.m + 8*(d.m-8) := by
+    18*d.m + (∑ i ∈ Ico 3 (d.m-3), mix (value S (d.q i) p) (value S (d.r i) p)) ≤
+      436 + outgoing d.m + 12*(d.m-6) := by
   have hlen := (h.four_smooth_rows ho hf hl).trans ha
   rw [h.card] at hlen
   let C : Curve := ⟨F,hf.1,hl⟩

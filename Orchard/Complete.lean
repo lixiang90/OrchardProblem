@@ -29,7 +29,7 @@ theorem Competitive.exact {P : Finset Point} {k : ℕ} (h : Competitive P)
   exact ⟨hc,(coset_equality hc h.1).mpr (by omega)⟩
 
 /-- Sufficient size for the sharp bound, without an equality classification. -/
-def n₀ : ℕ := 798
+def n₀ : ℕ := 795
 
 /-- The separate proof of the equality classification has a larger cutoff. -/
 def rigidityThreshold : ℕ := 1776
@@ -42,17 +42,17 @@ theorem competitive_exact {P : Finset Point} (hn : rigidityThreshold ≤ P.card)
 theorem orchard : OrchardFrom n₀ := Edge.upper
 
 /-- Theorem 1.3 in the notation of the paper. No general-position assumption. -/
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 798 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 795 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 := by
-  rw [← floor_real _ ((show 3 ≤ 798 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 795 by decide).trans hn)]
   exact orchard P hn
 
-theorem orchard_real (P : Finset Point) (hn : 798 ≤ P.card) :
+theorem orchard_real (P : Finset Point) (hn : 795 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1 :=
   theorem_1_3 P hn
 
 /-- The upper bound is attained at every size above the threshold. -/
-theorem orchard_max (n : ℕ) (hn : 798 ≤ n) :
+theorem orchard_max (n : ℕ) (hn : 795 ≤ n) :
     IsGreatest {t | ∃ P : Finset Point, P.card = n ∧ N P 3 = t} (orchardNumber n) := by
   constructor
   · obtain ⟨P,hp,ht,_⟩ := attain n (by omega)
@@ -61,10 +61,10 @@ theorem orchard_max (n : ℕ) (hn : 798 ≤ n) :
     subst n
     exact orchard P hn
 
-theorem orchard_exact (n : ℕ) (hn : 798 ≤ n) :
+theorem orchard_exact (n : ℕ) (hn : 795 ≤ n) :
     IsGreatest {t | ∃ P : Finset (ℝ × ℝ), P.card = n ∧ N P 3 = t}
       (⌊(n : ℝ) * (n - 3) / 6⌋₊ + 1) := by
-  rw [← floor_real _ ((show 3 ≤ 798 by decide).trans hn)]
+  rw [← floor_real _ ((show 3 ≤ 795 by decide).trans hn)]
   exact orchard_max n hn
 
 variable {P : Finset Point}

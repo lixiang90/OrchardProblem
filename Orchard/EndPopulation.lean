@@ -8,7 +8,7 @@ public import Orchard.DepthBound
 Use the exterior and interior price estimates of KyOrchard.CrossCap and
 KyOrchard.CrossCut with the parity of each charge retained.  If the
 number of originals is even, all 102 interior terms gain a unit. If it
-is odd, the exterior charge cannot be 91. This works down to 797.
+is odd, the exterior charge cannot be 91. At 794 we retain a separate lower bound on the total charge.
 -/
 @[expose] public section
 noncomputable section
@@ -23,11 +23,11 @@ namespace Orchard.Edge
 
 variable {S : Finset Point} {p : Point} {F : Form ℝ} (c : ArrangementRuns S)
 
-private lemma span (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
+private lemma span (hn : 794 ≤ S.card) (hl : maxLine S ≤ 41)
     {s : ℤ} (hs : 98 ≤ s) {a : ℕ} (has : 2*((a-3)/2:ℕ) ≤ s)
     (cap : ∀ B : Form ℝ, B.full → B.noLine → (zeroSet S B).card ≤ a)
     (hp : p ∈ S) (he : p ∉ highPoints S) :
-    796 ≤ (c.system.pivot p).count*s + (c.system.pivot p).holes := by
+    793 ≤ (c.system.pivot p).count*s + (c.system.pivot p).holes := by
   have ht := clean_span c (s := s) (by omega) hp he (by omega) (by
     intro B hb hl' k hk
     have := cap B hb hl'
@@ -54,7 +54,7 @@ lemma long_support (hw : c.Witnessed) (hn : 2 ≤ S.card) (hp : p ∈ S)
   have := line_le_max hn hi
   omega
 
-theorem bootstrap (hw : c.Witnessed) (hv : Violates S) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
+theorem bootstrap (hw : c.Witnessed) (hv : Violates S) (hn : 794 ≤ S.card) (hl : maxLine S ≤ 41)
     (hb : total c.system.pivots Pivot.charge + 648 ≤
       90*((S.card:ℤ) - (highPoints S).card)) :
     (∀ q ∈ S, q ∉ highPoints S → 72 ≤ (c.system.pivot q).charge) ∧
@@ -147,7 +147,7 @@ at least 102 originals. The price budget gives ten such points. -/
 def cheap (c : ArrangementRuns S) : Finset Point :=
   S.filter fun p => (c.system.pivot p).charge < 91
 
-lemma cheap_card (hn : 797 ≤ S.card)
+lemma cheap_card (hn : 794 ≤ S.card)
     (hb : total c.system.pivots Pivot.charge + 648 ≤
       90*((S.card:ℤ) - (highPoints S).card)) : 10 ≤ (cheap c).card := by
   have h := sum_le_sum (s := S \ cheap c) (f := fun _ => (91:ℤ))
@@ -171,32 +171,36 @@ lemma cheap_subset (hf : F.full) (hg : F.noLine) (ha : 102 ≤ (zeroSet S F).car
   have := c.system.exterior_round hf hg (mem_offSet.mpr ⟨hs,h⟩)
   omega
 
-/-- Strips contained in U can overlap arbitrarily. The cost of the
-extra five points is paid once for their entire union. -/
+/-- Long strips share U and have at most 98 partners each.
+One such strip costs two extra places. Any two of them together use at
+most 101 places. The second conclusion keeps track of that distinction. -/
 lemma union_bound {U : Finset Point} (hu : U.card ≤ 101) (L : List (Finset Point))
-    (h : ∀ T ∈ L, T.card ≤ 96 ∨ T ⊆ U) :
-    (System.union L).card ≤ 96*L.length+5 ∧
-      (U ∪ System.union L).card ≤ 96*L.length+101 := by
+    (h : ∀ T ∈ L, T.card ≤ 96 ∨ T.card ≤ 98 ∧ T ⊆ U) :
+    (System.union L).card ≤ 96*L.length+2 ∧
+      ((System.union L).card ≤ 96*L.length ∨ (U ∪ System.union L).card ≤ 96*L.length+98) := by
   induction L with
-  | nil => simp [System.union,hu]
+  | nil => simp [System.union]
   | cons T L ih =>
     obtain ⟨h₁,h₂⟩ := ih (fun t ht => h t (List.mem_cons_of_mem _ ht))
     rw [System.union,List.length_cons]
-    rcases h T (List.mem_cons_self ..) with ht|ht
-    · have := card_union_le T (System.union L)
-      have := card_union_le T (U ∪ System.union L)
+    have := card_union_le T (System.union L)
+    rcases h T (List.mem_cons_self ..) with ht|⟨ht,hs⟩
+    · have := card_union_le T (U ∪ System.union L)
       rw [union_left_comm U]
       omega
-    rw [← union_assoc,union_eq_left.mpr ht]
-    have := card_le_card (union_subset_union ht (Subset.refl (System.union L)))
+    rw [← union_assoc,union_eq_left.mpr hs]
+    have := card_le_card (union_subset_union hs (Subset.refl (System.union L)))
+    have := card_union_le U (System.union L)
     omega
 
 /-- When F has 102 originals, every run of more than 96 partners is
 confined to F. A clean pivot on F is itself excluded from the cover. -/
-lemma shared (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
-    (hc : 10 ≤ (cheap c).card) (hf : F.full) (hg : F.noLine)
+lemma shared (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : maxLine S ≤ 41)
+    (hc : 10 ≤ (cheap c).card)
+    (cap : ∀ B : Form ℝ, B.full → B.noLine → (zeroSet S B).card ≤ 102)
+    (hf : F.full) (hg : F.noLine)
     (ha : (zeroSet S F).card = 102) (hp : p ∈ zeroSet S F) (he : p ∉ highPoints S) :
-    (S.card:ℤ)-6 ≤ (c.system.pivot p).count*96 + (c.system.pivot p).holes := by
+    (S.card:ℤ)-3 ≤ (c.system.pivot p).count*96 + (c.system.pivot p).holes := by
   have hs := (mem_zeroSet.mp hp).1
   let U := (zeroSet S F).erase p
   have hu : U.card ≤ 101 := by simp [U,card_erase_of_mem hp,ha]
@@ -211,6 +215,8 @@ lemma shared (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
     right
     obtain ⟨k,hk⟩ := even_size c hs ht
     obtain ⟨B,hb,hnl,ha'⟩ := long_support c hw (by omega) hs he ht (by omega)
+    have := cap B hb.1 hnl
+    refine ⟨by omega,?_⟩
     have common := cheap_subset c hb.1 hnl (by omega)
     have sup' : Supports p (cheap c) B :=
       ⟨hb.1,hb.2.1,fun _ hq => (mem_zeroSet.mp (common hq)).2⟩
@@ -218,7 +224,7 @@ lemma shared (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
     obtain ⟨hne,hqs⟩ := mem_erase.mp (c.system.partners p hs T ht hq)
     exact mem_erase.mpr ⟨hne,mem_zeroSet.mpr
       ⟨hqs,sup.transfer hg h₂ hc sup' (hb.2.2 _ hq)⟩⟩)
-  have hcov : (c.system.covered p).card ≤ 96*(c.system.strips p).length+5 := bound.1
+  have hcov : (c.system.covered p).card ≤ 96*(c.system.strips p).length+2 := bound.1
   have hsc : c.system.covered p ⊆ S.erase p := by
     intro q hq
     obtain ⟨T,ht,hq⟩ := System.exists_strip hq
@@ -228,44 +234,57 @@ lemma shared (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
   rw [System.count,System.holes_card,System.holes]
   omega
 
-lemma inside (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
-    (hc : 10 ≤ (cheap c).card) (hf : F.full) (hg : F.noLine)
+lemma inside (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : maxLine S ≤ 41)
+    (hc : 10 ≤ (cheap c).card)
+    (cap : ∀ B : Form ℝ, B.full → B.noLine → (zeroSet S B).card ≤ 102)
+    (hf : F.full) (hg : F.noLine)
     (ha : (zeroSet S F).card = 102) (hp : p ∈ zeroSet S F) :
-    216 + ((S.card:ℤ)-1)%2 + 2*(defectDegree S p:ℤ) ≤
-      3*(c.system.pivot p).charge + (if p ∈ highPoints S then 270 else 0) := by
+    (if (S.card:ℤ) = 794 then 215 else 216 + ((S.card:ℤ)-1)%2) + 2*(defectDegree S p:ℤ) ≤
+      3*(c.system.pivot p).charge + (if p ∈ highPoints S then 217 else 0) := by
   have hs := (mem_zeroSet.mp hp).1
   have := c.degree_le_holes hs
   have := c.system.charge_parity c.paths hs
-  split
-  · rw [Pivot.charge,System.count]
+  by_cases he : p ∈ highPoints S
+  · rw [ite_eq_left he,Pivot.charge,System.count]
     omega
-  next he =>
-    have := shared c hw hn hl hc hf hg ha hp he
+  · rw [ite_eq_right he]
+    have := shared c hw hn hl hc cap hf hg ha hp he
     unfold Pivot.charge at *
     omega
 
-private lemma cut_price {n outJ inJ extra H R X : ℤ} (hn : 797 ≤ n)
+private lemma cut_price {n outJ inJ extra H R X : ℤ} (hn : 794 ≤ n)
     (h₁ : (n-102)*(276-(n-1)%2) ≤ 3*outJ+2*X)
-    (h₂ : 102*(216+(n-1)%2) + 2*(2*R + X) ≤ 3*inJ+extra)
-    (hb : outJ + inJ + 648 ≤ 90*(n-H)) (hu : extra ≤ 270*H) (hr : 0 ≤ R) :
+    (h₂ : 102*(if n = 794 then 215 else 216+(n-1)%2) + 2*(2*R + X) ≤ 3*inJ+extra)
+    (hb : outJ + inJ + 648 ≤ 90*(n-H)) (hu : extra ≤ 217*H) (hr : 0 ≤ R) (hh : 0 ≤ H)
+    (hx : n = 794 → 3*(outJ+inJ)+217*H < 212230) :
     False := by
+  by_cases he : n = 794
+  · have := hx he
+    subst n
+    norm_num at h₁ h₂
+    omega
+  rw [ite_eq_right he] at h₂
   rcases show (n-1)%2 = 0 ∨ (n-1)%2 = 1 by omega with hpar|hpar <;>
     rw [hpar] at h₁ h₂ <;> omega
 
-theorem population101 (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S ≤ 41)
+theorem population101
+    (cap : ∀ B : Form ℝ, B.full → B.noLine → (zeroSet S B).card ≤ 102)
+    (hx : S.card = 794 → 3*total c.system.pivots Pivot.charge +
+      217*((highPoints S).card:ℤ) < 212230)
+    (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : maxLine S ≤ 41)
     (hb : total c.system.pivots Pivot.charge + 648 ≤
       90*((S.card:ℤ) - (highPoints S).card)) (hf : F.full) (hg : F.noLine) :
-    (zeroSet S F).card ≤ 102 → (zeroSet S F).card ≤ 101 := by
-  intro hcap
+    (zeroSet S F).card ≤ 101 := by
+  have hcap := cap F hf hg
   have hc₀ := cheap_card c hn hb
   by_contra! h
   let A := zeroSet S F
   have he : A.card = 102 := by unfold A; omega
   have ha : A ⊆ S := fun _ hx => (mem_zeroSet.mp hx).1
   have h₁ := sum_le_sum (s := S \ A) fun _ hp => outside c hf hg he hp
-  have h₂ := sum_le_sum (s := A) fun _ hp => inside c hw hn hl hc₀ hf hg he hp
-  have hu : (∑ p ∈ A, if p ∈ highPoints S then (270:ℤ) else 0) ≤
-      270*((highPoints S).card:ℤ) := by
+  have h₂ := sum_le_sum (s := A) fun _ hp => inside c hw hn hl hc₀ cap hf hg he hp
+  have hu : (∑ p ∈ A, if p ∈ highPoints S then (217:ℤ) else 0) ≤
+      217*((highPoints S).card:ℤ) := by
     rw [← sum_filter,sum_const,nsmul_eq_mul]
     have hm : A.filter (fun p => p ∈ highPoints S) ⊆ highPoints S :=
       fun _ hx => (mem_filter.mp hx).2
@@ -277,9 +296,11 @@ theorem population101 (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : maxLine S �
     card_sdiff_of_subset ha,he] at h₁
   rw [sum_add_distrib,sum_const,nsmul_eq_mul,← mul_sum,← Nat.cast_sum,sum_degree_cut ha,
     sum_add_distrib,← mul_sum,he] at h₂
-  rw [System.total_charge,← sum_sdiff ha] at hb
+  rw [System.total_charge,← sum_sdiff ha] at hb hx
   rw [Nat.cast_sub (by omega : 102 ≤ S.card)] at h₁
   push_cast at h₁ h₂
-  exact cut_price (n := S.card) (by omega) h₁ h₂ hb hu (by omega)
+  exact cut_price (n := S.card) (by omega) h₁ h₂ hb hu (by omega) (by omega) (by
+    intro heq
+    exact hx (by omega))
 
 end Orchard.Edge

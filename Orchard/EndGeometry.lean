@@ -126,9 +126,10 @@ private lemma transfer (he : e.Valid S x) (ht : e.Traced S x)
 
 
 /-- The endpoint points in the increasing direction of the old columns.
-Four more columns exclude a coincidence in the final collinearity test. -/
+With just three columns ahead, the gap must exclude a collision. -/
 private lemma directed (h : Labelled S (smoothSet S F) κ g p d)
-    (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 0 < i) (hj : i+4 < d.m)
+    (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 0 < i) (hj : i+3 < d.m)
+    (hmiss : i+4 = d.m → g p + 2 • d.delta p g ≠ g (d.r (i+3)))
     (he : e.Valid S (d.q i)) (ht : e.Traced S (d.q i))
     (hp : e.q 0 = p) (hr : e.r 1 = d.r (i+1)) :
     e.region (d.q i) ⊆ smoothSet S F ∧ e.delta (d.q i) g = d.delta p g := by
@@ -184,6 +185,9 @@ private lemma directed (h : Labelled S (smoothSet S F) κ g p d)
     intro heq
     have hh := (congrArg g heq).trans hlabel
     rw [h.second_translate (by omega)] at hh
+    by_cases edge : i+4 = d.m
+    · exact hmiss edge (by rw [h.second_translate (by omega),hh])
+    have hj' : i+4 < d.m := by omega
     have hid : g (d.r (i+4)) = g d.v := by
       have hz' : g p + d.delta p g = g d.v := by
         rw [← sub_neg_eq_add,← h.flip_delta,Run.delta]
@@ -193,8 +197,8 @@ private lemma directed (h : Labelled S (smoothSet S F) κ g p d)
       calc
         _ = g (d.r i) - 3 • d.delta p g - 2 • d.delta p g + d.delta p g := by abel
         _ = _ := by rw [hh]; abel
-    have eq := h.model.inj (h.second hj) h.down hid
-    exact (h.valid.row_separation hj).2 (by rw [eq]; simp [Run.rows])
+    have eq := h.model.inj (h.second hj') h.down hid
+    exact (h.valid.row_separation hj').2 (by rw [eq]; simp [Run.rows])
   have hev : e.v ∈ smoothSet S F := hv.symm ▸ h.first (by omega)
   have hneq : d.r (i+3) ≠ e.v := by
     rw [hv]
@@ -211,7 +215,9 @@ private lemma directed (h : Labelled S (smoothSet S F) κ g p d)
     (hr₃ ▸ hz hthird),hδ⟩
 
 theorem endpoint (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
-    (hs : Spans S) (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 4 ≤ i) (hj : i+4 < d.m)
+    (hs : Spans S) (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 3 ≤ i) (hj : i+3 < d.m)
+    (hplus : i+4 = d.m → g p + 2 • d.delta p g ∉ d.partners.image g)
+    (hminus : i = 3 → g p + 2 • d.flip.delta p g ∉ d.partners.image g)
     (he : e.Valid S (d.q i)) (he' : e.Traced S (d.q i)) (hp : e.q 0 = p) :
     e.region (d.q i) ⊆ smoothSet S F ∧
       (e.delta (d.q i) g = d.delta p g ∨ e.delta (d.q i) g = -d.delta p g) := by
@@ -225,12 +231,23 @@ theorem endpoint (h : Labelled S (smoothSet S F) κ g p d) (ht : d.Traced S p)
     have hr : e.r 1 = (rev d).r (j+1) := by
       simp only [rev,j]
       rw [hb,show d.m-1-(d.m-1-i+1) = i-1 by omega]
+    have avoid : j+4 = (rev d).m → g p + 2 • (rev d).delta p g ≠ g ((rev d).r (j+3)) := by
+      intro hb' hcol
+      change j+4 = d.m at hb'
+      apply hminus (by unfold j at hb'; omega)
+      change g p + 2 • (rev d).delta p g ∈ d.partners.image g
+      rw [hcol]
+      exact mem_image_of_mem _ (Run.r_mem (i := d.m-1-(j+3)) (by omega))
     have hh := directed (labelled_rev h) hf hl (i := j) (by unfold j; omega)
-      (by change j+4 < d.m; unfold j; omega) (by rwa [heq]) (by rwa [heq]) hp hr
+      (by change j+3 < d.m; unfold j; omega) avoid (by rwa [heq]) (by rwa [heq]) hp hr
     rw [heq] at hh
     exact ⟨hh.1,.inr (hh.2.trans h.flip_delta)⟩
   rw [show i-1+2 = i+1 by omega] at hb
-  have hh := directed h hf hl (by omega) hj he he' hp hb
+  have hh := directed h hf hl (by omega) hj (by
+    intro heq hcol
+    apply hplus heq
+    rw [hcol]
+    exact mem_image_of_mem _ (Run.r_mem hj)) he he' hp hb
   exact ⟨hh.1,.inl hh.2⟩
 
 end Orchard.Edge

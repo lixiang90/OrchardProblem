@@ -4,7 +4,7 @@ public import Orchard.EndBill
 public import Orchard.EndPopulation
 
 /-!
-# The exact real orchard maximum from 798
+# The exact real orchard maximum from 795
 
 First use the 103-point population bound to obtain a minimum clean
 charge of 72. This excludes a line of 37 originals. On the same runs
@@ -46,14 +46,14 @@ theorem line_bound (c : ArrangementRuns S) (hu : S.card < 828)
   rw [sum_const,nsmul_eq_mul,clean_count] at hl
   omega
 
-theorem bounds (hn : 797 ≤ S.card) (hu : S.card < 828)
+theorem bounds (hn : 794 ≤ S.card) (hu : S.card < 828)
     (ht : orchardNumber S.card < N S 3) :
     let H := ((highPoints S).card : ℤ)
     let D := (defects S : ℤ)
-    ∃ J : ℤ, 0 ≤ J ∧ D ≤ (S.card:ℤ)-4 ∧ (S.card = 798 → D ≤ 792) ∧
+    ∃ J : ℤ, 0 ≤ J ∧ D ≤ (S.card:ℤ)-4 ∧ (S.card = 795 → D ≤ 789) ∧
       J+288+90*H+22*(richCost S : ℤ) ≤ 90*D ∧
       J+288+360*(N S 4 : ℤ)+67*(richCost S : ℤ) ≤ 90*D ∧
-      8*((S.card:ℤ)-H)*((S.card:ℤ)-1)+130*D ≤ 73*J := by
+      12*((S.card:ℤ)-H)*((S.card:ℤ)-1)+194*D ≤ 109*J := by
   have hv : Violates S := by
     unfold Violates
     rwa [Port875.triples_eq,Port875.formula_eq (by omega)]
@@ -63,7 +63,7 @@ theorem bounds (hn : 797 ≤ S.card) (hu : S.card < 828)
   have hd : (defects S : ℤ) ≤ (S.card : ℤ) - 4 := by
     have h := hv.budget
     split at h <;> omega
-  have hs : S.card = 798 → (defects S : ℤ) ≤ 792 := by
+  have hs : S.card = 795 → (defects S : ℤ) ≤ 789 := by
     intro h
     have hb := hv.budget
     rw [h] at hb
@@ -74,47 +74,54 @@ theorem bounds (hn : 797 ≤ S.card) (hu : S.card < 828)
       90*((S.card:ℤ) - (highPoints S).card) := by omega
   obtain ⟨hmin,hcap⟩ := bootstrap c hw hv hn hl hb
   have hl' := line_bound c hu hmin (by omega)
+  have hj : 0 ≤ total c.system.pivots Pivot.charge := by
+    rw [System.total_charge]
+    exact sum_nonneg fun p _ => c.system.charge_nonneg p
+  refine ⟨total c.system.pivots Pivot.charge,hj,hd,hs,by omega,hc,?_⟩
+  by_cases h : S.card = 794 ∧ 212230 ≤ 3*total c.system.pivots Pivot.charge +
+      217*((highPoints S).card:ℤ)
+  · rw [h.1]
+    norm_num
+    omega
   have hr := reverse c (hv.spans (by omega)) (by omega) hw hl' (by
     intro F hf hg
-    have := population101 c hw hn hl hb hf hg (hcap F hf hg)
+    have := population101 c hcap (by omega) hw hn hl hb hf hg
     have := smooth_add_singular S F
     omega)
-  refine ⟨total c.system.pivots Pivot.charge,?_,hd,hs,by omega,hc,by linarith only [hr]⟩
-  rw [System.total_charge]
-  exact sum_nonneg fun p _ => c.system.charge_nonneg p
+  linarith only [hr]
 
-theorem margin {n H D J : ℤ} (hn : 799 ≤ n) (hj : 0 ≤ J)
+theorem margin {n H D J : ℤ} (hn : 796 ≤ n) (hj : 0 ≤ J)
     (hd : D ≤ n-4) (hb : J+288+90*H ≤ 90*D) :
-    73*J + 2040 + 186*H + 8*(n-799) ≤ 8*(n-H)*(n-1)+130*D := by
+    109*J + 9360 + 270*H + 20*(n-796) ≤ 12*(n-H)*(n-1)+194*D := by
   have h : 8 ≤ n-H := by omega
   have step := mul_nonneg (sub_nonneg.mpr hn) (sub_nonneg.mpr h)
   linarith only [hd,hb,step]
 
-theorem upper (S : Finset Orchard.Point) (hn : 798 ≤ S.card) :
+theorem upper (S : Finset Orchard.Point) (hn : 795 ≤ S.card) :
     N S 3 ≤ orchardNumber S.card := by
   rcases lt_or_ge S.card 828 with hu|hu
   · by_contra! ht
     obtain ⟨J,hJ,hD,hs,hb,_,hr⟩ := bounds (by omega) hu ht
-    by_cases h : S.card = 798
+    by_cases h : S.card = 795
     · have he := hs h
       rw [h] at hr
       norm_num at hr
       omega
-    have := margin (H := ((highPoints S).card:ℤ)) (show 799 ≤ (S.card:ℤ) by omega)
+    have := margin (H := ((highPoints S).card:ℤ)) (show 796 ≤ (S.card:ℤ) by omega)
       hJ hD (by omega)
     omega
   exact Depth.upper S hu
 
-/-- The deficit below 798 is small enough to leave only fourteen candidate
-multiplicity vectors for a strict counterexample on 797 points. -/
-theorem at797 (S : Finset Orchard.Point) (hn : S.card = 797) :
-    N S 3 ≤ 105470 ∨
-      (N S 3 = 105471 ∧ N S 2 + 6 * N S 4 = 793 ∧ N S 4 ≤ 13 ∧
+/-- The deficit below 795 is small enough to leave only nine candidate
+multiplicity vectors for a strict counterexample on 794 points. -/
+theorem at794 (S : Finset Orchard.Point) (hn : S.card = 794) :
+    N S 3 ≤ 104676 ∨
+      (N S 3 = 104677 ∧ N S 2 + 6 * N S 4 = 790 ∧ N S 4 ≤ 8 ∧
        ∀ k, 5 ≤ k → N S k = 0) := by
-  by_cases ht : N S 3 ≤ 105470
+  by_cases ht : N S 3 ≤ 104676
   · exact .inl ht
   right
-  have he : orchardNumber S.card = 105470 := by rw [hn]; decide
+  have he : orchardNumber S.card = 104676 := by rw [hn]; decide
   obtain ⟨J,_,hd,_,hb,hb',hr⟩ := bounds (S := S) (by omega) (by omega) (by omega)
   have hp := pair_equation S
   rw [Port875.triples_eq,hn] at hp
@@ -146,13 +153,12 @@ theorem at797 (S : Finset Orchard.Point) (hn : S.card = 797) :
     have := line_le_max (by omega : 2 ≤ S.card) hi
     omega
 
-/-- At the boundary, four-point lines can share at most one incidence,
-and they must be disjoint on the given set as soon as there are six. -/
-theorem overlap797 (S : Finset Orchard.Point) (hn : S.card = 797) (h : 105470 < N S 3) :
+/-- At the boundary, four-point lines are disjoint on the given set. -/
+theorem overlap794 (S : Finset Orchard.Point) (hn : S.card = 794) (h : 104676 < N S 3) :
     let t := N S 4
     let H := (highPoints S).card
-    H ≤ 4*t ∧ 4*t ≤ H+1 ∧ (6 ≤ t → H = 4*t) := by
-  have hf : orchardNumber S.card = 105470 := by rw [hn]; decide
+    H = 4*t := by
+  have hf : orchardNumber S.card = 104676 := by rw [hn]; decide
   obtain ⟨_,_,_,_,_,hc,hr⟩ := bounds (S := S) (by omega) (by omega) (by omega)
   have hh := highPoints_bound S
   rw [Orchard.Port875.count_eq] at hh
@@ -160,7 +166,7 @@ theorem overlap797 (S : Finset Orchard.Point) (hn : S.card = 797) (h : 105470 < 
   rw [hn,Port875.triples_eq] at he
   rw [hn] at hr
   norm_num at hr he
-  have ht := (at797 S hn).resolve_left (by omega)
+  have ht := (at794 S hn).resolve_left (by omega)
   have hx : KyOrchard.richCost S = 0 := by
     unfold KyOrchard.defects KyOrchard.ordinaryLines at he
     rw [Port875.count_eq,Port875.count_eq] at he
@@ -168,22 +174,22 @@ theorem overlap797 (S : Finset Orchard.Point) (hn : S.card = 797) (h : 105470 < 
   dsimp only
   omega
 
-/-- The short case at length 25 and the long case at length 46 force
-a normalized allowance of at least 73 under uniform rescaling. -/
+/-- The short case at length 26 and the long case at length 43
+force a normalized allowance of at least 218/3 under uniform rescaling. -/
 theorem scaling (K z C : ℤ) (hK : 0 ≤ K)
-    (h₂₅ : 50*(K+2*z) ≤ C + 8*z)
-    (h₄₆ : 92*(K+2*z) + 228*z ≤ C + 184*z + 8*38*z) :
-    73*K ≤ C ∧ 8*K*797*796 + 2*(C-8*K)*793 ≤ C*71082 := by
+    (h₂₆ : 52*(K+3*z) ≤ C + 32*z)
+    (h₄₃ : 86*(K+3*z) + 364*z ≤ C + 258*z + 12*37*z) :
+    218*K ≤ 3*C ∧ 8*K*794*793 + 2*(C-8*K)*790 ≤ C*70812 := by
   constructor <;> linarith
 
 /-- This arithmetic witness meets the relaxed inequalities. It has no
 assertion of geometric realizability. -/
-theorem relaxed797 :
-    orchardNumber 797 = 105470 ∧
-    Nat.choose 797 2 = 3*105471 + 793 ∧
-    (71082 : ℤ) = 8*8687 + 2*793 ∧
-    (71082 : ℤ)+288 = 90*793 ∧
-    (8 : ℤ)*797*796 + 130*793 + 10600 = 73*71082 := by
+theorem relaxed794 :
+    orchardNumber 794 = 104676 ∧
+    Nat.choose 794 2 = 3*104677 + 790 ∧
+    (70812 : ℤ) = 8*8654 + 2*790 ∧
+    (70812 : ℤ)+288 = 90*790 ∧
+    (12 : ℤ)*794*793 + 194*790 + 9544 = 109*70812 := by
   decide +kernel
 
 end Orchard.Edge

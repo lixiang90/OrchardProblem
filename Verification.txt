@@ -3,9 +3,9 @@ OrchardProblem | verification of Theorem 1.3
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
 mathlib v4.37.1  58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
-Sharp maximum for all n >= 798. The least cutoff is in [20,798].
-The bound is attained at n = 798 with 105736 triple lines.
-Any violation at n = 797 requires 105471 triple lines and at most 13 four-point lines.
+Sharp maximum for all n >= 795. The least cutoff is in [20,795].
+The bound is attained at n = 795 with 104941 triple lines.
+Any violation at n = 794 requires 104677 triple lines and at most 8 four-point lines, disjoint on the original set.
 The separate equality classification holds for n >= 1776.
 At n = 20 the unconditional Lean upper bound is 59.
 Exhaustive coverage of the exported matching pairs remains open in Lean.
@@ -17,10 +17,11 @@ python -B port875.py
 python -B port875.py --check
 266 modules  46a95e221073f48e6b0b34f914ef445ecb0571b7  501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
 LEAN_NUM_THREADS=2, lake build Orchard
-✔ [6675/6708] Built Orchard.EndBound (4.7s)
-✔ [7055/7061] Built Orchard.Complete (5.1s)
-✔ [7057/7061] Built Orchard.Range (5.1s)
-✔ [7059/7061] Built Orchard (5.3s)
+✔ [6757/6778] Built Orchard.EndPopulation (7.5s)
+✔ [6915/7061] Built Orchard.EndBound (3.4s)
+✔ [7055/7061] Built Orchard.Complete (2.4s)
+✔ [7057/7061] Built Orchard.Range (2.2s)
+✔ [7059/7061] Built Orchard (2.0s)
 Build completed successfully (7061 jobs).
 
 2. Kernel replay from imports | LEAN_NUM_THREADS=2
@@ -462,351 +463,349 @@ PASS KyOrchard.Triples.orchard_reflect
 PASS KyOrchard.Lines
 PASS KyOrchard.Triples.orchard_uniform
 PASS KyOrchard.Triples.orchard_weights
-PASS KyOrchard.Triples.orchard_poly_arith
 PASS KyOrchard.Triples.orchard_nine_bound
+PASS KyOrchard.Triples.orchard_poly_arith
 PASS Orchard.Triples
 PASS KyOrchard.Chord
 PASS KyOrchard.CyclicPoints
 PASS KyOrchard.Dual
 PASS KyOrchard.EditPoints
 PASS KyOrchard.PairCount
-PASS KyOrchard.Projection
 PASS KyOrchard.Triples.orchard_quarter
+PASS KyOrchard.Projection
 PASS KyOrchard.Triples.orchard_incidence
-PASS KyOrchard.Triples.orchard_cubic_line
 PASS KyOrchard.Triples.orchard_range
+PASS KyOrchard.Triples.orchard_cubic_line
 PASS KyOrchard.NineteenData
 PASS Orchard.Chords
 PASS KyOrchard.DualSplit
-PASS KyOrchard.EditPair
 PASS KyOrchard.Triples.orchard_spectrum
+PASS KyOrchard.EditPair
 PASS KyOrchard.Sylvester
 PASS KyOrchard.Triples.orchard_shear
 PASS KyOrchard.DualPair
 PASS Orchard.CubicParam
 PASS Orchard.Pencil
-PASS KyOrchard.Triples.orchard_eight
 PASS KyOrchard.Triples.orchard_coverage
 PASS KyOrchard.Nineteen
+PASS KyOrchard.Triples.orchard_eight
 PASS KyOrchard.EditFamily
 PASS KyOrchard.DualWalls
-PASS KyOrchard.Triples.orchard_pencil
-PASS KyOrchard.Triples.orchard_plane_matrix
-PASS Orchard.Threshold
-PASS Orchard.Sylvester
 PASS Orchard.Algebraic
 PASS KyOrchard.Triples.orchard_all
-PASS KyOrchard.Triples.orchard_grid
+PASS Orchard.Sylvester
+PASS Orchard.Threshold
+PASS KyOrchard.Triples.orchard_plane_matrix
+PASS KyOrchard.Triples.orchard_pencil
 PASS KyOrchard.NineteenResult
-PASS KyOrchard.Triples.orchard_smooth
-PASS KyOrchard.DualEuler
-PASS KyOrchard.RealAdapters
 PASS KyOrchard.Triples.orchard_tail_bridge
-PASS Orchard.Sharp
+PASS KyOrchard.DualEuler
+PASS KyOrchard.Triples.orchard_grid
 PASS Orchard.Certificate
-PASS KyOrchard.CubicLine
+PASS KyOrchard.RealAdapters
+PASS Orchard.Sharp
 PASS Orchard.Seven
+PASS KyOrchard.Triples.orchard_smooth
 PASS KyOrchard.DualSides
 PASS KyOrchard.Budget
-PASS KyOrchard.RealRows
 PASS KyOrchard.CycleCount
 PASS Orchard.Ordinary
-PASS KyOrchard.ProjectiveCubic
-PASS KyOrchard.Sweep
+PASS KyOrchard.CubicLine
+PASS KyOrchard.RealRows
 PASS KyOrchard.DualFacets
+PASS KyOrchard.Sweep
 PASS KyOrchard.Degrees
-PASS KyOrchard.SmoothRows
 PASS KyOrchard.ClosedCoset
-PASS KyOrchard.Polar
 PASS KyOrchard.Lower
-PASS KyOrchard.CubicStar
-PASS KyOrchard.SweepOrder
 PASS Orchard.Regular
-PASS KyOrchard.SweepReverse
 PASS Orchard.Examples
+PASS KyOrchard.ProjectiveCubic
+PASS KyOrchard.Polar
+PASS KyOrchard.SmoothRows
+PASS KyOrchard.SweepOrder
 PASS KyOrchard.Melchior
+PASS KyOrchard.SweepReverse
 PASS KyOrchard.Cuts
-PASS KyOrchard.StripSystem
 PASS KyOrchard.CosetDeletion
-PASS KyOrchard.ConicFactors
-PASS KyOrchard.CubicRegular
-PASS KyOrchard.CubicGrid
-PASS KyOrchard.DualSweep
+PASS KyOrchard.CubicStar
 PASS Orchard.Geometry
-PASS KyOrchard.StripPaths
+PASS KyOrchard.ConicFactors
+PASS KyOrchard.StripSystem
+PASS KyOrchard.DualSweep
 PASS KyOrchard.RestoreLines
-PASS KyOrchard.CubicLimits
 PASS KyOrchard.SmoothCount
-PASS KyOrchard.CubicFinite
-PASS KyOrchard.StripRun
-PASS KyOrchard.ConicSections
+PASS KyOrchard.CubicGrid
+PASS KyOrchard.CubicRegular
+PASS KyOrchard.StripPaths
 PASS Orchard.Structure
 PASS KyOrchard.RestorePairs
-PASS KyOrchard.CubicDensity
 PASS KyOrchard.SmoothTranslation
+PASS KyOrchard.CubicFinite
+PASS KyOrchard.CubicLimits
+PASS KyOrchard.ConicSections
+PASS KyOrchard.StripRun
+PASS Orchard.Polar
+PASS KyOrchard.SmoothCoset
+PASS KyOrchard.SpectrumClosure
+PASS KyOrchard.CubicDensity
+PASS KyOrchard.SpectrumArc
+PASS KyOrchard.ConicBound
 PASS KyOrchard.DualFlip
 PASS KyOrchard.StripGrid
-PASS KyOrchard.ConicBound
-PASS KyOrchard.StripInterpolation
-PASS Orchard.Polar
-PASS KyOrchard.CubicMedial
-PASS KyOrchard.SmoothCoset
-PASS KyOrchard.SpectrumArc
-PASS KyOrchard.SpectrumClosure
-PASS KyOrchard.DualFace
-PASS KyOrchard.StripHexagon
-PASS KyOrchard.StripFactors
 PASS Orchard.Discriminant
 PASS Orchard.Transport
+PASS KyOrchard.StripInterpolation
 PASS KyOrchard.SmoothOutside
-PASS KyOrchard.DualCorners
+PASS KyOrchard.CubicMedial
+PASS KyOrchard.DualFace
+PASS KyOrchard.StripFactors
+PASS KyOrchard.StripHexagon
 PASS KyOrchard.SpectrumFourier
-PASS KyOrchard.DualRow
-PASS KyOrchard.ConicCover
-PASS KyOrchard.StripPropagation
 PASS Orchard.Frame
 PASS Orchard.Tangents
+PASS KyOrchard.DualCorners
 PASS Orchard.Consequences
 PASS KyOrchard.SmoothUpper
+PASS KyOrchard.DualRow
+PASS KyOrchard.ConicCover
+PASS KyOrchard.SpectrumEstimate
+PASS KyOrchard.StripPropagation
+PASS Orchard.Interpolation
+PASS Orchard.Odd
 PASS KyOrchard.DualErrors
 PASS KyOrchard.DualVertex
-PASS KyOrchard.SpectrumEstimate
+PASS KyOrchard.GroupModel
+PASS Orchard.Classification
+PASS KyOrchard.SmallDefect
 PASS KyOrchard.SweepGate
 PASS KyOrchard.SweepNames
 PASS KyOrchard.StripSeeds
-PASS Orchard.Odd
-PASS Orchard.Interpolation
-PASS Orchard.Classification
-PASS KyOrchard.GroupModel
-PASS KyOrchard.SmallDefect
-PASS KyOrchard.DualLayers
-PASS KyOrchard.DualAntipode
-PASS KyOrchard.GateLoad
 PASS KyOrchard.SpectrumHull
-PASS Orchard.SmoothFlex
 PASS Orchard.Chasles
 PASS Orchard.Conic
+PASS Orchard.SmoothFlex
+PASS KyOrchard.DualAntipode
+PASS KyOrchard.DualLayers
 PASS KyOrchard.RestoreTangents
-PASS Orchard.Polygon
 PASS KyOrchard.StarGroup
+PASS Orchard.Polygon
 PASS KyOrchard.GroupBudget
 PASS KyOrchard.SmallTranslation
-PASS KyOrchard.SweepMirror
-PASS KyOrchard.DualMass
-PASS KyOrchard.GateAntipode
+PASS KyOrchard.GateLoad
 PASS Orchard.Hexagon
-PASS Orchard.SingularFlex
 PASS Orchard.Components
-PASS Orchard.Torsion
-PASS Orchard.Wheel
+PASS KyOrchard.SweepMirror
+PASS Orchard.SingularFlex
+PASS KyOrchard.DualMass
 PASS KyOrchard.Flex
 PASS KyOrchard.Twice
+PASS Orchard.Torsion
 PASS KyOrchard.SmallHoles
-PASS KyOrchard.OpeningChart
+PASS Orchard.Wheel
 PASS KyOrchard.SpectrumRows
-PASS KyOrchard.DualFrontier
+PASS KyOrchard.GateAntipode
+PASS KyOrchard.OpeningChart
 PASS Orchard.Rotation
+PASS Orchard.Normal
+PASS KyOrchard.DualFrontier
 PASS KyOrchard.SmallCoset
 PASS Orchard.PolygonFacts
-PASS Orchard.Normal
-PASS KyOrchard.DualFlags
 PASS KyOrchard.SpectrumBudget
-PASS KyOrchard.DualWheel
 PASS Orchard.Strip
 PASS Orchard.Sweep
+PASS Orchard.WSPoints
+PASS KyOrchard.DualFlags
 PASS KyOrchard.SmallUpper
+PASS KyOrchard.DualWheel
 PASS Orchard.Corollary
 PASS Orchard.Even
-PASS KyOrchard.DualEntering
-PASS Orchard.WSPoints
-PASS KyOrchard.DualSectors
-PASS Orchard.Wedge
-PASS KyOrchard.QuarterCoset
 PASS Orchard.Run
-PASS KyOrchard.Restore
-PASS KyOrchard.DualGates
-PASS KyOrchard.DualSurrounded
-PASS Orchard.Turn
-PASS KyOrchard.QuarterEnergy
+PASS Orchard.Wedge
 PASS Orchard.WSChords
+PASS KyOrchard.DualEntering
+PASS KyOrchard.QuarterCoset
+PASS KyOrchard.Restore
+PASS KyOrchard.DualSectors
+PASS Orchard.Turn
+PASS Orchard.GroupLaw
+PASS KyOrchard.DualGates
+PASS KyOrchard.QuarterEnergy
 PASS KyOrchard.RestoreTransport
 PASS KyOrchard.StarProjection
-PASS KyOrchard.DualLoad
-PASS KyOrchard.DualInterior
+PASS KyOrchard.DualSurrounded
 PASS Orchard.Crossing
-PASS KyOrchard.QuarterDensity
 PASS Orchard.Extremal
+PASS KyOrchard.DualLoad
+PASS Orchard.Eliminate
+PASS KyOrchard.QuarterDensity
 PASS KyOrchard.StarUpper
+PASS KyOrchard.DualInterior
+PASS Orchard.Match
+PASS Orchard.Cosets
+PASS Orchard.Asymptotic
+PASS Orchard.Small
 PASS KyOrchard.DualRefined
-PASS Orchard.GroupLaw
+PASS KyOrchard.QuarterUpper
+PASS KyOrchard.CubicUpper
+PASS Orchard.Intersection
 PASS KyOrchard.DualRim
 PASS KyOrchard.DualSquare
-PASS KyOrchard.QuarterUpper
-PASS Orchard.Match
-PASS Orchard.Asymptotic
-PASS Orchard.Cosets
-PASS Orchard.Small
-PASS KyOrchard.GateBill
-PASS KyOrchard.CubicUpper
-PASS KyOrchard.RefinedGate
-PASS KyOrchard.DualFlanked
 PASS Orchard.Flags
-PASS Orchard.Eliminate
-PASS KyOrchard.SpectrumUpper
+PASS KyOrchard.RefinedGate
+PASS KyOrchard.GateBill
 PASS Orchard.Extensions
 PASS KyOrchard.StripCover
-PASS KyOrchard.DualBeside
+PASS KyOrchard.SpectrumUpper
+PASS KyOrchard.DualFlanked
 PASS Orchard.Count
-PASS KyOrchard.RestoreReal
-PASS Orchard.Intersection
+PASS Orchard.StarCover
 PASS KyOrchard.ArrangementRuns
-PASS KyOrchard.DualBesidePrice
+PASS KyOrchard.DualBeside
 PASS Orchard.Diagonal
 PASS Orchard.Defects
+PASS KyOrchard.RestoreReal
 PASS Orchard.Ends
-PASS KyOrchard.RestoreChart
-PASS Orchard.StarCover
+PASS KyOrchard.DualBesidePrice
 PASS KyOrchard.CoarseTail
-PASS KyOrchard.DualTouch
+PASS Orchard.ConicCover
 PASS KyOrchard.StripRows
 PASS Orchard.AllCubics
-PASS KyOrchard.RestoreUpper
+PASS KyOrchard.DualTouch
+PASS KyOrchard.RestoreChart
 PASS KyOrchard.MixedOff
-PASS Orchard.ConicCover
 PASS KyOrchard.RunPartition
+PASS Orchard.Intermediate
 PASS KyOrchard.OneSided
 PASS KyOrchard.StripExteriorRows
-PASS Orchard.Nearby
 PASS Orchard.Edits
-PASS KyOrchard.CleanTail
-PASS Orchard.Intermediate
+PASS Orchard.Nearby
 PASS KyOrchard.CreditPartition
-PASS KyOrchard.SweepQuarter
+PASS KyOrchard.RestoreUpper
 PASS KyOrchard.DirectionTests
+PASS KyOrchard.SweepQuarter
 PASS KyOrchard.SweepRun
-PASS KyOrchard.OutsidePrice
-PASS KyOrchard.WholeStrips
 PASS Orchard.LocalCover
+PASS KyOrchard.CleanTail
 PASS KyOrchard.SweepUpper
 PASS KyOrchard.RefinedRow
-PASS KyOrchard.MixedPrice
-PASS KyOrchard.Population
-PASS KyOrchard.WholePrice
 PASS Orchard.Budget
 PASS Orchard.Pack
-PASS KyOrchard.RefinedRuns
+PASS KyOrchard.OutsidePrice
 PASS KyOrchard.Threshold
-PASS KyOrchard.RichSpan
+PASS KyOrchard.WholeStrips
+PASS KyOrchard.RefinedRuns
 PASS Orchard.Boundary
-PASS KyOrchard.CreditRuns
+PASS KyOrchard.MixedPrice
+PASS KyOrchard.Population
 PASS KyOrchard.CleanUpper
-PASS KyOrchard.DefectHoles
+PASS KyOrchard.CreditRuns
+PASS KyOrchard.WholePrice
 PASS Orchard.LeanCover
 PASS KyOrchard.BrokenCenter
 PASS KyOrchard.NextGate
-PASS KyOrchard.CrossLedger
+PASS KyOrchard.RichSpan
 PASS KyOrchard.RefinedUpper
-PASS KyOrchard.DegreePrice
-PASS KyOrchard.TurnObstruction
 PASS Orchard.Isolated
-PASS KyOrchard.OpenNeighbors
+PASS KyOrchard.TurnObstruction
+PASS KyOrchard.DefectHoles
 PASS Orchard.Packed
-PASS KyOrchard.TerminalTest
+PASS KyOrchard.OpenNeighbors
+PASS KyOrchard.CrossLedger
+PASS KyOrchard.DegreePrice
 PASS Orchard.Sparse
 PASS Orchard.Pruning
-PASS KyOrchard.OpeningRuns
+PASS KyOrchard.TerminalTest
 PASS Orchard.Horizon
 PASS Orchard.Twenty
 PASS Orchard.Concentration
-PASS KyOrchard.NextRuns
-PASS KyOrchard.ShortCredit
+PASS KyOrchard.OpeningRuns
 PASS Orchard.Opposite
-PASS KyOrchard.WheelUpper
-PASS Orchard.Gaps
 PASS Orchard.Charge
-PASS KyOrchard.FrozenLines
+PASS KyOrchard.NextRuns
+PASS Orchard.Gaps
+PASS KyOrchard.ShortCredit
+PASS KyOrchard.WheelUpper
 PASS Orchard.Rim
+PASS KyOrchard.FrozenLines
+PASS Orchard.Wiring
 PASS KyOrchard.GuardUpper
-PASS KyOrchard.FrozenRuns
 PASS Orchard.Square
 PASS Orchard.Gates
-PASS Orchard.Wiring
-PASS KyOrchard.WholeUpper
-PASS KyOrchard.FollowingGate
-PASS KyOrchard.GuardedCredit
+PASS KyOrchard.FrozenRuns
 PASS Orchard.Sector
+PASS KyOrchard.WholeUpper
 PASS Orchard.Edges
-PASS Orchard.SearchPath
-PASS KyOrchard.DualPending
+PASS KyOrchard.GuardedCredit
+PASS KyOrchard.FollowingGate
 PASS Orchard.Axes
+PASS Orchard.SearchPath
 PASS Orchard.Neighbours
+PASS KyOrchard.DualPending
 PASS KyOrchard.FrozenBanks
-PASS Orchard.Flanks
-PASS KyOrchard.PendingUpper
-PASS Orchard.Matching
 PASS Orchard.Arcs
-PASS Orchard.Prices
+PASS Orchard.Matching
+PASS Orchard.Flanks
 PASS KyOrchard.SideRefund
-PASS Orchard.Blocked
+PASS KyOrchard.PendingUpper
+PASS Orchard.Prices
 PASS Orchard.Degrees
 PASS KyOrchard.SideCredit
-PASS Orchard.Front
+PASS Orchard.Blocked
 PASS Orchard.IncidenceTests
 PASS KyOrchard.QuadRim
 PASS KyOrchard.RegularSectors
 PASS KyOrchard.DualJoint
-PASS Orchard.Savings
-PASS Orchard.ChartPaths
+PASS Orchard.Front
 PASS KyOrchard.BasePair
+PASS Orchard.PackedSums
+PASS KyOrchard.DualBank
+PASS Orchard.ChartPaths
 PASS KyOrchard.QuadDiagonal
 PASS KyOrchard.TripleSectors
-PASS KyOrchard.DualBank
-PASS Orchard.Prefix
-PASS Orchard.PackedSums
-PASS Orchard.ConicRuns
-PASS KyOrchard.DualWide
-PASS Orchard.Joint
-PASS KyOrchard.QuadBridge
 PASS KyOrchard.CrossTips
-PASS KyOrchard.LiveSectors
-PASS Orchard.Single
+PASS KyOrchard.DualWide
+PASS Orchard.Savings
 PASS Orchard.GapProducts
-PASS KyOrchard.DoubleOrdinary
-PASS Orchard.Refine
-PASS KyOrchard.DualBankRate
-PASS KyOrchard.QuadConflict
+PASS Orchard.Prefix
+PASS KyOrchard.QuadBridge
+PASS KyOrchard.LiveSectors
 PASS KyOrchard.CrossInterior
-PASS KyOrchard.SectorWeight
 PASS KyOrchard.FollowingRow
+PASS Orchard.ConicRuns
+PASS KyOrchard.DualBankRate
 PASS Orchard.GapCheck
-PASS Orchard.Pivot
-PASS KyOrchard.RegularRim
-PASS KyOrchard.DualBankSquare
+PASS Orchard.Joint
+PASS Orchard.Single
+PASS KyOrchard.DoubleOrdinary
+PASS KyOrchard.QuadConflict
+PASS KyOrchard.SectorWeight
 PASS KyOrchard.CrossTen
-PASS Research.Cover1776
-PASS KyOrchard.TripleCredit
-PASS KyOrchard.QuadFees
 PASS KyOrchard.TerminalOpening
-PASS KyOrchard.RegularConflict
-PASS KyOrchard.DualBankWeight
+PASS KyOrchard.DualBankSquare
+PASS Orchard.Refine
+PASS KyOrchard.RegularRim
+PASS Orchard.Pivot
 PASS Orchard.TableCheck
+PASS KyOrchard.TripleCredit
 PASS KyOrchard.StripStep
+PASS KyOrchard.FollowingRuns
+PASS KyOrchard.DualBankWeight
+PASS KyOrchard.QuadFees
+PASS KyOrchard.RegularConflict
+PASS Orchard.Packet
+PASS KyOrchard.StripRays
+PASS Research.Cover1776
 PASS KyOrchard.SideUpper
 PASS KyOrchard.QuadCredit
-PASS KyOrchard.FollowingRuns
-PASS Orchard.Packet
-PASS KyOrchard.DualBankJoint
-PASS KyOrchard.StripRays
-PASS KyOrchard.HotCredit
-PASS KyOrchard.RowUpper
 PASS Orchard.Realize
+PASS KyOrchard.DualBankJoint
 PASS Orchard.Tables00
-PASS Orchard.Tables03
 PASS Orchard.Tables01
 PASS Orchard.Tables02
+PASS Orchard.Tables03
 PASS Orchard.Tables04
-PASS Orchard.Tables05
 PASS Orchard.Tables06
+PASS Orchard.Tables05
 PASS Orchard.Tables07
 PASS Orchard.Tables09
 PASS Orchard.Tables08
@@ -816,34 +815,36 @@ PASS Orchard.Tables10
 PASS KyOrchard.StripGap
 PASS Orchard.Tables13
 PASS Orchard.Tables11
-PASS KyOrchard.QuadUpper
-PASS KyOrchard.RegularCredit
+PASS KyOrchard.RowUpper
+PASS KyOrchard.HotCredit
 PASS Orchard.Tables12
 PASS KyOrchard.StripExtent
-PASS KyOrchard.DualMissing
+PASS KyOrchard.QuadUpper
 PASS Orchard.Catalogue
+PASS KyOrchard.RegularCredit
 PASS KyOrchard.StripTotal
 PASS Orchard.TwentyReduction
-PASS KyOrchard.DualRimRate
 PASS KyOrchard.CrossWidth
-PASS KyOrchard.DualRimSquare
+PASS KyOrchard.DualMissing
 PASS KyOrchard.CrossHeight
-PASS KyOrchard.DualRimWeight
+PASS KyOrchard.DualRimRate
+PASS KyOrchard.DualRimSquare
 PASS KyOrchard.ClipAccount
-PASS KyOrchard.DualRimJoint
+PASS KyOrchard.DualRimWeight
 PASS KyOrchard.ClipLocal
-PASS KyOrchard.RimUpper
+PASS KyOrchard.DualRimJoint
 PASS KyOrchard.ClipWidth
 PASS Orchard.DepthOrbit
+PASS KyOrchard.RimUpper
 PASS KyOrchard.MixedSmooth
 PASS KyOrchard.CrossCap
-PASS KyOrchard.ArcRangeParity
 PASS KyOrchard.ClipTrim
-PASS KyOrchard.CrossCut
+PASS KyOrchard.ArcRangeParity
 PASS KyOrchard.ClipCentered
-PASS KyOrchard.CrossPopulation
+PASS KyOrchard.CrossCut
 PASS KyOrchard.ClipEndpoints
 PASS KyOrchard.CrossTerms
+PASS KyOrchard.CrossPopulation
 PASS KyOrchard.CrossChecks
 PASS KyOrchard.CrossNet
 PASS KyOrchard.CrossBill
@@ -879,9 +880,9 @@ sixteen_maximum_expanded :
     37
 'nineteen_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'sixteen_maximum_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-orchard_expanded (P : Finset (ℝ × ℝ)) (h : 798 ≤ #P) :
+orchard_expanded (P : Finset (ℝ × ℝ)) (h : 795 ≤ #P) :
   #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) ≤ ⌊↑(#P) * (↑(#P) - 3) / 6⌋₊ + 1
-orchard_sharp_expanded (n : ℕ) (h : 798 ≤ n) :
+orchard_sharp_expanded (n : ℕ) (h : 795 ≤ n) :
   IsGreatest {t | ∃ P, #P = n ∧ #({l ∈ image (fun ab => line[ℝ, ab.1, ab.2]) P.offDiag | #({p ∈ P | p ∈ l}) = 3}) = t}
     (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
 'orchard_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1131,10 +1132,10 @@ Audit.lean
 'Orchard.Edge.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.at797' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.overlap797' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.at794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.overlap794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.relaxed797' does not depend on any axioms
+'Orchard.Edge.relaxed794' does not depend on any axioms
 'Orchard.Competitive.joint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.refined_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1463,9 +1464,9 @@ Orchard.coset_extension {P A : Finset Point} (ha : A ⊆ P) (hm : CosetModel A) 
   N P 3 ≤ orchardNumber P.card
 Orchard.smooth_bound {P : Finset Point} {F : CubicForm} (hF : F.irred) (hP : regularPart P F = P) (hn : 24 ≤ P.card) :
   N P 3 ≤ orchardNumber P.card
-Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 798
+Orchard.least_cutoff : ∃ k, IsLeast {i | OrchardFrom i} k ∧ 20 ≤ k ∧ k ≤ 795
 Orchard.possible_exception {P : Finset Point} (hn : 20 ≤ P.card) (ht : orchardNumber P.card < N P 3) :
-  P.card ≤ 797 ∧
+  P.card ≤ 794 ∧
     (∀ (F : CubicForm), onCubic P F ≠ P) ∧
       (∀ (F : CubicForm), F.irred → P.card < 10 * (P \ onCubic P F).card + 32) ∧
         (∀ (F : CubicForm), ¬F.irred → P.card < 7 * (P \ onCubic P F).card + 16) ∧
@@ -1699,14 +1700,16 @@ Orchard.Edge.labelled_rev.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Poin
 Orchard.Edge.endpoint.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d e : KyOrchard.RealRows.Run}
   {F : KyOrchardPlane.Form ℝ} {G : Type u_1} [AddCommGroup G] {κ : G} {g : KyOrchard.Point → G}
   (h : KyOrchard.RealRows.Labelled S (KyOrchard.RealRows.smoothSet S F) κ g p d) (ht : d.Traced S p)
-  (hs : KyOrchard.Dual.Spans S) (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 4 ≤ i) (hj : i + 4 < d.m)
-  (he : e.Valid S (d.q i)) (he' : e.Traced S (d.q i)) (hp : e.q 0 = p) :
+  (hs : KyOrchard.Dual.Spans S) (hf : F.full) (hl : F.noLine) {i : ℕ} (hi : 3 ≤ i) (hj : i + 3 < d.m)
+  (hplus : i + 4 = d.m → g p + 2 • d.delta p g ∉ Finset.image g d.partners)
+  (hminus : i = 3 → g p + 2 • d.flip.delta p g ∉ Finset.image g d.partners) (he : e.Valid S (d.q i))
+  (he' : e.Traced S (d.q i)) (hp : e.q 0 = p) :
   e.region (d.q i) ⊆ KyOrchard.RealRows.smoothSet S F ∧
     (e.delta (d.q i) g = d.delta p g ∨ e.delta (d.q i) g = -d.delta p g)
 Orchard.Edge.row_tests (a b : Fin 27) :
-  Edge.row ↑a ↑b ≤ 2 ∧ Edge.row ↑a ↑b ≤ Edge.row (↑a + 1) ↑b ∧ Edge.row ↑a ↑b ≤ Edge.row (↑a) (↑b + 1)
+  Edge.row ↑a ↑b ≤ 3 ∧ Edge.row ↑a ↑b ≤ Edge.row (↑a + 1) ↑b ∧ Edge.row ↑a ↑b ≤ Edge.row (↑a) (↑b + 1)
 Orchard.Edge.score_mono {a b c d : ℕ} (ha : a ≤ c) (hb : b ≤ d) : Edge.score a b ≤ Edge.score c d
-Orchard.Edge.short_test (m : Fin 37) : 2 * ↑m * 6 ≤ 292 + Edge.outgoing ↑m
+Orchard.Edge.short_test (m : Fin 37) : 2 * ↑m * 9 ≤ 436 + Edge.outgoing ↑m
 Orchard.Edge.cases_test (a : Fin 12) (b : Fin 24) (t : Fin 8) :
   have m := ↑a + 37;
   have k := ↑b + 2;
@@ -1714,12 +1717,12 @@ Orchard.Edge.cases_test (a : Fin 12) (b : Fin 24) (t : Fin 8) :
   (m < 44 → s = 0) →
     k + 3 + s ≤ 102 - 2 * m →
       ∀ (u v : Fin 3),
-        12 * m + Edge.incoming (Depth.kind u) (Depth.kind v) m k (102 - 2 * m - k - s) s ≤
-          292 + Edge.outgoing m + 8 * (m - 8)
+        18 * m + Edge.incoming (Depth.kind u) (Depth.kind v) m k (102 - 2 * m - k - s) s ≤
+          436 + Edge.outgoing m + 12 * (m - 6)
 Orchard.Edge.long_test (x y : KyOrchard.RealRows.Clip.Entry) {m k s : ℕ} (hm : 37 ≤ m) (hu : m ≤ 48) (hk : 2 ≤ k)
   (ht : s ≤ 7) (hz : m < 44 → s = 0) (hs : k + 3 + s ≤ 102 - 2 * m) :
-  12 * m + Edge.incoming x y m k (102 - 2 * m - k - s) s ≤ 292 + Edge.outgoing m + 8 * (m - 8)
-Orchard.Edge.full_score {i j : ℕ} (hm : 37 ≤ i + j + 1) : Edge.score i j = 2
+  18 * m + Edge.incoming x y m k (102 - 2 * m - k - s) s ≤ 436 + Edge.outgoing m + 12 * (m - 6)
+Orchard.Edge.full_score {i j : ℕ} (hm : 37 ≤ i + j + 1) : Edge.score i j = 3
 Orchard.Edge.witness {S : Finset KyOrchard.Point} {p x : KyOrchard.Point} (h : Edge.value S p x ≠ 0) :
   ∃ e i, Edge.Column S p x e i ∧ Edge.value S p x = Edge.score i (e.m - 1 - i)
 Orchard.Edge.defect_zero {S : Finset KyOrchard.Point} {p x : KyOrchard.Point} (h : (p, x) ∈ KyOrchard.defectPairs S) :
@@ -1729,12 +1732,14 @@ Orchard.Edge.score_sum {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : K
 Orchard.Edge.extents.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   {F : KyOrchardPlane.Form ℝ} {G : Type u_1} [AddCommGroup G] {κ : G} {g : KyOrchard.Point → G}
   (h : KyOrchard.RealRows.Labelled S (KyOrchard.RealRows.smoothSet S F) κ g p d) (ht : d.Traced S p)
-  (hs : KyOrchard.Dual.Spans S) (hf : KyOrchard.RealRows.Supports p d.partners F) (hl : F.noLine) {i : ℕ} (hi : 4 ≤ i)
-  (hj : i + 4 < d.m) :
+  (hs : KyOrchard.Dual.Spans S) (hf : KyOrchard.RealRows.Supports p d.partners F) (hl : F.noLine) {k l : ℕ}
+  (hk : KyOrchard.RealRows.Gap d (KyOrchard.RealRows.smoothSet S F) p g k)
+  (hb : KyOrchard.RealRows.Gap d.flip (KyOrchard.RealRows.smoothSet S F) p g l) {i : ℕ} (hi : 3 ≤ i)
+  (hj : i + 3 < d.m) :
   ∃ a b,
     Depth.Ray (Finset.image g (KyOrchard.RealRows.smoothSet S F)) (g p) (g (d.q i)) (g (d.r i)) (d.delta p g) a ∧
       Depth.Ray (Finset.image g (KyOrchard.RealRows.smoothSet S F)) (g p) (g (d.q i)) (g (d.r i)) (-d.delta p g) b ∧
-        Edge.value S (d.q i) p ≤ Edge.score a b
+        (¬(k = 2 ∧ d.m - 1 - i = 3 ∨ l = 2 ∧ i = 3) → Edge.value S (d.q i) p ≤ Edge.score a b)
 Orchard.Edge.arm_bound.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   {G : Type u_1} [AddCommGroup G] {κ : G} {g : KyOrchard.Point → G} {W : Finset KyOrchard.Point}
   (h : KyOrchard.RealRows.Labelled S W κ g p d) {i j k l k' l' a b s : ℕ} {x y : KyOrchard.RealRows.Clip.Entry}
@@ -1752,58 +1757,58 @@ Orchard.Edge.both_returns.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Poin
   (hg' : KyOrchard.RealRows.Gap d.flip (KyOrchard.RealRows.smoothSet S F) p g l) (hx : Depth.Hit p d g u k)
   (hy : Depth.Hit p d.flip g v l) (hk : Depth.Contact (KyOrchard.RealRows.smoothSet S F) p d g u k)
   (hb : Depth.Contact (KyOrchard.RealRows.smoothSet S F) p d.flip g v l)
-  (he : 44 ≤ d.m → d.m + s ≤ 50 → 2 * d.m + k + l + s = 102) (hll : l ≤ l')
-  (hu : (KyOrchard.RealRows.smoothSet S F).card ≤ 101) {i : ℕ} (hi : 4 ≤ i) (hj : i + 4 < d.m) :
+  (he : 44 ≤ d.m → d.m + s ≤ 50 → 2 * d.m + k + l + s = 102) (hl₃ : 3 ≤ l) (hll : l ≤ l')
+  (hu : (KyOrchard.RealRows.smoothSet S F).card ≤ 101) {i : ℕ} (hi : 3 ≤ i) (hj : i + 3 < d.m) :
   Edge.mix (Edge.value S (d.q i) p) (Edge.value S (d.r i) p) ≤ Edge.pair u v k l' i (d.m - 1 - i) s
 Orchard.Edge.returns.{u_1} {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   {F : KyOrchardPlane.Form ℝ} {G : Type u_1} [AddCommGroup G] {κ : G} {g : KyOrchard.Point → G}
   (h : KyOrchard.RealRows.Labelled S (KyOrchard.RealRows.smoothSet S F) κ g p d) (ht : d.Traced S p) (ho : d.OneSided S)
   (hs : KyOrchard.Dual.Spans S) (hf : KyOrchard.RealRows.Supports p d.partners F) (hl : F.noLine)
   (ha : (KyOrchard.RealRows.smoothSet S F).card ≤ 101) (hm : 37 ≤ d.m) (hu : d.m ≤ 48) :
-  12 * d.m + ∑ i ∈ Finset.Ico 4 (d.m - 4), Edge.mix (Edge.value S (d.q i) p) (Edge.value S (d.r i) p) ≤
-    292 + Edge.outgoing d.m + 8 * (d.m - 8)
+  18 * d.m + ∑ i ∈ Finset.Ico 3 (d.m - 3), Edge.mix (Edge.value S (d.q i) p) (Edge.value S (d.r i) p) ≤
+    436 + Edge.outgoing d.m + 12 * (d.m - 6)
 Orchard.Edge.curve_bound {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   {F : KyOrchardPlane.Form ℝ} (h : d.Valid S p) (ht : d.Traced S p) (ho : d.OneSided S) (hs : KyOrchard.Dual.Spans S)
   (hf : KyOrchard.RealRows.Supports p d.partners F) (hl : F.noLine) (ha : (KyOrchard.RealRows.smoothSet S F).card ≤ 101)
   (hm : 37 ≤ d.m) :
-  12 * d.m + ∑ i ∈ Finset.Ico 4 (d.m - 4), Edge.mix (Edge.value S (d.q i) p) (Edge.value S (d.r i) p) ≤
-    292 + Edge.outgoing d.m + 8 * (d.m - 8)
+  18 * d.m + ∑ i ∈ Finset.Ico 3 (d.m - 3), Edge.mix (Edge.value S (d.q i) p) (Edge.value S (d.r i) p) ≤
+    436 + Edge.outgoing d.m + 12 * (d.m - 6)
 Orchard.Edge.partner_eq {S : Finset KyOrchard.Point} {p q r : KyOrchard.Point}
   (h : KyOrchard.RealRows.Regular S p q r) : Edge.value S p q = Edge.value S p r
 Orchard.Edge.transfer_bounds (S : Finset KyOrchard.Point) (p x : KyOrchard.Point) :
-  2 * Edge.value S p x ≤ Edge.transfer S p x ∧ Edge.transfer S p x ≤ 4
+  2 * Edge.value S p x ≤ Edge.transfer S p x ∧ Edge.transfer S p x ≤ 6
 Orchard.Edge.transfer_zero {S : Finset KyOrchard.Point} {p x : KyOrchard.Point} (h : (p, x) ∈ KyOrchard.defectPairs S) :
   Edge.transfer S p x = 0
 Orchard.Edge.column_eq {S : Finset KyOrchard.Point} {p q r : KyOrchard.Point} (h : KyOrchard.RealRows.Regular S p q r)
   (he : p ∉ KyOrchard.RealRows.highPoints S) :
   Edge.weight S p q + Edge.weight S p r + 2 * Edge.value S p q + max (Edge.value S p q) (Edge.value S r p) +
       max (Edge.value S p q) (Edge.value S q p) =
-    8 + Edge.mix (Edge.value S q p) (Edge.value S r p)
+    12 + Edge.mix (Edge.value S q p) (Edge.value S r p)
 Orchard.Edge.high_bound {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   (h : d.Valid S p) (ht : d.Traced S p) (he : p ∈ KyOrchard.RealRows.highPoints S) :
-  ∑ x ∈ d.partners, Edge.weight S p x ≤ 292
+  ∑ x ∈ d.partners, Edge.weight S p x ≤ 436
 Orchard.Edge.clean_bound {S : Finset KyOrchard.Point} {p : KyOrchard.Point} {d : KyOrchard.RealRows.Run}
   (h : d.Valid S p) (ht : d.Traced S p) (ho : d.OneSided S) (hs : KyOrchard.Dual.Spans S) (hn : 2 ≤ S.card)
   (he : p ∉ KyOrchard.RealRows.highPoints S) (hl : KyOrchard.maxLine S ≤ 36)
   (hb : ∀ (F : KyOrchardPlane.Form ℝ), F.full → F.noLine → (KyOrchard.RealRows.smoothSet S F).card ≤ 101) :
-  ∑ x ∈ d.partners, Edge.weight S p x ≤ 292
+  ∑ x ∈ d.partners, Edge.weight S p x ≤ 436
 Orchard.Edge.holes {S : Finset KyOrchard.Point} {p : KyOrchard.Point} (c : KyOrchard.RealRows.ArrangementRuns S)
   (hp : p ∈ S) :
-  ∑ x ∈ c.system.holes p, Edge.weight S p x + 4 * KyOrchard.defectDegree S p ≤ (c.system.holes p).card * 8
+  ∑ x ∈ c.system.holes p, Edge.weight S p x + 6 * KyOrchard.defectDegree S p ≤ (c.system.holes p).card * 12
 Orchard.Edge.account {S : Finset KyOrchard.Point} {p : KyOrchard.Point} (c : KyOrchard.RealRows.ArrangementRuns S)
-  (hp : p ∈ S) (hd : ∀ d ∈ c.runs p, ∑ x ∈ d.partners, Edge.weight S p x ≤ 292) :
-  8 * ∑ x ∈ S.erase p, ↑(Edge.weight S p x) + 260 * ↑(KyOrchard.defectDegree S p) ≤ 292 * (c.system.pivot p).charge
+  (hp : p ∈ S) (hd : ∀ d ∈ c.runs p, ∑ x ∈ d.partners, Edge.weight S p x ≤ 436) :
+  8 * ∑ x ∈ S.erase p, ↑(Edge.weight S p x) + 388 * ↑(KyOrchard.defectDegree S p) ≤ 436 * (c.system.pivot p).charge
 Orchard.Edge.reverse {S : Finset KyOrchard.Point} (c : KyOrchard.RealRows.ArrangementRuns S)
   (hs : KyOrchard.Dual.Spans S) (hn : 2 ≤ S.card) (hw : c.Witnessed) (hl : KyOrchard.maxLine S ≤ 36)
   (hb : ∀ (F : KyOrchardPlane.Form ℝ), F.full → F.noLine → (KyOrchard.RealRows.smoothSet S F).card ≤ 101) :
-  32 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card) * (↑S.card - 1) + 520 * ↑(KyOrchard.defects S) ≤
-    292 * KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge
+  48 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card) * (↑S.card - 1) + 776 * ↑(KyOrchard.defects S) ≤
+    436 * KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge
 Orchard.Edge.long_support {S : Finset Point} {p : Point} (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed)
   (hn : 2 ≤ S.card) (hp : p ∈ S) (he : p ∉ KyOrchard.RealRows.highPoints S) {T : Finset Point}
   (ht : T ∈ c.system.strips p) (hm : 2 * KyOrchard.maxLine S < T.card) :
   ∃ B, KyOrchard.RealRows.Supports p T B ∧ B.noLine ∧ T.card + 4 ≤ (KyOrchard.RealRows.zeroSet S B).card
 Orchard.Edge.bootstrap {S : Finset Point} (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed)
-  (hv : KyOrchard.Violates S) (hn : 797 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
+  (hv : KyOrchard.Violates S) (hn : 794 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
   (hb :
     KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 ≤
       90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card)) :
@@ -1814,7 +1819,7 @@ Orchard.Edge.outside {S : Finset Point} {p : Point} {F : KyOrchardPlane.Form ℝ
   (ha : (KyOrchard.RealRows.zeroSet S F).card = 102) (hp : p ∈ S \ KyOrchard.RealRows.zeroSet S F) :
   276 - (↑S.card - 1) % 2 ≤
     3 * (c.system.pivot p).charge + 2 * ↑(KyOrchard.defectNeighbors S p ∩ KyOrchard.RealRows.zeroSet S F).card
-Orchard.Edge.cheap_card {S : Finset Point} (c : KyOrchard.RealRows.ArrangementRuns S) (hn : 797 ≤ S.card)
+Orchard.Edge.cheap_card {S : Finset Point} (c : KyOrchard.RealRows.ArrangementRuns S) (hn : 794 ≤ S.card)
   (hb :
     KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 ≤
       90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card)) :
@@ -1823,27 +1828,35 @@ Orchard.Edge.cheap_subset {S : Finset Point} {F : KyOrchardPlane.Form ℝ} (c : 
   (hf : F.full) (hg : F.noLine) (ha : 102 ≤ (KyOrchard.RealRows.zeroSet S F).card) :
   Edge.cheap c ⊆ KyOrchard.RealRows.zeroSet S F
 Orchard.Edge.union_bound {U : Finset Point} (hu : U.card ≤ 101) (L : List (Finset Point))
-  (h : ∀ T ∈ L, T.card ≤ 96 ∨ T ⊆ U) :
-  (KyOrchard.RealRows.System.union L).card ≤ 96 * L.length + 5 ∧
-    (U ∪ KyOrchard.RealRows.System.union L).card ≤ 96 * L.length + 101
+  (h : ∀ T ∈ L, T.card ≤ 96 ∨ T.card ≤ 98 ∧ T ⊆ U) :
+  (KyOrchard.RealRows.System.union L).card ≤ 96 * L.length + 2 ∧
+    ((KyOrchard.RealRows.System.union L).card ≤ 96 * L.length ∨
+      (U ∪ KyOrchard.RealRows.System.union L).card ≤ 96 * L.length + 98)
 Orchard.Edge.shared {S : Finset Point} {p : Point} {F : KyOrchardPlane.Form ℝ}
-  (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
-  (hc : 10 ≤ (Edge.cheap c).card) (hf : F.full) (hg : F.noLine) (ha : (KyOrchard.RealRows.zeroSet S F).card = 102)
-  (hp : p ∈ KyOrchard.RealRows.zeroSet S F) (he : p ∉ KyOrchard.RealRows.highPoints S) :
-  ↑S.card - 6 ≤ (c.system.pivot p).count * 96 + (c.system.pivot p).holes
+  (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
+  (hc : 10 ≤ (Edge.cheap c).card)
+  (cap : ∀ (B : KyOrchardPlane.Form ℝ), B.full → B.noLine → (KyOrchard.RealRows.zeroSet S B).card ≤ 102) (hf : F.full)
+  (hg : F.noLine) (ha : (KyOrchard.RealRows.zeroSet S F).card = 102) (hp : p ∈ KyOrchard.RealRows.zeroSet S F)
+  (he : p ∉ KyOrchard.RealRows.highPoints S) : ↑S.card - 3 ≤ (c.system.pivot p).count * 96 + (c.system.pivot p).holes
 Orchard.Edge.inside {S : Finset Point} {p : Point} {F : KyOrchardPlane.Form ℝ}
-  (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
-  (hc : 10 ≤ (Edge.cheap c).card) (hf : F.full) (hg : F.noLine) (ha : (KyOrchard.RealRows.zeroSet S F).card = 102)
-  (hp : p ∈ KyOrchard.RealRows.zeroSet S F) :
-  216 + (↑S.card - 1) % 2 + 2 * ↑(KyOrchard.defectDegree S p) ≤
-    3 * (c.system.pivot p).charge + if p ∈ KyOrchard.RealRows.highPoints S then 270 else 0
+  (c : KyOrchard.RealRows.ArrangementRuns S) (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
+  (hc : 10 ≤ (Edge.cheap c).card)
+  (cap : ∀ (B : KyOrchardPlane.Form ℝ), B.full → B.noLine → (KyOrchard.RealRows.zeroSet S B).card ≤ 102) (hf : F.full)
+  (hg : F.noLine) (ha : (KyOrchard.RealRows.zeroSet S F).card = 102) (hp : p ∈ KyOrchard.RealRows.zeroSet S F) :
+  (if ↑S.card = 794 then 215 else 216 + (↑S.card - 1) % 2) + 2 * ↑(KyOrchard.defectDegree S p) ≤
+    3 * (c.system.pivot p).charge + if p ∈ KyOrchard.RealRows.highPoints S then 217 else 0
 Orchard.Edge.population101 {S : Finset Point} {F : KyOrchardPlane.Form ℝ} (c : KyOrchard.RealRows.ArrangementRuns S)
-  (hw : c.Witnessed) (hn : 797 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
+  (cap : ∀ (B : KyOrchardPlane.Form ℝ), B.full → B.noLine → (KyOrchard.RealRows.zeroSet S B).card ≤ 102)
+  (hx :
+    S.card = 794 →
+      3 * KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge +
+          217 * ↑(KyOrchard.RealRows.highPoints S).card <
+        212230)
+  (hw : c.Witnessed) (hn : 794 ≤ S.card) (hl : KyOrchard.maxLine S ≤ 41)
   (hb :
     KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 ≤
       90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card))
-  (hf : F.full) (hg : F.noLine) :
-  (KyOrchard.RealRows.zeroSet S F).card ≤ 102 → (KyOrchard.RealRows.zeroSet S F).card ≤ 101
+  (hf : F.full) (hg : F.noLine) : (KyOrchard.RealRows.zeroSet S F).card ≤ 101
 Orchard.Edge.coarse_line {S : Finset KyOrchard.Point} (hd : KyOrchard.defects S ≤ 823) : KyOrchard.maxLine S ≤ 41
 Orchard.Edge.line_bound {S : Finset KyOrchard.Point} (c : KyOrchard.RealRows.ArrangementRuns S) (hu : S.card < 828)
   (hmin : ∀ p ∈ S, p ∉ KyOrchard.RealRows.highPoints S → 72 ≤ (c.system.pivot p).charge)
@@ -1851,33 +1864,33 @@ Orchard.Edge.line_bound {S : Finset KyOrchard.Point} (c : KyOrchard.RealRows.Arr
     KyOrchardLosses.total c.system.pivots KyOrchardTail.Pivot.charge + 648 + 22 * ↑(KyOrchard.richCost S) ≤
       90 * (↑S.card - ↑(KyOrchard.RealRows.highPoints S).card)) :
   KyOrchard.maxLine S ≤ 36
-Orchard.Edge.bounds {S : Finset KyOrchard.Point} (hn : 797 ≤ S.card) (hu : S.card < 828)
+Orchard.Edge.bounds {S : Finset KyOrchard.Point} (hn : 794 ≤ S.card) (hu : S.card < 828)
   (ht : orchardNumber S.card < N S 3) :
   have H := ↑(KyOrchard.RealRows.highPoints S).card;
   have D := ↑(KyOrchard.defects S);
   ∃ J,
     0 ≤ J ∧
       D ≤ ↑S.card - 4 ∧
-        (S.card = 798 → D ≤ 792) ∧
+        (S.card = 795 → D ≤ 789) ∧
           J + 288 + 90 * H + 22 * ↑(KyOrchard.richCost S) ≤ 90 * D ∧
             J + 288 + 360 * ↑(N S 4) + 67 * ↑(KyOrchard.richCost S) ≤ 90 * D ∧
-              8 * (↑S.card - H) * (↑S.card - 1) + 130 * D ≤ 73 * J
-Orchard.Edge.margin {n H D J : ℤ} (hn : 799 ≤ n) (hj : 0 ≤ J) (hd : D ≤ n - 4) (hb : J + 288 + 90 * H ≤ 90 * D) :
-  73 * J + 2040 + 186 * H + 8 * (n - 799) ≤ 8 * (n - H) * (n - 1) + 130 * D
-Orchard.Edge.upper (S : Finset Point) (hn : 798 ≤ S.card) : N S 3 ≤ orchardNumber S.card
-Orchard.Edge.at797 (S : Finset Point) (hn : S.card = 797) :
-  N S 3 ≤ 105470 ∨ N S 3 = 105471 ∧ N S 2 + 6 * N S 4 = 793 ∧ N S 4 ≤ 13 ∧ ∀ (k : ℕ), 5 ≤ k → N S k = 0
-Orchard.Edge.overlap797 (S : Finset Point) (hn : S.card = 797) (h : 105470 < N S 3) :
+              12 * (↑S.card - H) * (↑S.card - 1) + 194 * D ≤ 109 * J
+Orchard.Edge.margin {n H D J : ℤ} (hn : 796 ≤ n) (hj : 0 ≤ J) (hd : D ≤ n - 4) (hb : J + 288 + 90 * H ≤ 90 * D) :
+  109 * J + 9360 + 270 * H + 20 * (n - 796) ≤ 12 * (n - H) * (n - 1) + 194 * D
+Orchard.Edge.upper (S : Finset Point) (hn : 795 ≤ S.card) : N S 3 ≤ orchardNumber S.card
+Orchard.Edge.at794 (S : Finset Point) (hn : S.card = 794) :
+  N S 3 ≤ 104676 ∨ N S 3 = 104677 ∧ N S 2 + 6 * N S 4 = 790 ∧ N S 4 ≤ 8 ∧ ∀ (k : ℕ), 5 ≤ k → N S k = 0
+Orchard.Edge.overlap794 (S : Finset Point) (hn : S.card = 794) (h : 104676 < N S 3) :
   have t := N S 4;
   have H := (KyOrchard.RealRows.highPoints S).card;
-  H ≤ 4 * t ∧ 4 * t ≤ H + 1 ∧ (6 ≤ t → H = 4 * t)
-Orchard.Edge.scaling (K z C : ℤ) (hK : 0 ≤ K) (h₂₅ : 50 * (K + 2 * z) ≤ C + 8 * z)
-  (h₄₆ : 92 * (K + 2 * z) + 228 * z ≤ C + 184 * z + 8 * 38 * z) :
-  73 * K ≤ C ∧ 8 * K * 797 * 796 + 2 * (C - 8 * K) * 793 ≤ C * 71082
-Orchard.Edge.relaxed797 :
-  orchardNumber 797 = 105470 ∧
-    Nat.choose 797 2 = 3 * 105471 + 793 ∧
-      71082 = 8 * 8687 + 2 * 793 ∧ 71082 + 288 = 90 * 793 ∧ 8 * 797 * 796 + 130 * 793 + 10600 = 73 * 71082
+  H = 4 * t
+Orchard.Edge.scaling (K z C : ℤ) (hK : 0 ≤ K) (h₂₆ : 52 * (K + 3 * z) ≤ C + 32 * z)
+  (h₄₃ : 86 * (K + 3 * z) + 364 * z ≤ C + 258 * z + 12 * 37 * z) :
+  218 * K ≤ 3 * C ∧ 8 * K * 794 * 793 + 2 * (C - 8 * K) * 790 ≤ C * 70812
+Orchard.Edge.relaxed794 :
+  orchardNumber 794 = 104676 ∧
+    Nat.choose 794 2 = 3 * 104677 + 790 ∧
+      70812 = 8 * 8654 + 2 * 790 ∧ 70812 + 288 = 90 * 790 ∧ 12 * 794 * 793 + 194 * 790 + 9544 = 109 * 70812
 Orchard.Competitive.joint_price {P : Finset Point} (h : Competitive P) (hn : 4 ≤ P.card) (a : ℕ) :
   ∃ T,
     (∀ (p : Point), ∀ F ∈ T p, ZeroAt F p) ∧
@@ -1901,10 +1914,10 @@ Orchard.Cover1776.ReverseTest.allowance :
 Orchard.Cover1776.reverse_gap {n H D J : ℤ} (hn : 875 ≤ n) (hh : 0 ≤ H) (hj : 0 ≤ J) (hd : D ≤ n - 4)
   (hb : J + 288 + 90 * H ≤ 90 * D) (hr : 128 * (n - H) * (n - 1) + 2122 * D ≤ 1277 * J) : False
 Orchard.orchard : OrchardFrom n₀
-Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 798 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_exact (n : ℕ) (hn : 798 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
-Orchard.orchard_real (P : Finset Point) (hn : 798 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
-Orchard.orchard_max (n : ℕ) (hn : 798 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
+Orchard.theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 795 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_exact (n : ℕ) (hn : 795 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (⌊↑n * (↑n - 3) / 6⌋₊ + 1)
+Orchard.orchard_real (P : Finset Point) (hn : 795 ≤ P.card) : N P 3 ≤ ⌊↑P.card * (↑P.card - 3) / 6⌋₊ + 1
+Orchard.orchard_max (n : ℕ) (hn : 795 ≤ n) : IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} (orchardNumber n)
 Orchard.extremal_coset {P : Finset Point} (hn : 1776 ≤ P.card) (ht : orchardNumber P.card ≤ N P 3) : CosetModel P
 Orchard.extremal_iff {P : Finset Point} (hn : 1776 ≤ P.card) :
   N P 3 = orchardNumber P.card ↔ CosetModel P ∧ N P 2 < P.card
@@ -2046,10 +2059,10 @@ fun n m => IsGreatest {t | ∃ P, P.card = n ∧ N P 3 = t} m
 def Orchard.coarseThreshold : ℕ :=
 2 ^ 134
 def Orchard.n₀ : ℕ :=
-798
+795
 def Orchard.rigidityThreshold : ℕ :=
 1776
-798
+795
 
 PASS all 278 axiom checks
 
@@ -2070,7 +2083,7 @@ aece8d85063650676bcbb51caff9f60bdc9f9ae954488ceee876d3f6322251ff Orchard/ChartPa
 d9d9ba34ddc45fc4916032a26ac747e74693634c100f5b9c7d630b13f14d49be Orchard/Chasles.lean
 9a0827f44de70f772596377e7a643055e4e87fe30aa2e1da1b44561c01b2e9eb Orchard/Chords.lean
 aab82bae2f450438555bdfa3b0d23c46bfc7c9c43eac0a41d8a17670137c4604 Orchard/Classification.lean
-e970322cce4113be55cbdfb2edadf11f211c0b08a051dd1404325846fd331362 Orchard/Complete.lean
+44ea6c1a6b5df07822686eb996a4187ddd462f4de393cc4b3b996ea8dfb5cefa Orchard/Complete.lean
 bd7b979009fd0fa2afa2978429ea32ea82b1e2a8650a0e1c128698ea9644447f Orchard/Components.lean
 49f6992a626d1aec9a07c1367675a40629f47d2074f77876b2852345f9a3666d Orchard/Concentration.lean
 1edc5656036182080608828232f5c9cd40355dc94cb3f3d21db952650b25db3b Orchard/Conic.lean
@@ -2095,13 +2108,13 @@ df6286ec7220071b86daf4fa94e3034288c4fd261546911e2f26c141ecadaa6c Orchard/DepthSt
 153114eb914b01d4f54a6beeda30b2eeac9cff0241be0d413a0047b273f568ee Orchard/Edges.lean
 990273e62121a960a95be1654b10f9b4748ded923c88946f5774359538563232 Orchard/Edits.lean
 64f2d1f5bd20fb8f56065e47b9a22cd3e3c8030e5a1433a94fb829218a0bee66 Orchard/Eliminate.lean
-1990c4a5f873ebd16137227640f78694665540f56f6fc9117111c987e71d7da6 Orchard/EndBill.lean
-b9844e7aa9776395fd9b2a292e47fe62a117e70c2f34dd3b33992aaad014f151 Orchard/EndBound.lean
-ca3b32e316f953f8920916a98c483097b86b62783083fa19287f5f3cdab7907d Orchard/EndGeometry.lean
-404f522e3d4a5efdc791b167c003b379f307c601688d0ac719c2aba1950d7c9d Orchard/EndPopulation.lean
+64806ff57333ecd8c6a796682bb1c68e8294747d4f9cdf8dc76c6a546ea49539 Orchard/EndBill.lean
+00ffb427d3194a9087c58d0aaf14906cac157b0d643b5a4ad0ad3d6bbc884f98 Orchard/EndBound.lean
+0738b99ed7d7d251b7ff76071b5bf8360a9310ed470a1f08586a6db428fb1945 Orchard/EndGeometry.lean
+f13a7ce1a772119f0c0259a63500b1647b5f32520a120afd35a5ec4ae3b71155 Orchard/EndPopulation.lean
 a8957ddb92ea111483b84bbb295f3afa263441eb6b4a24747f9d69f790a5c308 Orchard/Ends.lean
-1fe36e0916d4c2099bc6c74ff27e2398eb2534d95a4f349da376fdccc3f75ea8 Orchard/EndStrip.lean
-d8110a19f4f6c1b4e66cf742a135c832f2531c6f7a5232c4f3c41bc261a74f0a Orchard/EndTable.lean
+74109921f03b4028228fc3cbced01a6698b26e03901390cf7b48a32eacc59b70 Orchard/EndStrip.lean
+bb7146c698c6281e6924b035e36ad41d0474181f5bac159be173bd8df06fca68 Orchard/EndTable.lean
 4fd939f49fc93954b0efb982e2e20b6db35616881823c8ff8c153897644e180d Orchard/Even.lean
 24cf1022fd40e84923e1b486cd892a24e5d4137c91d4656f18a2c72432835f51 Orchard/Examples.lean
 748010f88d1157b5762796a4c8ee8e36c3fa115975723cea58e759448e952b0f Orchard/Extensions.lean
@@ -2148,7 +2161,7 @@ de168132d928e1738b4a2d844bd14f1c43994a7ee404e895d63e64626965d1c6 Orchard/Polygon
 08b811d0b22e6e0c38613248ea048df465b9bcc0425a34e9ea0c0dcd3a6d8cf0 Orchard/Prefix.lean
 2659e7e228ddee2d9690e4612e2d653884e2c093bd9b75ceb9375328222abfd1 Orchard/Prices.lean
 0c98af6ad4113d604ba71cffac1cf2c6e43e3d6c9c93646f583ebd844c66dc56 Orchard/Pruning.lean
-a9f0ae584681d5b01b8ebc53acaafeab0a0e68faa8260fd34480dbd3be6acdcc Orchard/Range.lean
+5add3fd1acbce7e86b4b7defc03b50e08a77e60dd80b2b325379150b2f7778dc Orchard/Range.lean
 7600d85343f4c2583c5e389c86061166269f90bd3b561a81d431f248ac4d0076 Orchard/Realize.lean
 b5672a5e9879d61501967a46af9231818c7994c52ac82ecf9dfa820032c286db Orchard/Refine.lean
 7a9a22fc7f71c1296dbd566d4496be6a1d28e92919d4478c8c3d2716b9de48ba Orchard/Regular.lean
@@ -2468,8 +2481,8 @@ c8a11ac9bfdadb739fe5b27fa529171757e829437af1a527b13068e9e9c5c571 .lake/port875/K
 21eebba23f241643c06cc40b573b934bb4c2d6400b5a44b75366d1bbbec14067 .lake/port875/KyOrchard/WholePrice.lean
 c53f7473255980c58d9db18056d62b94f702edc06b86911e5a462beb234e666f .lake/port875/KyOrchard/WholeStrips.lean
 5fb78b15958e3429874beb9fbdaaa97791239d8830d5767a77b601c22291dc23 .lake/port875/KyOrchard/WholeUpper.lean
-36271861c6d62023064615d001ab9b98c18f68cb97c358067f2d123427609a80 Statement.lean
-301e74fd910e416f700e0155af086221f15ba547cc8be6c58ed51be260501f24 Audit.lean
+37fd040a03b8f3b37c38634540614bb9d41a12111bac6833c4e36f16e90c38b5 Statement.lean
+39c3ddc4e82e48f35536a8333b10b0586dd76715b331f1dc23da74a06d0e6004 Audit.lean
 07aab26d134fca1eb69a50d9968c999272fcfc3ac3ed0463a3748f937d406bc7 port875.py
 d4ac9608c1cf5bd4f144ef47440d296a355e74117fee79271677673f485d3393 verify.py
 fc1a5ac907109d863f17c8b79b71e208269286a2e716245447248d0da72f553d lakefile.toml

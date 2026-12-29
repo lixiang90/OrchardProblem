@@ -247,10 +247,10 @@ open Orchard
 #print axioms Edge.bounds
 #print axioms Edge.margin
 #print axioms Edge.upper
-#print axioms Edge.at797
-#print axioms Edge.overlap797
+#print axioms Edge.at794
+#print axioms Edge.overlap794
 #print axioms Edge.scaling
-#print axioms Edge.relaxed797
+#print axioms Edge.relaxed794
 #print axioms Competitive.joint_price
 #print axioms Cover1776.refined_concentration
 #print axioms Cover1776.exact_maximum
@@ -497,10 +497,10 @@ open Orchard
 #check Edge.bounds
 #check Edge.margin
 #check Edge.upper
-#check Edge.at797
-#check Edge.overlap797
+#check Edge.at794
+#check Edge.overlap794
 #check Edge.scaling
-#check Edge.relaxed797
+#check Edge.relaxed794
 #check Competitive.joint_price
 #check Cover1776.refined_concentration
 #check Cover1776.exact_maximum
@@ -556,12 +556,17 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 798 := by decide
+example : n₀ = 795 := by decide
+example : orchardNumber 795 = 104941 := by decide
+example : (12 : ℤ)*795*794 + 194*789 = 109*(90*789-288) + 19128 := by decide
+example : (12 : ℤ)*796*795 + 194*792 = 109*(90*792-288) + 9360 := by decide
+example : Edge.outgoing 26 = 32 ∧ Edge.outgoing 43 = 258 ∧
+    Edge.incoming .last .first 43 2 14 0 = 364 := by decide +kernel
+
+/- Endpoints of the preceding four-step estimate. -/
 example : orchardNumber 798 = 105736 := by decide
 example : (8 : ℤ)*798*797 + 130*792 = 73*(90*792-288) + 8592 := by decide
 example : (8 : ℤ)*799*798 + 130*795 = 73*(90*795-288) + 2040 := by decide
-example : Edge.outgoing 25 = 8 ∧ Edge.outgoing 46 = 184 ∧
-    Edge.incoming .last .first 46 2 3 5 = 228 := by decide +kernel
 
 /- Historical checks for the interior-only certificate. -/
 example : orchardNumber 828 = 113851 := by decide

@@ -1,15 +1,15 @@
-OrchardProblem | Selected audit results for 798, 828, 875 and 1776
+OrchardProblem | Selected audit results for 795, 828, 875 and 1776
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 https://github.com/ky-reflection/orchard-problem.git
 46a95e221073f48e6b0b34f914ef445ecb0571b7
 Generated tree | SHA-256 over sorted module names, NULs and binary file digests
 501f7257d4cbf1157afdba024b9163998c5a0e8affda3f32b079c30b564abcf8
-ca3b32e316f953f8920916a98c483097b86b62783083fa19287f5f3cdab7907d Orchard/EndGeometry.lean
-d8110a19f4f6c1b4e66cf742a135c832f2531c6f7a5232c4f3c41bc261a74f0a Orchard/EndTable.lean
-1fe36e0916d4c2099bc6c74ff27e2398eb2534d95a4f349da376fdccc3f75ea8 Orchard/EndStrip.lean
-1990c4a5f873ebd16137227640f78694665540f56f6fc9117111c987e71d7da6 Orchard/EndBill.lean
-404f522e3d4a5efdc791b167c003b379f307c601688d0ac719c2aba1950d7c9d Orchard/EndPopulation.lean
-b9844e7aa9776395fd9b2a292e47fe62a117e70c2f34dd3b33992aaad014f151 Orchard/EndBound.lean
+0738b99ed7d7d251b7ff76071b5bf8360a9310ed470a1f08586a6db428fb1945 Orchard/EndGeometry.lean
+bb7146c698c6281e6924b035e36ad41d0474181f5bac159be173bd8df06fca68 Orchard/EndTable.lean
+74109921f03b4028228fc3cbced01a6698b26e03901390cf7b48a32eacc59b70 Orchard/EndStrip.lean
+64806ff57333ecd8c6a796682bb1c68e8294747d4f9cdf8dc76c6a546ea49539 Orchard/EndBill.lean
+f13a7ce1a772119f0c0259a63500b1647b5f32520a120afd35a5ec4ae3b71155 Orchard/EndPopulation.lean
+00ffb427d3194a9087c58d0aaf14906cac157b0d643b5a4ad0ad3d6bbc884f98 Orchard/EndBound.lean
 118388b2ab29998249d0a6c61e32e459b55510bb1ef38ea8fe580d8b20e6d388 Orchard/DepthTable.lean
 d7b2b390e268ec63c037366d171d486be12670c2ca4c73d4b6e6c14f17efcbe0 Orchard/DepthOrbit.lean
 df6286ec7220071b86daf4fa94e3034288c4fd261546911e2f26c141ecadaa6c Orchard/DepthStrip.lean
@@ -17,8 +17,8 @@ df6286ec7220071b86daf4fa94e3034288c4fd261546911e2f26c141ecadaa6c Orchard/DepthSt
 fa166ff5f7b3e894a8e0ab49b45019e824ccdeab48f5cc301d3415b35e6ed19b Orchard/DepthBound.lean
 907cebd965e6a39eae7da4825c597397023700711a54b556a655966457f5b529 Orchard/Port875.lean
 4ece8a3001515683be0b5aa16e80387471ae7c05f430571daf857b821a0a79e2 Research/Cover1776.lean
-36271861c6d62023064615d001ab9b98c18f68cb97c358067f2d123427609a80 Statement.lean
-301e74fd910e416f700e0155af086221f15ba547cc8be6c58ed51be260501f24 Audit.lean
+37fd040a03b8f3b37c38634540614bb9d41a12111bac6833c4e36f16e90c38b5 Statement.lean
+39c3ddc4e82e48f35536a8333b10b0586dd76715b331f1dc23da74a06d0e6004 Audit.lean
 
 lake env lean -DwarningAsError=true Statement.lean
 lake env lean -DwarningAsError=true Audit.lean
@@ -127,10 +127,10 @@ lake env lean -DwarningAsError=true Audit.lean
 'Orchard.Edge.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.at797' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.overlap797' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.at794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orchard.Edge.overlap794' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Edge.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orchard.Edge.relaxed797' does not depend on any axioms
+'Orchard.Edge.relaxed794' does not depend on any axioms
 'Orchard.Competitive.joint_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.refined_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Orchard.Cover1776.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
