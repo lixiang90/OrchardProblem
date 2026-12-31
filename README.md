@@ -5,23 +5,25 @@
 对实平面有限点集 $P$，记 $N_k(P)$ 为恰好包含 $k$ 个给定点的直线条数。本工程在 Lean 中无条件证明了定理 1.3。一个充分阈值和对应的最大值为
 
 $$
-n_0=794,\qquad
+n_0=762,\qquad
 \max_{|P|=n} N_3(P)=\left\lfloor n(n-3)/6\right\rfloor+1\quad(n\ge n_0).
 $$
 
-[定理入口](Orchard/Complete.lean) 中的 `theorem_1_3` 和 `orchard_exact` 只要求 $n\ge794$。在端点 $n=794$，最大值是 **104676**。[独立验收](Statement.lean) 把计数展开为取不同点对、生成仿射直线、去重并筛选恰有三个给定点的直线。结合十九点反例，最小阈值 $n_*$ 满足 $20\le n_*\le794$。
+[定理入口](Orchard/Complete.lean) 中的 `theorem_1_3` 和 `orchard_exact` 只要求 $n\ge762$。在端点 $n=762$，最大值是 **96394**。[独立验收](Statement.lean) 把计数展开为取不同点对、生成仿射直线、去重并筛选恰有三个给定点的直线。结合十九点反例，最小阈值 $n_*$ 满足 $20\le n_*\le762$。
 
-**从 828 降到 794**　[端点与公共点](Research/Endpoint.zh.md) 在反向条带的端点补出第十个公共点，并把距边界三步时可能重合的方向单独计费。配合对长条带总覆盖量的改进，每条带的归一化上界从 $530/7$ 降到 $145/2$。[Edge.upper](Orchard/EndBound.lean) 由此排除 $794\le n<828$ 的反例。
+**新增 31 个点数。** [外排与公共支撑](Research/Outer.zh.md) 排除了 $762\le n\le791$ 和 $n=793$ 的全部严格反例。原来单独解决的 $792$ 已纳入连续区间。$763$、$792$、$793$ 的最大值依次为 $96647$、$104149$、$104412$。特别是，[旧估计留下的 793 点候选](Research/Boundary793.lean) 不能由实点实现。
 
-**792 和 793 点**　`orchard_792` 单独证明 $792$ 个点的最大值为 $104149$。因此超过 $791$ 的点数中只有 $793$ 尚未确定。[Boundary793](Research/Boundary793.lean) 证明，若有严格反例，必有 $N_2=789$、$N_3=104413$，没有四点或更多点共线，且至少四个点不经过任何普通直线。是否有这样的实点集仍然未知。
+[Outer.upper](Orchard/OuterBound.lean) 在反向条带的外排补足第十个公共点。在严格反例假设下，对含至少 100 个给定点且没有直线分量的三次曲线，又证明它们在原点集上有相同的零点集。这使单条带费用可以按两档估计，较高一档每个中心只需计入一次。
 
-**证明来源与适用范围**　875 的证明来自 [ky-reflection/orchard-problem v1.1.0](https://github.com/ky-reflection/orchard-problem/tree/46a95e221073f48e6b0b34f914ef445ecb0571b7)。本项目将其完整证明依赖移植到 Lean 4.37.1。[Port875](Orchard/Port875.lean) 证明两种直线计数等价，并在本项目的点集定义上推导关键估计。独立的 [Cover1776](Research/Cover1776.lean) 在 $n\ge1776$ 时还给出等号时的陪集结构。$794\le n<1776$ 的最大值已确定，等号分类尚未覆盖这一区间。
+**759 至 761 点。** [Outer.frontier](Orchard/OuterBound.lean) 证明，若存在严格反例，则恰比公式多一条三点直线，且没有五点共线。四点直线条数分别至多为 4、6、4。[候选计数与当前方法的限制](Research/Outer.zh.md) 说明了尚待排除的情形。
 
-[最小阈值](Orchard/Range.lean) 的区间已经由 Lean 验证。$n=7,11,16,19$ 各有一个超过公式的构造。$19$ 点的例子至少有 $52$ 条三点直线，公式只给 $51$。对于 $20\le n\le791$ 和 $n=793$，本工程给出潜在反例必须满足的几何限制，尚未排除全部反例。对所有落在同一条三次曲线上的点集，已从 $n=20$ 开始证明上界。这里允许可约曲线和奇点。
+**证明来源与适用范围**　875 的证明来自 [ky-reflection/orchard-problem v1.1.0](https://github.com/ky-reflection/orchard-problem/tree/46a95e221073f48e6b0b34f914ef445ecb0571b7)。本项目将其完整证明依赖移植到 Lean 4.37.1。[Port875](Orchard/Port875.lean) 证明两种直线计数等价，并在本项目的点集定义上推导关键估计。独立的 [Cover1776](Research/Cover1776.lean) 在 $n\ge1776$ 时还给出等号时的陪集结构。$762\le n<1776$ 的最大值已确定，等号分类尚未覆盖这一区间。
+
+[最小阈值](Orchard/Range.lean) 的区间已经由 Lean 验证。$n=7,11,16,19$ 各有一个超过公式的构造。$19$ 点的例子至少有 $52$ 条三点直线，公式只给 $51$。对于 $20\le n\le761$，本工程给出潜在反例必须满足的几何限制，尚未排除全部反例。对所有落在同一条三次曲线上的点集，已从 $n=20$ 开始证明上界。这里允许可约曲线和奇点。
 
 **二十点已排除 60 条三点线。** 对任意二十个实平面点，[Degrees](Orchard/Degrees.lean) 证明 $N_3\le59$，已知构造达到 57。若存在反例，$(N_2,N_3,N_4)$ 只能是 $(13,59,0)$、$(10,58,1)$ 或 $(16,58,0)$。见[例外与适用范围](Examples.zh.md)。
 
-**二十点的独立计算结果为 57，Lean 无条件上界为 59。** [十个搜索分支](Search/README.md)的投影归约、反转次序和部分剪枝规则已有 Lean 证明。内核还逐条排除了外部枚举导出的 76,688 条记录。[独立 Lean 枚举器](Search/Words.lean) 的 `twenty_covered` 证明真实反例必落入某个可执行的配对枚举。四点线分支已用 Lean 单独运行，并以 [quad_disjoint](Search/QuadData.lean) 验证了两份具体终点表没有匹配。还需将枚举结果与已验证的数据完整对应，见 [TwentyReduction](Orchard/TwentyReduction.lean) 的 `twenty_unlisted`。这一缺口不影响 $n\ge794$ 的证明。
+**二十点的独立计算结果为 57，Lean 无条件上界为 59。** [十个搜索分支](Search/README.md)的投影归约、反转次序和部分剪枝规则已有 Lean 证明。内核还逐条排除了外部枚举导出的 76,688 条记录。[独立 Lean 枚举器](Search/Words.lean) 的 `twenty_covered` 证明真实反例必落入某个可执行的配对枚举。四点线分支已用 Lean 单独运行，并以 [quad_disjoint](Search/QuadData.lean) 验证了两份具体终点表没有匹配。还需将枚举结果与已验证的数据完整对应，见 [TwentyReduction](Orchard/TwentyReduction.lean) 的 `twenty_unlisted`。这一缺口不影响 $n\ge762$ 的证明。
 
 [几何证明](Geometry.zh.md) 说明命题 5.3 在 $K=1$ 时的弱化形式及不可约实三次曲线的弦切群律。[覆盖与反向计数](Research/Coverage.zh.md) 说明 $875$ 的推导和 $1776$ 的等号分类。[计数与阈值](Proof.zh.md) 保留原有 $1799$ 证明的详细推导。工程另有涉及定理 1.2、1.4、1.5 和推论 1.6 的结果，完整结构定理 1.5 的正向分类仍是独立的待证问题。
 
@@ -46,9 +48,9 @@ lake env lean -DwarningAsError=true Search/Words.lean
 
 首次获取依赖与缓存需要网络。Git 仓库包含移植脚本和本地证明。构建时从上游读取 Lean 源码后，在本机编译全部移植模块。Python 负责准备文件和辅助验收。源码入口为 [Orchard.lean](Orchard.lean)。
 
-[Audit.lean](Audit.lean) 同时打印主要声明的类型、外部前提的定义、内核公理依赖和阈值十进制展开。最近一次运行记录见 [Verification.txt](Verification.txt)。源码没有 `sorry`、`admit`、自行声明的公理或 `native_decide`。`Statement.lean` 和 `Audit.lean` 共检查 281 条声明，`Research/Boundary793.lean` 另检查 2 条，`Search/Words.lean` 和 `Search/QuadData.lean` 分别检查 7 条和 1 条。`#print axioms` 列出的公理均限于 `propext`、`Classical.choice` 和 `Quot.sound`。**定理的参数不会出现在公理列表里**，需要一并查看 `#check` 和 `#print`。
+[Audit.lean](Audit.lean) 同时打印主要声明的类型、外部前提的定义、内核公理依赖和阈值十进制展开。最近一次运行记录见 [Verification.txt](Verification.txt)。源码没有 `sorry`、`admit`、自行声明的公理或 `native_decide`。`Statement.lean` 和 `Audit.lean` 共检查 329 条声明，`Research/Boundary793.lean` 另检查 2 条，`Search/Words.lean` 和 `Search/QuadData.lean` 分别检查 7 条和 1 条。`#print axioms` 列出的公理均限于 `propext`、`Classical.choice` 和 `Quot.sound`。**定理的参数不会出现在公理列表里**，需要一并查看 `#check` 和 `#print`。
 
-[verify.py](verify.py) 提供可选的隔离复验。在 `lake build` 完成的工程中运行 `lake env python -X utf8 verify.py`。脚本把原有项目编译目录移出搜索路径，在临时目录重编 414 个模块（含全部 266 个移植模块），运行两份验收文件并逐项比对公理清单。793 点的边界推论和独立枚举器按上方最后两条命令另外验收。四点线分支的运行及数据检查命令见[搜索说明](Search/README.md)。脚本另输出所检查的源码和构建输入的 SHA-256，便于对照记录。可用环境变量 `ORCHARD_WORKERS` 指定隔离复验的并行进程数，默认值为 2。
+[verify.py](verify.py) 提供可选的隔离复验。在 `lake build` 完成的工程中运行 `lake env python -X utf8 verify.py`。脚本把原有项目编译目录移出搜索路径，在临时目录重编 420 个模块（含全部 266 个移植模块），运行两份验收文件并逐项比对公理清单。旧版 793 点的边界推论和独立枚举器按上方最后两条命令另外验收。四点线分支的运行及数据检查命令见[搜索说明](Search/README.md)。脚本另输出所检查的源码和构建输入的 SHA-256，便于对照记录。可用环境变量 `ORCHARD_WORKERS` 指定隔离复验的并行进程数，默认值为 2。
 
 ## 主要结果
 
@@ -60,7 +62,7 @@ lake env lean -DwarningAsError=true Search/Words.lean
 | 定理 1.2 | `dirac_motzkin`，`theorem_1_2` | 由 `FullStructure` 推出充分大时 $2N_2(P)\ge n$。给出 `StructureAtOne b` 时，阈值可取 $61b+109$ |
 | 定理 1.2 取等 | `dirac_attain` | 无外部前提。对任意 $m\ge4$，构造 $2m$ 个非共线实点，恰有 $m$ 条普通直线 |
 | 定理 1.3 具体阈值 | `orchard_real`，`orchard_max` | 无外部前提。`theorem_1_3` 和 `orchard_exact` 给出含实数下取整的上界及 `IsGreatest` 最大值 |
-| 定理 1.3 构造与反例 | `attain`，`four_exceptions`，`least_cutoff` | 无外部前提。所有 $n\ge3$ 均可达到 $T(n)$。七、十一、十六和十九点的构造超过 $T(n)$，最小阈值属于 $[20,794]$ |
+| 定理 1.3 构造与反例 | `attain`，`four_exceptions`，`least_cutoff` | 无外部前提。所有 $n\ge3$ 均可达到 $T(n)$。七、十一、十六和十九点的构造超过 $T(n)$，最小阈值属于 $[20,762]$ |
 | 小规模与潜在反例 | `seven_exact`，`sixteen_exact`，`possible_exception`，`possible_sizes` | 七点最大值为 6，十六点最大值为 37。给出 $n\ge20$ 时潜在反例的三次曲线与陪集限制 |
 | 三次曲线与附近的点集 | `all_cubics`，`near_irreducible`，`near_reducible` | $n\ge20$ 时同一三次曲线上的点集满足上界。若有 $b$ 个曲线外点，不可约时 $n\ge10b+32$ 足够，可约时 $n\ge7b+16$ 足够 |
 | 删点和补点 | `edited_coset`，`one_replacement` | 给出对删除数和添加数的统一条件。$n\ge20$ 时，从闭合陪集中任意替换一个点不能构成反例 |
@@ -73,18 +75,19 @@ lake env lean -DwarningAsError=true Search/Words.lean
 | 定理 1.5 逆向 | `model_bound` | 对任一模型 $X$ 和点集 $P$，无外部前提证明 $N_2(P)\le(10+2\lvert X\triangle P\rvert)\lvert P\rvert$。若修改数为 $O(K)$ 且 $K\ge1$，得到 $O(Kn)$ |
 | 推论 1.6 | `corollary_1_6` | 由 `FullStructure` 推得，每个 $\varepsilon>0$ 对充分大的 $n$ 至多须修改 $\varepsilon n$ 个点。所得模型满足 $N_2(X)\le \lvert X\rvert+21$ |
 
-推论中的增长条件写为 $K\ge1,\ \exp(\exp(K^d))\le n$，即 $K\le(\log\log n)^{1/d}$。这里沿用修改后点集的大小 $|X|$ 来表述模型的普通直线数。定理 1.2 的阈值依赖单独的结构常数，$794$ 只用于定理 1.3。
+推论中的增长条件写为 $K\ge1,\ \exp(\exp(K^d))\le n$，即 $K\le(\log\log n)^{1/d}$。这里沿用修改后点集的大小 $|X|$ 来表述模型的普通直线数。定理 1.2 的阈值依赖单独的结构常数，$762$ 只用于定理 1.3。
 
 ## 定理 1.3 的证明入口
 
 [Complete.lean](Orchard/Complete.lean) 给出的上界类型如下。对 $n\ge3$，$\lfloor\cdot\rfloor_+$ 在这里与通常的向下取整相同。
 
 ```lean
-theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 794 ≤ P.card) :
+theorem theorem_1_3 (P : Finset (ℝ × ℝ)) (hn : 762 ≤ P.card) :
     N P 3 ≤ ⌊(P.card : ℝ) * (P.card - 3) / 6⌋₊ + 1
 ```
 
 * [Port875](Orchard/Port875.lean) 的 `count_eq` 对所有重数证明行列式定义和仿射子空间定义给出相同的直线数，`attainable_eq` 证明可达值集合相等。`maximum` 将上游的 [maximum_from_875](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/ReverseUpper.lean) 转换为本项目的最大值定理。
+* [Outer.upper](Orchard/OuterBound.lean) 证明 $762\le n<794$。每个普通中心的基本权重为 $26$，对同一中心的所有条带按每条 $1812$ 计费，另有至多 $101$ 个中心各需 $109$ 的一次性补额。反向求和得到 $208(n-H)(n-1)+3208D\le1812J+88072$。
 * [Edge.upper](Orchard/EndBound.lean) 的逐条带上界为 $290$，基本权重为 $4$。得到 $16(n-H)(n-1)+258D\le145J$ 后，在 $n=792$ 用 $D\le786$，在 $794\le n<828$ 用 `Edge.margin` 得出矛盾。
 * [Depth.upper](Orchard/DepthBound.lean) 用每个条带的上界 $2120$ 和每个普通中心的基本权重 $28$，得到 $224(n-H)(n-1)+3792D\le2120J$。在 $n=828$ 使用 $D\le822$，在 $829\le n<875$ 用 `Depth.margin` 排除反例。可达性来自 [attain](Orchard/Sharp.lean)。
 * `Port875.upper` 对 $875\le n<986$ 由 `strip_bounds` 取得同一几何配置的两项估计，`margin` 证明右端允许值至少短缺 $8+3058H+88(n-875)$，其中 $H$ 是落在至少一条含四点或更多点直线上的点数。对 $n\ge986$，直接使用已移植的 [upper_from_986](https://github.com/ky-reflection/orchard-problem/blob/v1.1.0/Orchard/RimUpper.lean)。

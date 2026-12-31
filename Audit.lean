@@ -252,6 +252,54 @@ open Orchard
 #print axioms Edge.overlap793
 #print axioms Edge.scaling
 #print axioms Edge.relaxed793
+#print axioms Outer.endpoint
+#print axioms Outer.row_tests
+#print axioms Outer.score_mono
+#print axioms Outer.short_test
+#print axioms Outer.cases_test
+#print axioms Outer.long_test
+#print axioms Outer.full_score
+#print axioms Outer.witness
+#print axioms Outer.defect_zero
+#print axioms Outer.score_sum
+#print axioms Outer.extents
+#print axioms Outer.arm_bound
+#print axioms Outer.both_returns
+#print axioms Outer.returns
+#print axioms Outer.curve_bound
+#print axioms Outer.partner_eq
+#print axioms Outer.transfer_bounds
+#print axioms Outer.transfer_zero
+#print axioms Outer.column_eq
+#print axioms Outer.high_bound
+#print axioms Outer.clean_bound
+#print axioms Outer.union_price
+#print axioms Outer.holes
+#print axioms Outer.account
+#print axioms Outer.reverse
+#print axioms Outer.initial
+#print axioms Outer.low
+#print axioms Outer.cheap_card
+#print axioms Outer.cheap_subset
+#print axioms Outer.union_bound
+#print axioms Outer.shared
+#print axioms Outer.inside
+#print axioms Outer.outside102
+#print axioms Outer.population101
+#print axioms Outer.line_bound
+#print axioms Outer.tight
+#print axioms Outer.overlap
+#print axioms Outer.common
+#print axioms Outer.joint
+#print axioms Outer.frontier
+#print axioms Outer.scaling
+#print axioms Outer.bounds
+#print axioms Outer.margin
+#print axioms Outer.at762
+#print axioms Outer.upper
+#print axioms orchard_762
+#print axioms orchard_763
+#print axioms orchard_793
 #print axioms Competitive.joint_price
 #print axioms Cover1776.refined_concentration
 #print axioms Cover1776.exact_maximum
@@ -505,6 +553,54 @@ open Orchard
 #check Edge.overlap793
 #check Edge.scaling
 #check Edge.relaxed793
+#check Outer.endpoint
+#check Outer.row_tests
+#check Outer.score_mono
+#check Outer.short_test
+#check Outer.cases_test
+#check Outer.long_test
+#check Outer.full_score
+#check Outer.witness
+#check Outer.defect_zero
+#check Outer.score_sum
+#check Outer.extents
+#check Outer.arm_bound
+#check Outer.both_returns
+#check Outer.returns
+#check Outer.curve_bound
+#check Outer.partner_eq
+#check Outer.transfer_bounds
+#check Outer.transfer_zero
+#check Outer.column_eq
+#check Outer.high_bound
+#check Outer.clean_bound
+#check Outer.union_price
+#check Outer.holes
+#check Outer.account
+#check Outer.reverse
+#check Outer.initial
+#check Outer.low
+#check Outer.cheap_card
+#check Outer.cheap_subset
+#check Outer.union_bound
+#check Outer.shared
+#check Outer.inside
+#check Outer.outside102
+#check Outer.population101
+#check Outer.line_bound
+#check Outer.tight
+#check Outer.overlap
+#check Outer.common
+#check Outer.joint
+#check Outer.frontier
+#check Outer.scaling
+#check Outer.bounds
+#check Outer.margin
+#check Outer.at762
+#check Outer.upper
+#check orchard_762
+#check orchard_763
+#check orchard_793
 #check Competitive.joint_price
 #check Cover1776.refined_concentration
 #check Cover1776.exact_maximum
@@ -562,7 +658,15 @@ open Orchard
 
 #eval n₀
 example : (9*29+18)*29 = 8091 := by decide
-example : n₀ = 794 := by decide
+example : n₀ = 762 := by decide
+example : orchardNumber 762 = 96394 := by decide
+example : orchardNumber 763 = 96647 := by decide
+example : orchardNumber 793 = 104412 := by decide
+example : (208 : ℤ)*762*761 + 3208*756 = 1812*(90*756-288) + 274080 := by decide
+example : (208 : ℤ)*763*762 + 3208*759 = 1812*(90*759-288) + 111456 := by decide
+example : Outer.outgoing 24 = 60 ∧ Outer.outgoing 45 = 1170 ∧
+    Outer.incoming .last .first 45 2 3 5 0 = 1604 ∧
+    Outer.incoming .last .first 46 2 3 5 1 = 1713 := by decide +kernel
 example : orchardNumber 792 = 104149 := by decide
 example : orchardNumber 794 = 104676 := by decide
 example : (16 : ℤ)*792*791 + 258*786 = 145*(90*786-288) + 10800 := by decide
